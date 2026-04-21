@@ -1,0 +1,201 @@
+{% style %}
+  {% render 'base_carousel_image_css' %}
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+    <section class="section-{{ section.id }}">
+        {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'product_image' -%}
+                <div class="product_image-{{ block.id }}" {{ block.shopify_attributes }}>
+                  {%- render 'main_image',
+                    desktop_src: block.settings.product_image_src_desktop,
+                    mobile_src: block.settings.product_image_src_mobile,
+                    class: 'product_image_image_block_class',
+                    alt: block.settings.variant_image_alt,
+                    loading: block.settings.variant_image_lazy_loading,
+                    fetchpriority: block.settings.variant_image_fetch_priority,
+                    desktopSize: '50vw',
+                    mobileSize: '50vw',
+                    decoding: 'async',
+                    element_id: 'image',
+                    block_type: 'variant_image',
+                    block_index: forloop.index0
+                  -%}
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+    </section>
+</div>
+
+{% schema %}
+{
+    "name": "carousel_image",
+    "settings": [],
+    "blocks": [       
+        {
+            "type": "product_image",
+            "name": "Product Image",
+            "settings": [
+              {
+                "type": "header",
+                "content": "Product Image Source"
+              },
+              {
+                "id": "product_image_lazy_loading",
+                "type": "select",
+                "label": "Lazy Loading",
+                "default": "lazy",
+                "options": [
+                  { "value": "lazy", "label": "Lazy" },
+                  { "value": "eager", "label": "Eager" }
+                ]
+              },
+              {
+                "id": "product_image_fetch_priority",
+                "type": "select",
+                "label": "Fetch Priority",
+                "default": "auto",
+                "options": [
+                  { "value": "auto", "label": "Auto" },
+                  { "value": "high", "label": "High" },
+                  { "value": "low", "label": "Low" }
+                ]
+              },
+              {
+                "id": "product_image_alt",
+                "type": "text",
+                "label": "Alt Text",
+                "default": "Product image"
+              },
+              {
+                "type": "header",
+                "content": "Product Image Sizing"
+              },
+              {
+                "id": "product_image_aspect_ratio_mobile",
+                "type": "text",
+                "label": "Aspect Ratio (Mobile)",
+                "default": "auto"
+              },
+              {
+                "id": "product_image_aspect_ratio_desktop",
+                "type": "text",
+                "label": "Aspect Ratio (Desktop)",
+                "default": "auto"
+              },
+              {
+                "id": "product_image_object_fit_mobile",
+                "type": "select",
+                "label": "Object Fit (Mobile)",
+                "default": "NA",
+                "options": [
+                  { "value": "cover", "label": "Cover" },
+                  { "value": "contain", "label": "Contain" },
+                  { "value": "none", "label": "None" },
+                  { "value": "NA", "label": "NA" }
+                ]
+              },
+              {
+                "id": "product_image_object_fit_desktop",
+                "type": "select",
+                "label": "Object Fit (Desktop)",
+                "default": "NA",
+                "options": [
+                  { "value": "cover", "label": "Cover" },
+                  { "value": "contain", "label": "Contain" },
+                  { "value": "none", "label": "None" },
+                  { "value": "NA", "label": "NA" }
+                ]
+              },
+              {
+                "type": "header",
+                "content": "Styles (Product Image)"
+              },
+              {
+                "id": "product_image_border_color",
+                "type": "color",
+                "label": "Border Color",
+                "default": "transparent"
+              },
+              {
+                "id": "product_image_border_radius",
+                "type": "range",
+                "label": "Border Radius",
+                "default": 0,
+                "min": -1,
+                "max": 99,
+                "step": 1
+              },
+              {
+                "id": "product_image_border_width",
+                "type": "range",
+                "label": "Border Width",
+                "default": -1,
+                "min": -1,
+                "max": 10,
+                "step": 1
+              },
+              {
+                "id": "product_image_border_style",
+                "type": "select",
+                "label": "Border Style",
+                "default": "none",
+                "options": [
+                  { "value": "none", "label": "None" },
+                  { "value": "solid", "label": "Solid" },
+                  { "value": "dashed", "label": "Dashed" },
+                  { "value": "dotted", "label": "Dotted" }
+                ]
+              },
+              {
+                "type": "header",
+                "content": "Padding & Margin"
+              },
+              {
+                "id": "product_image_margin_top",
+                "type": "range",
+                "label": "Margin Top",
+                "default": -1,
+                "min": -1,
+                "max": 50,
+                "step": 1
+              },
+              {
+                "id": "product_image_margin_bottom",
+                "type": "range",
+                "label": "Margin Bottom",
+                "default": -1,
+                "min": -1,
+                "max": 50,
+                "step": 1
+              },
+              {
+                "id": "product_image_margin_left",
+                "type": "range",
+                "label": "Margin Left",
+                "default": -1,
+                "min": -1,
+                "max": 50,
+                "step": 1
+              },
+              {
+                "id": "product_image_margin_right",
+                "type": "range",
+                "label": "Margin Right",
+                "default": -1,
+                "min": -1,
+                "max": 50,
+                "step": 1
+              }
+            ]
+        }
+        
+    ],
+    "presets": [
+      {
+        "name": "carousel_image"
+      }
+    ]
+}
+{% endschema %}

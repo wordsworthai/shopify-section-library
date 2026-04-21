@@ -1,0 +1,85 @@
+{% style %}
+  {% render 'base_faq_css' %}
+{% endstyle %}
+
+<div class="wwai-isolated-block">
+    {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'faq' -%}
+            <div class="faq-{{ block.id }}" {{ block.shopify_attributes }}>
+                {%- render 'main_text',
+                  text: block.settings.block_heading_text_content,
+                  text_class: 'faq_heading_block_class',
+                  heading_level: 'div',
+                  element_id: 'faq_heading',
+                  block_type: 'faq',
+                  block_index: -1
+                -%}
+                <div class="faq_blocks_wrap">
+                    {%- for i in (1..8) -%}
+                            {% assign faq_question = 'faq_question_text_text_content_' | append: i %}
+                            {% assign faq_answer = 'faq_answer_text_text_content_' | append: i %}
+                            {% assign icon_url_id = 'faq_expand_icon_url_' | append: i %}
+                            {% if block.settings[faq_question] != blank or block.settings[faq_answer] != blank %}
+                                <div class="faq_container_block_class" data-wwai-element-id="faq_container" data-wwai-block-type="faq_block" data-wwai-block-index={{ forloop.index0 }}>
+                                    <details>
+                                        <summary>
+                                            {% if block.settings[faq_question] != blank %}
+                                                {%- render 'main_text',
+                                                    text: block.settings[faq_question],
+                                                    text_class: 'faq_question_text_block_class',
+                                                    heading_level: 'div',
+                                                    element_id: 'faq_question_text',
+                                                    block_type: 'faq_block',
+                                                    block_index: forloop.index0
+                                                -%}
+                                                <span>
+                                                    {%- render 'main_icon',
+                                                        icon_svg_text: block.settings.faq_expand_icon_svg_text,
+                                                        icon_url: block.settings.faq_expand_icon_url,
+                                                        icon_width: block.settings.faq_expand_icon_width_mobile,
+                                                        icon_height: block.settings.faq_expand_icon_height_mobile,
+                                                        icon_class: 'faq_expand_icon_block_class',
+                                                        aria_label: 'icon_aria_label',
+                                                        loading: 'lazy',
+                                                        element_id: 'faq_expand_icon',
+                                                        block_type: 'faq_block',
+                                                        block_index: forloop.index0
+                                                    -%}
+                                                    {%- render 'main_icon',
+                                                        icon_svg_text: block.settings.faq_close_icon_svg_text,
+                                                        icon_url: block.settings.faq_close_icon_url,
+                                                        icon_width: block.settings.faq_close_icon_width_mobile,
+                                                        icon_height: block.settings.faq_close_icon_height_mobile,
+                                                        icon_class: 'faq_close_icon_block_class',
+                                                        aria_label: 'icon_aria_label',
+                                                        loading: 'lazy',
+                                                        element_id: 'faq_close_icon',
+                                                        block_type: 'faq_block',
+                                                        block_index: forloop.index0
+                                                    -%}
+                                                </span>
+                                            {% endif %}
+
+                                        </summary>
+                                        <div class="wwai_faq_answer_text mt-[16px]">
+                                            {% if block.settings[faq_answer] != blank %}
+                                                {%- render 'main_text',
+                                                    text: block.settings[faq_answer],
+                                                    text_class: 'faq_answer_text_block_class',
+                                                    heading_level: 'div',
+                                                    element_id: 'faq_answer_text',
+                                                    block_type: 'faq_block',
+                                                    block_index: forloop.index0
+                                                -%}
+                                            {% endif %}
+                                        </div>
+                                    </details>
+                                </div>
+                            {% endif %}
+                    {%- endfor -%}
+                </div>
+            </div>
+        {%- endcase -%}
+    {%- endfor -%}
+</div>

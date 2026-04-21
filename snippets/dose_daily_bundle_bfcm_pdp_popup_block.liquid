@@ -1,0 +1,90 @@
+<div class="popup_container" {{ block.shopify_attributes }}>
+  {% if block.settings.popup_text_text_content != blank %}
+    <div class="popup_text_text_class_section">{{ block.settings.popup_text_text_content }}</div>
+  {% endif %}
+  {% if block.settings.popup_button_text_text_content != blank %}
+    <div class="popup_button_text_text_class_section">{{ block.settings.popup_button_text_text_content }}</div>
+  {% endif %}
+</div>
+<div class="dialog-modal">
+  <div class="dialog-modal-content">
+    <div class="dialog-modal-header">
+      {%- if block.settings.popup_logo_image_src_mobile != blank or block.settings.popup_logo_image_src_desktop != blank -%}
+        {%- render 'main_image',
+          desktop_src: block.settings.popup_logo_image_src_desktop,
+          mobile_src: block.settings.popup_logo_image_src_mobile,
+          class: 'popup_logo_image_class_section' 
+        -%}
+      {%- endif -%}
+      <svg class="dialog_close" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <mask id="mask0_2197_319" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+        <rect width="24" height="24" fill="#D9D9D9"/>
+        </mask>
+        <g mask="url(#mask0_2197_319)">
+        <path d="M6.4 19L5 17.6L10.6 12L5 6.4L6.4 5L12 10.6L17.6 5L19 6.4L13.4 12L19 17.6L17.6 19L12 13.4L6.4 19Z" fill="#1C1B1F"/>
+        </g>
+      </svg>
+    </div>
+    <div class="dialog-modal-body">
+      {% if block.settings.popup_heading_text_text_content != blank %}
+        <div class="popup_heading_text_text_class_section">{{ block.settings.popup_heading_text_text_content }}</div>
+      {% endif %}
+      <div class="step_wrapper">
+        <div class="step_text_wrapper">
+          {% if block.settings.popup_step1_title_text_text_content != blank %}
+            <div class="popup_step1_title_text_class_section">{{ block.settings.popup_step1_title_text_text_content }}</div>
+          {% endif %}
+          {% if block.settings.popup_step1_detail_text_text_content != blank %}
+            <div class="popup_step1_detail_text_class_section">{{ block.settings.popup_step1_detail_text_text_content }}</div>
+          {% endif %}
+        </div>
+        {%- if block.settings.popup_step1_image_src_mobile != blank or block.settings.popup_step1_image_src_desktop != blank -%}
+          {%- render 'main_image',
+            desktop_src: block.settings.popup_step1_image_src_desktop,
+            mobile_src: block.settings.popup_step1_image_src_mobile,
+            class: 'popup_step1_image_class_section' 
+          -%}
+        {%- endif -%}
+      </div>
+      <div class="step_wrapper">
+        <div class="step_text_wrapper">
+          {% if block.settings.popup_step2_title_text_text_content != blank %}
+            <div class="popup_step2_title_text_class_section">{{ block.settings.popup_step2_title_text_text_content }}</div>
+          {% endif %}
+          {% if block.settings.popup_step2_detail_text_text_content != blank %}
+            <div class="popup_step2_detail_text_class_section">{{ block.settings.popup_step2_detail_text_text_content }}</div>
+          {% endif %}
+        </div>
+        {%- if block.settings.popup_step2_image_src_mobile != blank or block.settings.popup_step2_image_src_desktop != blank -%}
+          {%- render 'main_image',
+            desktop_src: block.settings.popup_step2_image_src_desktop,
+            mobile_src: block.settings.popup_step2_image_src_mobile,
+            class: 'popup_step2_image_class_section' 
+          -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>           
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const popup__button_text_text_class_section = document.querySelector('.popup_button_text_text_class_section');
+    const dialog_modal = document.querySelector('.dialog-modal');
+    const dialog_content = document.querySelector('.dialog-modal-content');
+    
+    popup__button_text_text_class_section.addEventListener("click", function() {
+      dialog_modal.style.display = "flex";
+    });
+    const dialog_close = dialog_modal.querySelector('.dialog_close');
+    dialog_close.addEventListener("click", function() {
+      dialog_modal.style.display = "none";
+    });
+    
+    dialog_modal.addEventListener('click', function(event) {
+      if (!dialog_content.contains(event.target)) {
+        dialog_modal.style.display = "none";
+      }
+    });
+  });
+</script>

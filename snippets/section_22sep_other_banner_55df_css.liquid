@@ -1,0 +1,66 @@
+.section-{{ section.id }} .main_outer_container_section_class {
+  background: {{ section.settings.main_outer_container_background_color }};
+  
+  {% if section.settings.main_outer_container_max_width_mobile != "NA" %}
+    max-width: {{ section.settings.main_outer_container_max_width_mobile }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .main_outer_container_section_class {
+    {% if section.settings.main_outer_container_max_width_desktop != "NA" %}
+      max-width: {{ section.settings.main_outer_container_max_width_desktop }};
+    {% endif %}
+  }
+}
+.section-{{ section.id }} .banner_image_section_class {
+  {% if section.settings.banner_image_aspect_ratio_mobile != "auto" %}
+    aspect-ratio: {{ section.settings.banner_image_aspect_ratio_mobile }};
+  {% endif %}
+  
+  {% if section.settings.banner_image_object_fit_mobile != "NA" %}
+    object-fit: {{ section.settings.banner_image_object_fit_mobile }};
+  {% endif %}
+  
+  {% if section.settings.banner_image_border_color != "transparent" %}
+    border-color: {{ section.settings.banner_image_border_color }};
+  {% endif %}
+  
+  {% if section.settings.banner_image_border_radius != 0.0 %}
+    border-radius: {{ section.settings.banner_image_border_radius }}px;
+  {% endif %}
+  
+  {% if section.settings.banner_image_border_width != -1.0 %}
+    border-width: {{ section.settings.banner_image_border_width }}px;
+  {% endif %}
+  
+  {% if section.settings.banner_image_border_style != "none" %}
+    border-style: {{ section.settings.banner_image_border_style }};
+  {% endif %}
+  
+  {% if section.settings.banner_image_margin_top != -1.0 %}
+    margin-top: {{ section.settings.banner_image_margin_top }}px;
+  {% endif %}
+  
+  {% if section.settings.banner_image_margin_bottom != -1.0 %}
+    margin-bottom: {{ section.settings.banner_image_margin_bottom }}px;
+  {% endif %}
+  
+  {% if section.settings.banner_image_margin_left != -1.0 %}
+    margin-left: {{ section.settings.banner_image_margin_left }}px;
+  {% endif %}
+  
+  {% if section.settings.banner_image_margin_right != -1.0 %}
+    margin-right: {{ section.settings.banner_image_margin_right }}px;
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .banner_image_section_class {
+    {% if section.settings.banner_image_aspect_ratio_desktop != "auto" %}
+      aspect-ratio: {{ section.settings.banner_image_aspect_ratio_desktop }};
+    {% endif %}
+    
+    {% if section.settings.banner_image_object_fit_desktop != "NA" %}
+      object-fit: {{ section.settings.banner_image_object_fit_desktop }};
+    {% endif %}
+  }
+}

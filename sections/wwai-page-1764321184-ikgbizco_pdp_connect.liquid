@@ -1,0 +1,142 @@
+<!-- WWAI_PRODUCT_CONNECTOR: Start -->
+{% if all_products != blank %}
+
+    {%- assign product_mapping_str = "
+      needle-less-growth-factor-serum:needle-less-growth-factor-serum:needle-less-growth-factor-serum,
+      spf-undereye-corrector-deep:spf-undereye-corrector-deep:spf-undereye-corrector-deep,
+      physical-tinted-moisturizer-spf44:physical-tinted-moisturizer-spf44:physical-tinted-moisturizer-spf44,
+      universal-tinted-moisturizer-spf-46:universal-tinted-moisturizer-spf-46:universal-tinted-moisturizer-spf-46,
+      needle-less-serum:needle-less-serum:needle-less-serum,
+      l-a-refining-serum-wwai:l-a-refining-serum-wwai:l-a-refining-serum-wwai,
+      gentle-acne-serum:gentle-acne-serum:gentle-acne-serum,
+      advanced-c-e-ferulic:advanced-c-e-ferulic:advanced-c-e-ferulic,
+      retinol-complex-5:retinol-complex-5:retinol-complex-5,
+      hydration-booster-10x:hydration-booster-10x:hydration-booster-10x,
+      24hr-acne-serum-serum:24hr-acne-serum-serum:24hr-acne-serum-serum,
+      neck-contouring-serum:neck-contouring-serum:neck-contouring-serum,
+      spf-undereye-corrector-fair:Fair:spf-undereye-corrector-fair,
+      spf-undereye-corrector-fair:Medium:spf-undereye-corrector-medium,
+      spf-undereye-corrector-fair:Tan:spf-undereye-corrector-tan,
+      spf-undereye-corrector-fair:Deep:spf-undereye-corrector-deep,
+      brightening-eye-masks:brightening-eye-masks:brightening-eye-masks,
+      hpr-eye-cream:hpr-eye-cream:hpr-eye-cream,
+      age-reversal-eye-cream:age-reversal-eye-cream:age-reversal-eye-cream,
+      matte-universal-tinted-moisturizer-spf-46-wwai:matte-universal-tinted-moisturizer-spf-46-wwai:matte-universal-tinted-moisturizer-spf-46-wwai
+    " -%}
+  
+  
+    <!-- Start snippet: liquid_static_product_connection_json -->
+{%- assign cleaned_mapping_str = product_mapping_str | strip | strip_newlines -%}
+{%- assign product_mapping_array = cleaned_mapping_str | split: "," -%}
+
+{% assign unique_product_group_tags = "" %}
+{% for item in product_mapping_array %}
+  {% assign parts = item | strip | split: ":" %}
+  {% assign product_group_tag = parts[0] %}
+  {% assign product_tag = parts[1] %}
+  {% assign product_handle = parts[2] %}
+  {% assign current_tags = unique_product_group_tags_array | split: "," %}
+
+  {% unless current_tags contains product_group_tag %}
+    {% assign unique_product_group_tags = unique_product_group_tags | append: product_group_tag | append: "," %}
+  {% endunless %}
+{% endfor %}
+
+{% assign unique_product_group_tags = unique_product_group_tags | split: "," | uniq %}
+
+<script type="application/json" id="wwai-static-product-section-data">
+  {
+    "storeData": {
+      "productGroups": {
+        {%- assign valid_product_groups = "" -%}
+        {%- for product_group_tag in unique_product_group_tags -%}
+          {%- if product_group_tag != "" -%}
+            {%- assign has_products = false -%}
+            {%- for item in product_mapping_array -%}
+              {%- assign parts = item | strip | split: ":" -%}
+              {%- assign group_tag = parts[0] -%}
+              {%- if group_tag == product_group_tag -%}
+                {%- assign has_products = true -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if has_products -%}
+              {%- if valid_product_groups != "" -%},{%- endif -%}
+              "{{ product_group_tag }}": {
+                {%- assign first_product = true -%}
+                {%- for item in product_mapping_array -%}
+                  {%- assign parts = item | strip | split: ":" -%}
+                  {%- assign group_tag = parts[0] -%}
+                  {%- assign product_tag = parts[1] -%}
+                  {%- assign product_handle = parts[2] -%}
+                  {%- if group_tag == product_group_tag -%}
+                    {%- unless first_product -%},{%- endunless -%}
+                    "{{ product_tag }}": {{ all_products[product_handle] | json }}
+                    {%- assign first_product = false -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              }
+              {%- assign valid_product_groups = "true" -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      },
+      "variantSellingPlans": {
+        {%- assign first_variant = true -%}
+        {%- for item in product_mapping_array -%}
+          {%- assign parts = item | strip | split: ":" -%}
+          {%- assign product_group_tag = parts[0] -%}
+          {%- assign product_tag = parts[1] -%}
+          {%- assign product_handle = parts[2] -%}
+          {%- unless first_variant -%},{%- endunless -%}
+          "{{ product_group_tag }}__{{ product_tag }}": {
+            "variants":
+              {%- assign product = all_products[product_handle] -%}
+              {%- assign subscription_plan_metaobj = product.metafields.custom.subscription_selling_plan.value['selling_plan_groups'] -%}
+              {%- assign subscription_plan_provider = product.selling_plan_groups -%}
+              {%- assign product_variants_metaobj = product.metafields.custom.variant_selling_plan.value['variants'] -%}
+              {%- assign product_variants_shopify = product.variants -%}
+              {%- if use_mock_subscription -%}
+                {{ product_variants_metaobj | json }}
+              {%- else -%}
+                {{ product_variants_shopify | json }}
+              {%- endif -%},
+            "selling_plan_groups":
+              {%- if use_mock_subscription -%}
+                {{ subscription_plan_metaobj | json }}
+              {%- else -%}
+                {{ subscription_plan_provider | json }}
+              {%- endif -%}
+          }
+          {%- assign first_variant = false -%}
+        {%- endfor -%}
+      }
+    }
+  }
+</script>
+
+<script type="application/json" id="wwai-static-liquid-product-mapping-array">
+  {{ product_mapping_array | json }}
+</script>
+<!-- End snippet: liquid_static_product_connection_json -->
+  
+    <script src="{{ 'pdp_connect_drmtlgy_grid_28112025_144304.js' | asset_url }}" defer></script>  
+
+    <script src="{{ 'functionality-generator_28112025_144304.js' | asset_url }}" defer></script>
+  {% endif %}
+  <!-- WWAI_PRODUCT_CONNECTOR: End -->
+  
+  {% schema %} 
+ {
+  "name": "DRMTLGY BFCM PDP Connect",
+  "class": "empty-section",
+  "settings": [],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "DRMTLGY BFCM PDP Connect",
+      "category": "Custom"
+    }
+  ]
+} 
+ {% endschema %}

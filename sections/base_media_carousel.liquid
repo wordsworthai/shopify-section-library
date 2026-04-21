@@ -1,0 +1,89 @@
+{%  render 'base_media_carousel', section: section, product: product, product_group: product.handle %}
+
+
+{% schema %}
+{
+    "name": "product_media",
+    "settings": [],
+    "blocks": [
+        {
+            "type": "product_media",
+            "limit": 1,
+            "name": "Product Media",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Container Block"
+                },
+                {
+                    "type": "header",
+                    "content": "Container Styles (Container Block)"
+                },
+                {
+                    "id": "container_block_background_color",
+                    "type": "color_background",
+                    "label": "Background Color",
+                    "default": "transparent"
+                },
+                {
+                    "id": "container_block_border_width",
+                    "type": "range",
+                    "label": "Border Width",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 20.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "container_block_border_style",
+                    "type": "select",
+                    "label": "Border Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "solid",
+                            "label": "Solid"
+                        },
+                        {
+                            "value": "dashed",
+                            "label": "Dashed"
+                        },
+                        {
+                            "value": "dotted",
+                            "label": "Dotted"
+                        },
+                        {
+                            "value": "double",
+                            "label": "Double"
+                        }
+                    ]
+                },
+                {
+                    "id": "container_block_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "transparent"
+                },
+                {
+                    "id": "container_block_border_radius",
+                    "type": "range",
+                    "label": "Border Radius",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 99.0,
+                    "step": 1.0
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "product_media"
+        }
+    ]
+}
+{% endschema %}

@@ -1,0 +1,398 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'section_07nov_press_mention_f831_css', section: section %}
+{% endstyle %}
+{% style %}
+    .section-{{ section.id }} .outer_container_awards_section_section_class > div::-webkit-scrollbar {
+      display: none;
+    }
+    .section-{{ section.id }} .outer_container_awards_section_section_class > div {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+    @media (max-width: 768px) {
+      .section-{{ section.id }} .outer_container_awards_section_section_class > div > div {
+        min-width: max-content;
+      }
+    }
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+    <section class="section-{{ section.id }}">
+        <div class="outer_container_awards_section_section_class {% if section.settings.outer_container_awards_section_full_width_layout %}w-full{% else %}page-width{% endif %} mx-auto py-[24px] md:py-[15px]">
+            <div class="flex md:justify-center gap-[24px] md:gap-[64px] px-[24px] md:p-[0]">
+                {%- for block in section.blocks -%}
+                    {%- case block.type -%}
+                        {%- when 'awards_logos_block' -%}
+                            <div class="awards_logos_block logo_block-{{ block.id }} flex" {{ block.shopify_attributes }}>
+                                <div class="awards_logos_block_section_class awards_logos_block_awards_logos_block_block_class"
+                                    data-wwai-element-id="awards_logos_block"
+                                    data-wwai-block-type="awards_logos_block"
+                                    data-wwai-block-index={{ forloop.index0 }}
+                                >
+                                    {% assign class_var = 'award_logo_image_section_class award_logo_image_awards_logos_block_block_class !h-[60px] md:!h-[100px] !w-auto' %}
+                                    {%- render 'main_image',
+                                        desktop_src: block.settings.award_logo_image_src_desktop,
+                                        mobile_src: block.settings.award_logo_image_src_mobile,
+                                        class: class_var,
+                                        alt: block.settings.award_logo_image_alt,
+                                        loading: block.settings.award_logo_image_lazy_loading,
+                                        fetchpriority: block.settings.award_logo_image_fetch_priority,
+                                        desktopSize: '50vw',
+                                        mobileSize: '50vw',
+                                        decoding: 'async',
+                                        element_id: 'award_logo_image',
+                                        block_type: 'awards_logos_block',
+                                        block_index: forloop.index0
+                                    -%}
+                                </div>
+                            </div>
+                    {%- endcase -%}
+                {%- endfor -%}
+            </div>
+        </div>
+    </section>
+</div>
+
+
+{% schema %}
+{
+    "name": "Social Proof Press",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Outer Container Awards Section"
+        },
+        {
+            "type": "header",
+            "content": "Outer Container Styles (Outer Container Awards..."
+        },
+        {
+            "id": "outer_container_awards_section_background_color",
+            "type": "color_background",
+            "label": "Background Color",
+            "default": "transparent"
+        },
+        {
+            "id": "outer_container_awards_section_max_width_mobile",
+            "type": "text",
+            "label": "Max Width (Mobile)",
+            "default": "NA"
+        },
+        {
+            "id": "outer_container_awards_section_max_width_desktop",
+            "type": "text",
+            "label": "Max Width (Desktop)",
+            "default": "NA"
+        },
+        {
+            "id": "outer_container_awards_section_full_width_layout",
+            "type": "checkbox",
+            "label": "Full Width Layout",
+            "default": true
+        },
+        {
+            "type": "header",
+            "content": "Awards Logos Block"
+        },
+        {
+            "type": "header",
+            "content": "Container Styles (Awards Logos Block)"
+        },
+        {
+            "id": "awards_logos_block_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 20.0,
+            "step": 1.0
+        },
+        {
+            "id": "awards_logos_block_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "solid",
+                    "label": "Solid"
+                },
+                {
+                    "value": "dashed",
+                    "label": "Dashed"
+                },
+                {
+                    "value": "dotted",
+                    "label": "Dotted"
+                },
+                {
+                    "value": "double",
+                    "label": "Double"
+                }
+            ]
+        },
+        {
+            "id": "awards_logos_block_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+        },
+        {
+            "id": "awards_logos_block_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 99.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Award Logo Image"
+        },
+        {
+            "type": "header",
+            "content": "Image Styles (Award Logo Image)"
+        },
+        {
+            "id": "award_logo_image_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 0.0,
+            "min": -1.0,
+            "max": 99.0,
+            "step": 1.0
+        },
+        {
+            "id": "award_logo_image_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 10.0,
+            "step": 1.0
+        },
+        {
+            "id": "award_logo_image_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "solid",
+                    "label": "Solid"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Padding And Margin (Award Logo Image)"
+        },
+        {
+            "id": "award_logo_image_margin_top",
+            "type": "range",
+            "label": "Margin Top",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "award_logo_image_margin_bottom",
+            "type": "range",
+            "label": "Margin Bottom",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "award_logo_image_margin_left",
+            "type": "range",
+            "label": "Margin Left",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "award_logo_image_margin_right",
+            "type": "range",
+            "label": "Margin Right",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        }
+    ],
+    "blocks": [
+        {
+            "type": "awards_logos_block",
+            "name": "Awards Logos Block",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Awards Logos Block"
+                },
+                {
+                    "type": "header",
+                    "content": "Container Styles (Awards Logos Block)"
+                },
+                {
+                    "id": "awards_logos_block_background_color",
+                    "type": "color_background",
+                    "label": "Background Color",
+                    "default": "transparent"
+                },
+                {
+                    "type": "header",
+                    "content": "Award Logo Image"
+                },
+                {
+                    "type": "header",
+                    "content": "Image Content (Award Logo Image)"
+                },
+                {
+                    "id": "award_logo_image_src_mobile",
+                    "type": "image_picker",
+                    "label": "Src (Mobile)"
+                },
+                {
+                    "id": "award_logo_image_src_desktop",
+                    "type": "image_picker",
+                    "label": "Src (Desktop)"
+                },
+                {
+                    "id": "award_logo_image_lazy_loading",
+                    "type": "select",
+                    "label": "Lazy Loading",
+                    "default": "lazy",
+                    "options": [
+                        {
+                            "value": "lazy",
+                            "label": "Lazy"
+                        },
+                        {
+                            "value": "eager",
+                            "label": "Eager"
+                        }
+                    ]
+                },
+                {
+                    "id": "award_logo_image_fetch_priority",
+                    "type": "select",
+                    "label": "Fetch Priority",
+                    "default": "auto",
+                    "options": [
+                        {
+                            "value": "auto",
+                            "label": "Auto"
+                        },
+                        {
+                            "value": "high",
+                            "label": "High"
+                        },
+                        {
+                            "value": "low",
+                            "label": "Low"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Image Size (Award Logo Image)"
+                },
+                {
+                    "id": "award_logo_image_aspect_ratio_mobile",
+                    "type": "text",
+                    "label": "Aspect Ratio (Mobile)",
+                    "default": "auto"
+                },
+                {
+                    "id": "award_logo_image_aspect_ratio_desktop",
+                    "type": "text",
+                    "label": "Aspect Ratio (Desktop)",
+                    "default": "auto"
+                },
+                {
+                    "id": "award_logo_image_object_fit_mobile",
+                    "type": "select",
+                    "label": "Object Fit (Mobile)",
+                    "default": "NA",
+                    "options": [
+                        {
+                            "value": "cover",
+                            "label": "Cover"
+                        },
+                        {
+                            "value": "contain",
+                            "label": "Contain"
+                        },
+                        {
+                            "value": "NA",
+                            "label": "Na"
+                        }
+                    ]
+                },
+                {
+                    "id": "award_logo_image_object_fit_desktop",
+                    "type": "select",
+                    "label": "Object Fit (Desktop)",
+                    "default": "NA",
+                    "options": [
+                        {
+                            "value": "cover",
+                            "label": "Cover"
+                        },
+                        {
+                            "value": "contain",
+                            "label": "Contain"
+                        },
+                        {
+                            "value": "NA",
+                            "label": "Na"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Image Styles (Award Logo Image)"
+                },
+                {
+                    "id": "award_logo_image_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "transparent"
+                },
+                {
+                    "type": "header",
+                    "content": "Ada (Award Logo Image)"
+                },
+                {
+                    "id": "award_logo_image_alt",
+                    "type": "text",
+                    "label": "Alt",
+                    "default": "brand image"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Social Proof Press"
+        }
+    ]
+}
+{% endschema %}

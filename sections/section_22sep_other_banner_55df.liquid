@@ -1,0 +1,275 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+{% style %}
+  {% render 'section_22sep_other_banner_55df_css', section: section %}
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+  <section class="section-{{ section.id }}">
+    <div class="main_outer_container_section_class {% if section.settings.main_outer_container_full_width_layout %} wwai-w-full{% else %} wwai-page-width{% endif %} wwai-mx-auto">
+      {%- render 'main_image',
+        desktop_src: section.settings.banner_image_src_desktop,
+        mobile_src: section.settings.banner_image_src_mobile,
+        class: 'banner_image_section_class',
+        alt: section.settings.banner_image_alt,
+        loading: section.settings.banner_image_lazy_loading,
+        fetchpriority: section.settings.banner_image_fetch_priority,
+        desktopSize: '50vw',
+        mobileSize: '50vw',
+        decoding: 'async',
+        element_id: 'banner_image',
+        block_type: 'wwai_base_settings',
+        block_index: -1
+      -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "OB_55df",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Main Outer Container"
+    },
+    {
+      "type": "header",
+      "content": "Outer Container Styles (Main Outer Container)"
+    },
+    {
+      "id": "main_outer_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "main_outer_container_max_width_mobile",
+      "type": "text",
+      "label": "Max Width (Mobile)",
+      "default": "NA"
+    },
+    {
+      "id": "main_outer_container_max_width_desktop",
+      "type": "text",
+      "label": "Max Width (Desktop)",
+      "default": "NA"
+    },
+    {
+      "id": "main_outer_container_full_width_layout",
+      "type": "checkbox",
+      "label": "Full Width Layout",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Banner Image"
+    },
+    {
+      "type": "header",
+      "content": "Image Content (Banner Image)"
+    },
+    {
+      "id": "banner_image_src_mobile",
+      "type": "image_picker",
+      "label": "Src (Mobile)"
+    },
+    {
+      "id": "banner_image_src_desktop",
+      "type": "image_picker",
+      "label": "Src (Desktop)"
+    },
+    {
+      "id": "banner_image_lazy_loading",
+      "type": "select",
+      "label": "Lazy Loading",
+      "default": "lazy",
+      "options": [
+        {
+          "value": "lazy",
+          "label": "Lazy"
+        },
+        {
+          "value": "eager",
+          "label": "Eager"
+        }
+      ]
+    },
+    {
+      "id": "banner_image_fetch_priority",
+      "type": "select",
+      "label": "Fetch Priority",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Auto"
+        },
+        {
+          "value": "high",
+          "label": "High"
+        },
+        {
+          "value": "low",
+          "label": "Low"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Image Size (Banner Image)"
+    },
+    {
+      "id": "banner_image_aspect_ratio_mobile",
+      "type": "text",
+      "label": "Aspect Ratio (Mobile)",
+      "default": "auto"
+    },
+    {
+      "id": "banner_image_aspect_ratio_desktop",
+      "type": "text",
+      "label": "Aspect Ratio (Desktop)",
+      "default": "auto"
+    },
+    {
+      "id": "banner_image_object_fit_mobile",
+      "type": "select",
+      "label": "Object Fit (Mobile)",
+      "default": "NA",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        },
+        {
+          "value": "NA",
+          "label": "Na"
+        }
+      ]
+    },
+    {
+      "id": "banner_image_object_fit_desktop",
+      "type": "select",
+      "label": "Object Fit (Desktop)",
+      "default": "NA",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        },
+        {
+          "value": "NA",
+          "label": "Na"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Image Styles (Banner Image)"
+    },
+    {
+      "id": "banner_image_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "banner_image_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": 0,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "id": "banner_image_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "id": "banner_image_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Padding And Margin (Banner Image)"
+    },
+    {
+      "id": "banner_image_margin_top",
+      "type": "range",
+      "label": "Margin Top",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "banner_image_margin_bottom",
+      "type": "range",
+      "label": "Margin Bottom",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "banner_image_margin_left",
+      "type": "range",
+      "label": "Margin Left",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "banner_image_margin_right",
+      "type": "range",
+      "label": "Margin Right",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Ada (Banner Image)"
+    },
+    {
+      "id": "banner_image_alt",
+      "type": "text",
+      "label": "Alt",
+      "default": "brand image"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "OB_55df"
+    }
+  ]
+}
+{% endschema %}

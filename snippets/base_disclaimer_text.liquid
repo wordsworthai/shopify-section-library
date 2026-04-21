@@ -1,0 +1,21 @@
+{% style %}
+  {% render 'base_disclaimer_text_css' %}
+{% endstyle %}
+
+<div class="wwai-isolated-block" {{ block.shopify_attributes }}>
+    {%- for block in section.blocks -%}
+        {%- case block.type -%}
+            {%- when 'disclaimer_text' -%}
+            <div class="disclaimer_text-{{ block.id }}" {{ block.shopify_attributes }}>
+                {%- render 'main_text',
+                    text: block.settings.disclaimer_text_content,
+                    text_class: 'disclaimer_text_block_class',
+                    heading_level: 'div',
+                    element_id: 'disclaimer_text',
+                    block_type: 'disclaimer_text',
+                    block_index: forloop.index0
+                -%}
+            </div>
+        {%- endcase -%}
+    {%- endfor -%}
+</div>

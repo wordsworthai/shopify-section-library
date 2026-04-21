@@ -1,0 +1,27 @@
+<div class="custom-section">
+    {{ section.settings.color_text }}
+    {% content_for 'blocks' %}
+</div>
+  
+  {% schema %}
+  {
+    "name": "Custom section",
+    "blocks": [{ "type": "@theme" }, { "type": "@app" }],
+    "settings": [
+      {
+        "type": "header",
+        "content": "Color"
+      },
+      {
+        "type": "text",
+        "id": "color_text",
+        "label": "Name a color"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Custom section"
+      }
+    ]
+  }
+  {% endschema %}

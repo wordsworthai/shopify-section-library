@@ -1,0 +1,98 @@
+.section-{{ section.id }} .outer_container_section_class {
+  background: {{ section.settings.outer_container_background_color }};
+  
+  {% if section.settings.outer_container_max_width_mobile != "NA" %}
+    max-width: {{ section.settings.outer_container_max_width_mobile }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .outer_container_section_class {
+    {% if section.settings.outer_container_max_width_desktop != "NA" %}
+      max-width: {{ section.settings.outer_container_max_width_desktop }};
+    {% endif %}
+  }
+}
+{%- assign font_variable = section.settings.heading_font_family_font_weight | split: '|' | first -%}
+{%- render 'main_local-font', font_name: font_variable -%}
+.section-{{ section.id }} .heading_section_class {
+  text-align: {{ section.settings.heading_text_align_mobile }};
+}
+.section-{{ section.id }} .heading_section_class,
+.section-{{ section.id }} .heading_section_class > * {
+  font-family: {{ section.settings.heading_font_family_font_weight | split: '|' | first }};
+  font-weight: {{ section.settings.heading_font_family_font_weight | split: '|' | last }};
+  font-size: {{ section.settings.heading_font_size_mobile }}px;
+  line-height: {{ section.settings.heading_line_height }};
+  
+  {% if section.settings.heading_text_transform != "none" %}
+    text-transform: {{ section.settings.heading_text_transform }};
+  {% endif %}
+  
+  {% if section.settings.heading_font_style != "none" %}
+    font-style: {{ section.settings.heading_font_style }};
+  {% endif %}
+  
+  {% if section.settings.heading_letter_spacing != "none" %}
+    letter-spacing: {{ section.settings.heading_letter_spacing }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .heading_section_class {
+    text-align: {{ section.settings.heading_text_align_desktop }};
+  }
+  .section-{{ section.id }} .heading_section_class,
+  .section-{{ section.id }} .heading_section_class > *  {
+    font-size: {{ section.settings.heading_font_size_desktop }}px;
+  }
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'text_block' %}
+    .section-{{ section.id }} .text_block-{{ block.id }} .heading_text_block_block_class,
+    .section-{{ section.id }} .text_block-{{ block.id }} .heading_text_block_block_class > * {
+      color: {{ block.settings.heading_color }};
+    }
+  {% endif %}
+{% endfor %}
+{%- assign font_variable = section.settings.description_font_family_font_weight | split: '|' | first -%}
+{%- render 'main_local-font', font_name: font_variable -%}
+.section-{{ section.id }} .description_section_class {
+  text-align: {{ section.settings.description_text_align_mobile }};
+}
+.section-{{ section.id }} .description_section_class,
+.section-{{ section.id }} .description_section_class > * {
+  font-family: {{ section.settings.description_font_family_font_weight | split: '|' | first }};
+  font-weight: {{ section.settings.description_font_family_font_weight | split: '|' | last }};
+  font-size: {{ section.settings.description_font_size_mobile }}px;
+  line-height: {{ section.settings.description_line_height }};
+  
+  {% if section.settings.description_text_transform != "none" %}
+    text-transform: {{ section.settings.description_text_transform }};
+  {% endif %}
+  
+  {% if section.settings.description_font_style != "none" %}
+    font-style: {{ section.settings.description_font_style }};
+  {% endif %}
+  
+  {% if section.settings.description_letter_spacing != "none" %}
+    letter-spacing: {{ section.settings.description_letter_spacing }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .description_section_class {
+    text-align: {{ section.settings.description_text_align_desktop }};
+  }
+  .section-{{ section.id }} .description_section_class,
+  .section-{{ section.id }} .description_section_class > *  {
+    font-size: {{ section.settings.description_font_size_desktop }}px;
+  }
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'text_block' %}
+    .section-{{ section.id }} .text_block-{{ block.id }} .description_text_block_block_class,
+    .section-{{ section.id }} .text_block-{{ block.id }} .description_text_block_block_class > * {
+      color: {{ block.settings.description_color }};
+    }
+  {% endif %}
+{% endfor %}

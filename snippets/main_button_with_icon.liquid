@@ -1,0 +1,133 @@
+{% doc %}
+  Main Button Component
+
+  Renders an accessible button using an anchor tag with proper accessibility attributes.
+  Supports ARIA attributes and provides enhanced accessibility for screen readers.
+
+  @param {string} text - The button text content (required)
+  @param {string} link - The URL the button links to (required)
+  @param {string} class - CSS classes to apply to the button
+  @param {string} button_aria_label - Custom accessibility label. Used when button text alone isn't descriptive enough
+  @param {boolean} new_window - Whether link should open in a new window/tab. If true, adds target="_blank", rel="noopener" and screen reader text
+  @param {string} aria_expanded - For toggle buttons, indicates expanded state ('true' or 'false')
+  @param {string} aria_controls - ID of the element this button controls/toggles
+  @param {string} aria_attributes - Additional ARIA attributes in string format
+  @param {string} button_element_id - Unique identifier for this button element, used for tracking and annotation (adds data-wwai-element-id)
+  @param {string} block_type - The block type in which this button appears (adds data-wwai-block-type)
+  @param {number} block_index - The index of the block for repeatable structures (adds data-wwai-block-index)
+
+  @example
+  Standard button:
+  {%- render 'main_button_with_icon',
+    text: 'Shop Now',
+    link: collection.url,
+    class: 'primary-button',
+    icon_svg_text: '<svg></svg>',
+    icon_class: 'arrow_icon'
+
+  -%}
+  @example
+  Button that opens in new window:
+  {%- render 'main_button_with_icon',
+    text: 'View Documentation',
+    link: 'https://docs.example.com',
+    class: 'secondary-button',
+    icon_svg_text: '<svg></svg>',
+    icon_class: 'arrow_icon'
+    new_window: true
+  -%}
+{% enddoc %}
+
+<div class="{{ class }}">
+  {%- if link != blank and text != blank -%}
+    <a
+      href="{{- link -}}"
+      data-wwai-btn
+      class="{{ button_class }} wwai_main_button"
+      role="button"
+  
+      {%- if button_element_id != blank -%}
+        data-wwai-element-id="{{ button_element_id }}"
+      {%- endif -%}
+  
+      {%- if block_type != blank -%}
+        data-wwai-block-type="{{ block_type }}"
+      {%- endif -%}
+  
+      {%- if block_index != blank -%}
+        data-wwai-block-index="{{ block_index }}"
+      {%- endif -%}
+  
+      {% if button_aria_label != blank %}
+        aria-label="{{ button_aria_label }}"
+      {% endif %}
+      {% if new_window %}
+        target="_blank"
+        rel="noopener"
+        aria-label="{{ text }} (opens in a new window)"
+      {% endif %}
+      {% if aria_expanded != blank %}
+        aria-expanded="{{ aria_expanded }}"
+      {% endif %}
+      {% if aria_controls != blank %}
+        aria-controls="{{ aria_controls }}"
+      {% endif %}
+      {% if aria_attributes != blank %}
+        {{- aria_attributes -}}
+      {% endif %}
+    >
+      {{- text -}}
+  
+      {% if new_window %}
+        <span class="visually-hidden"> (opens in a new window)</span>
+      {% endif %}
+    </a>
+  {%- endif -%}
+  
+  <span
+    class="ww-custom-icon-wrapper {% if icon_class != blank %}{{ icon_class }}{% endif %}"
+    {% if icon_aria_label != blank %}
+      aria-label="{{ icon_aria_label }}"
+    {% endif %}
+    {% if icon_element_id != blank %}
+      data-wwai-element-id="{{ icon_element_id }}"
+    {% endif %}
+    {% if block_type != blank %}
+      data-wwai-block-type="{{ block_type }}"
+    {% endif %}
+    {% if block_index != blank %}
+      data-wwai-block-index="{{ block_index }}"
+    {% endif %}
+    role="{% if icon_svg_text != blank %}presentation{% else %}img{% endif %}"
+  >
+    {% comment %} Priority 1: Raw SVG text input {% endcomment %}
+    {% if icon_svg_text != blank %}
+      {{- icon_svg_text -}}
+  
+      {% comment %} Priority 2: Image URL fallback {% endcomment %}
+    {% elsif icon_url != blank %}
+      <img
+        src="{{ icon_url | file_url }}"
+        alt="{% if aria_label %}{{ aria_label }}{% else %}Icon{% endif %}"
+        width="{{ icon_width }}"
+        height="{{ icon_height }}"
+        loading="{% if loading != blank %}{{ loading }}{% else %}lazy{% endif %}"
+        decoding="async"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+      >
+  
+      <svg
+        style="display: none;"
+        width="{{ icon_width }}"
+        height="{{ icon_height }}"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+        <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
+        <polyline points="21,15 16,10 5,21" stroke="currentColor" stroke-width="2" fill="none"/>
+      </svg>
+    {% endif %}
+  </span>
+</div>

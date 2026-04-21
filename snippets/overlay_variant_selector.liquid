@@ -1,0 +1,48 @@
+{% style %}
+{% render 'overlay_variant_selector_css' %}
+{% endstyle %}
+<product-custom-collection-options-overlay-selector
+    section_id="shopify-section-{{ section.id }}"
+    product_group="{{ product.handle }}"
+   >
+    <div class="variant_selector_container absolute bottom-0 left-0 right-0 w-full hidden [&.active]:block" data-wwai-collection-options-overlay-visible>
+        <div class="wwai-isolated-block">
+            {% for block in section.blocks %}
+                {% if block.type == 'overlay_variant' %}
+                    <div class="overlay_variant-{{ block.id }}" {{ block.shopify_attributes }}>
+                        <div class="overlay_container overlay_container_block_class">
+                        <div class="overlay_content">
+                            {% if block.settings.close_icon_svg_text != blank or block.settings.close_icon_url != blank %}
+                            <div class="overlay_close" data-wwai-collection-options-overlay-close-btn>
+                                {%- render 'main_icon',
+                                icon_svg_text: block.settings.close_icon_svg_text,
+                                icon_url: block.settings.close_icon_url,
+                                icon_width: block.settings.close_icon_width_mobile,
+                                icon_height: block.settings.close_icon_height_mobile,
+                                icon_class: 'icon_block_icon_block_class',
+                                aria_label: 'icon_aria_label',
+                                loading: 'lazy'
+                                element_id: 'icon_block',
+                                block_type: 'icon',
+                                block_index: forloop.index0
+                                -%}
+                            </div>
+                            {% endif %}
+                            <div class="mb-[10px]">
+                                {% render 'base_variant_selector', product: product, section: section, variant_image_url: true, product_uid: product_uid %}
+                            </div>
+                            <div class="overlay_variant-{{ block.id }}" {{ block.shopify_attributes }}>
+                                {% render 'overlay_base_button_atc', product: product, section: section, button_block_text_content: block.settings.button_block_text_content %}
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</product-custom-collection-options-overlay-selector>
+
+
+
+

@@ -1,0 +1,53 @@
+<!-- WWAI_PRODUCT_CONNECTOR: Start -->
+{% if all_products != blank %}
+   
+
+    {%- assign product_mapping_str = "
+      major-fade-solution-system:major-fade-solution-system:major-fade-solution-system,
+      spf-undereye-corrector-fair:Fair:spf-undereye-corrector-fair,
+      spf-undereye-corrector-fair:Medium:spf-undereye-corrector-medium,
+      spf-undereye-corrector-fair:Tan:spf-undereye-corrector-tan,
+      spf-undereye-corrector-fair:Deep:spf-undereye-corrector-deep
+      brightening-eye-masks:brightening-eye-masks:brightening-eye-masks,
+      lip-silk-spf-40:lip-silk-spf-40:lip-silk-spf-40,
+      age-reversal-eye-cream:age-reversal-eye-cream:age-reversal-eye-cream,
+      2-5-bird-and-trout:2-5-bird-and-trout:2-5-bird-and-trout,
+      g-fusion-7-teton-edge-santoku:g-fusion-7-teton-edge-santoku:g-fusion-7-teton-edge-santoku,
+      elk-antler-santoku:elk-antler-santoku:elk-antler-santoku,
+      the-yellowstone-bbq:the-yellowstone-bbq:the-yellowstone-bbq,
+      8-chef-knife:8-chef-knife:8-chef-knife,
+      g-fusion-9-chef-knife:g-fusion-9-chef-knife:g-fusion-9-chef-knife,
+      8-western-chef-knife:8-western-chef-knife:8-western-chef-knife,
+      g-fusion-steak-knife:g-fusion-steak-knife:g-fusion-steak-knife,
+      g-fusion-3-paring-knife:g-fusion-3-paring-knife:g-fusion-3-paring-knife,
+      badlands-dry-shampoo-paste-wwai:badlands-dry-shampoo-paste-wwai:badlands-dry-shampoo-paste-wwai,
+      dart-pomade-stick:dart-pomade-stick:dart-pomade-stick,
+      outer-space-flexible-hairspray:outer-space-flexible-hairspray:outer-space-flexible-hairspray
+" -%}
+  
+  
+    {% render 'liquid_static_product_connection_json',
+      product_mapping_str: product_mapping_str,
+      use_mock_subscription: true
+    %}
+    
+    <script src="{{ 'pdp_connect_boilerplate_index.js' | asset_url }}" defer></script>  
+    <script src="{{ 'functionality-generator.js' | asset_url }}" defer></script>
+
+  {% endif %}
+  <!-- WWAI_PRODUCT_CONNECTOR: End -->
+  
+  {% schema %}
+  {
+    "name": "Empty Section",
+    "class": "empty-section",
+    "settings": [],
+    "blocks": [],
+    "presets": [
+      {
+        "name": "Default",
+        "category": "Custom"
+      }
+    ]
+  }
+{% endschema %}

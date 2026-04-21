@@ -1,0 +1,614 @@
+.section-{{ section.id }} .section_outer_container_section_class {
+  background: {{ section.settings.section_outer_container_background_color }};
+  
+  {% if section.settings.section_outer_container_max_width_mobile != "NA" %}
+    max-width: {{ section.settings.section_outer_container_max_width_mobile }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .section_outer_container_section_class {
+    {% if section.settings.section_outer_container_max_width_desktop != "NA" %}
+      max-width: {{ section.settings.section_outer_container_max_width_desktop }};
+    {% endif %}
+  }
+}
+{%- assign font_variable = section.settings.section_heading_font_family_font_weight | split: '|' | first -%}
+{%- render 'main_local-font', font_name: font_variable -%}
+.section-{{ section.id }} .section_heading_section_class {
+  text-align: {{ section.settings.section_heading_text_align_mobile }};
+}
+.section-{{ section.id }} .section_heading_section_class,
+.section-{{ section.id }} .section_heading_section_class > * {
+  font-family: {{ section.settings.section_heading_font_family_font_weight | split: '|' | first }};
+  font-weight: {{ section.settings.section_heading_font_family_font_weight | split: '|' | last }};
+  font-size: {{ section.settings.section_heading_font_size_mobile }}px;
+  color: {{ section.settings.section_heading_color }};
+  line-height: {{ section.settings.section_heading_line_height }};
+  
+  {% if section.settings.section_heading_text_transform != "none" %}
+    text-transform: {{ section.settings.section_heading_text_transform }};
+  {% endif %}
+  
+  {% if section.settings.section_heading_font_style != "none" %}
+    font-style: {{ section.settings.section_heading_font_style }};
+  {% endif %}
+  
+  {% if section.settings.section_heading_letter_spacing != "none" %}
+    letter-spacing: {{ section.settings.section_heading_letter_spacing }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .section_heading_section_class {
+    text-align: {{ section.settings.section_heading_text_align_desktop }};
+  }
+  .section-{{ section.id }} .section_heading_section_class,
+  .section-{{ section.id }} .section_heading_section_class > *  {
+    font-size: {{ section.settings.section_heading_font_size_desktop }}px;
+  }
+}
+.section-{{ section.id }} .discount_tag_container_section_class {
+  {% if section.settings.discount_tag_container_border_color != "transparent" %}
+    border-color: {{ section.settings.discount_tag_container_border_color }};
+  {% endif %}
+  
+  {% if section.settings.discount_tag_container_border_radius != 0.0 %}
+    border-radius: {{ section.settings.discount_tag_container_border_radius }}px;
+  {% endif %}
+  
+  {% if section.settings.discount_tag_container_border_width != -1.0 %}
+    border-width: {{ section.settings.discount_tag_container_border_width }}px;
+  {% endif %}
+  
+  {% if section.settings.discount_tag_container_border_style != "none" %}
+    border-style: {{ section.settings.discount_tag_container_border_style }};
+  {% endif %}
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'product_cards' %}
+    .section-{{ section.id }} .product_cards-{{ block.id }} .discount_tag_container_product_cards_block_class {
+      background: {{ block.settings.discount_tag_container_background_color }};
+    }
+  {% endif %}
+{% endfor %}
+{%- assign font_variable = section.settings.discount_tag_text_font_family_font_weight | split: '|' | first -%}
+{%- render 'main_local-font', font_name: font_variable -%}
+.section-{{ section.id }} .discount_tag_text_section_class {
+  text-align: {{ section.settings.discount_tag_text_text_align_mobile }};
+}
+.section-{{ section.id }} .discount_tag_text_section_class,
+.section-{{ section.id }} .discount_tag_text_section_class > * {
+  font-family: {{ section.settings.discount_tag_text_font_family_font_weight | split: '|' | first }};
+  font-weight: {{ section.settings.discount_tag_text_font_family_font_weight | split: '|' | last }};
+  font-size: {{ section.settings.discount_tag_text_font_size_mobile }}px;
+  line-height: {{ section.settings.discount_tag_text_line_height }};
+  
+  {% if section.settings.discount_tag_text_text_transform != "none" %}
+    text-transform: {{ section.settings.discount_tag_text_text_transform }};
+  {% endif %}
+  
+  {% if section.settings.discount_tag_text_font_style != "none" %}
+    font-style: {{ section.settings.discount_tag_text_font_style }};
+  {% endif %}
+  
+  {% if section.settings.discount_tag_text_letter_spacing != "none" %}
+    letter-spacing: {{ section.settings.discount_tag_text_letter_spacing }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .discount_tag_text_section_class {
+    text-align: {{ section.settings.discount_tag_text_text_align_desktop }};
+  }
+  .section-{{ section.id }} .discount_tag_text_section_class,
+  .section-{{ section.id }} .discount_tag_text_section_class > *  {
+    font-size: {{ section.settings.discount_tag_text_font_size_desktop }}px;
+  }
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'product_cards' %}
+    .section-{{ section.id }} .product_cards-{{ block.id }} .discount_tag_text_product_cards_block_class,
+    .section-{{ section.id }} .product_cards-{{ block.id }} .discount_tag_text_product_cards_block_class > * {
+      color: {{ block.settings.discount_tag_text_color }};
+    }
+  {% endif %}
+{% endfor %}
+.section-{{ section.id }} .product_card_container_section_class {
+  {% if section.settings.product_card_container_border_width != -1.0 %}
+    border-width: {{ section.settings.product_card_container_border_width }}px;
+  {% endif %}
+  
+  {% if section.settings.product_card_container_border_style != "none" %}
+    border-style: {{ section.settings.product_card_container_border_style }};
+  {% endif %}
+  
+  {% if section.settings.product_card_container_border_color != "transparent" %}
+    border-color: {{ section.settings.product_card_container_border_color }};
+  {% endif %}
+  
+  {% if section.settings.product_card_container_border_radius != -1.0 %}
+    border-radius: {{ section.settings.product_card_container_border_radius }}px;
+  {% endif %}
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'product_cards' %}
+    .section-{{ section.id }} .product_cards-{{ block.id }} .product_card_container_product_cards_block_class {
+      background: {{ block.settings.product_card_container_background_color }};
+    }
+  {% endif %}
+{% endfor %}
+.section-{{ section.id }} .product_image_section_class {
+  {% if section.settings.product_image_border_radius != 0.0 %}
+    border-radius: {{ section.settings.product_image_border_radius }}px;
+  {% endif %}
+  
+  {% if section.settings.product_image_border_width != -1.0 %}
+    border-width: {{ section.settings.product_image_border_width }}px;
+  {% endif %}
+  
+  {% if section.settings.product_image_border_style != "none" %}
+    border-style: {{ section.settings.product_image_border_style }};
+  {% endif %}
+  
+  {% if section.settings.product_image_margin_top != -1.0 %}
+    margin-top: {{ section.settings.product_image_margin_top }}px;
+  {% endif %}
+  
+  {% if section.settings.product_image_margin_bottom != -1.0 %}
+    margin-bottom: {{ section.settings.product_image_margin_bottom }}px;
+  {% endif %}
+  
+  {% if section.settings.product_image_margin_left != -1.0 %}
+    margin-left: {{ section.settings.product_image_margin_left }}px;
+  {% endif %}
+  
+  {% if section.settings.product_image_margin_right != -1.0 %}
+    margin-right: {{ section.settings.product_image_margin_right }}px;
+  {% endif %}
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'product_cards' %}
+    .section-{{ section.id }} .product_cards-{{ block.id }} .product_image_product_cards_block_class {
+      {% if block.settings.product_image_aspect_ratio_mobile != "auto" %}
+        aspect-ratio: {{ block.settings.product_image_aspect_ratio_mobile }};
+      {% endif %}
+      
+      {% if block.settings.product_image_object_fit_mobile != "NA" %}
+        object-fit: {{ block.settings.product_image_object_fit_mobile }};
+      {% endif %}
+      
+      {% if block.settings.product_image_border_color != "transparent" %}
+        border-color: {{ block.settings.product_image_border_color }};
+      {% endif %}
+    }
+    @media (min-width: 769px) {
+      .section-{{ section.id }} .product_cards-{{ block.id }} .product_image_product_cards_block_class {
+        {% if block.settings.product_image_aspect_ratio_desktop != "auto" %}
+          aspect-ratio: {{ block.settings.product_image_aspect_ratio_desktop }};
+        {% endif %}
+        
+        {% if block.settings.product_image_object_fit_desktop != "NA" %}
+          object-fit: {{ block.settings.product_image_object_fit_desktop }};
+        {% endif %}
+      }
+    }
+  {% endif %}
+{% endfor %}
+.section-{{ section.id }} .coupon_tag_container_section_class {
+  {% if section.settings.coupon_tag_container_border_color != "transparent" %}
+    border-color: {{ section.settings.coupon_tag_container_border_color }};
+  {% endif %}
+  
+  {% if section.settings.coupon_tag_container_border_radius != 0.0 %}
+    border-radius: {{ section.settings.coupon_tag_container_border_radius }}px;
+  {% endif %}
+  
+  {% if section.settings.coupon_tag_container_border_width != -1.0 %}
+    border-width: {{ section.settings.coupon_tag_container_border_width }}px;
+  {% endif %}
+  
+  {% if section.settings.coupon_tag_container_border_style != "none" %}
+    border-style: {{ section.settings.coupon_tag_container_border_style }};
+  {% endif %}
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'product_cards' %}
+    .section-{{ section.id }} .product_cards-{{ block.id }} .coupon_tag_container_product_cards_block_class {
+      background: {{ block.settings.coupon_tag_container_background_color }};
+    }
+  {% endif %}
+{% endfor %}
+{%- assign font_variable = section.settings.coupon_tag_text_font_family_font_weight | split: '|' | first -%}
+{%- render 'main_local-font', font_name: font_variable -%}
+.section-{{ section.id }} .coupon_tag_text_section_class {
+  text-align: {{ section.settings.coupon_tag_text_text_align_mobile }};
+}
+.section-{{ section.id }} .coupon_tag_text_section_class,
+.section-{{ section.id }} .coupon_tag_text_section_class > * {
+  font-family: {{ section.settings.coupon_tag_text_font_family_font_weight | split: '|' | first }};
+  font-weight: {{ section.settings.coupon_tag_text_font_family_font_weight | split: '|' | last }};
+  font-size: {{ section.settings.coupon_tag_text_font_size_mobile }}px;
+  line-height: {{ section.settings.coupon_tag_text_line_height }};
+  
+  {% if section.settings.coupon_tag_text_text_transform != "none" %}
+    text-transform: {{ section.settings.coupon_tag_text_text_transform }};
+  {% endif %}
+  
+  {% if section.settings.coupon_tag_text_font_style != "none" %}
+    font-style: {{ section.settings.coupon_tag_text_font_style }};
+  {% endif %}
+  
+  {% if section.settings.coupon_tag_text_letter_spacing != "none" %}
+    letter-spacing: {{ section.settings.coupon_tag_text_letter_spacing }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .coupon_tag_text_section_class {
+    text-align: {{ section.settings.coupon_tag_text_text_align_desktop }};
+  }
+  .section-{{ section.id }} .coupon_tag_text_section_class,
+  .section-{{ section.id }} .coupon_tag_text_section_class > *  {
+    font-size: {{ section.settings.coupon_tag_text_font_size_desktop }}px;
+  }
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'product_cards' %}
+    .section-{{ section.id }} .product_cards-{{ block.id }} .coupon_tag_text_product_cards_block_class,
+    .section-{{ section.id }} .product_cards-{{ block.id }} .coupon_tag_text_product_cards_block_class > * {
+      color: {{ block.settings.coupon_tag_text_color }};
+    }
+  {% endif %}
+{% endfor %}
+{%- assign font_variable = section.settings.coupon_code_text_font_family_font_weight | split: '|' | first -%}
+{%- render 'main_local-font', font_name: font_variable -%}
+.section-{{ section.id }} .coupon_code_text_section_class {
+  text-align: {{ section.settings.coupon_code_text_text_align_mobile }};
+}
+.section-{{ section.id }} .coupon_code_text_section_class,
+.section-{{ section.id }} .coupon_code_text_section_class > * {
+  font-family: {{ section.settings.coupon_code_text_font_family_font_weight | split: '|' | first }};
+  font-weight: {{ section.settings.coupon_code_text_font_family_font_weight | split: '|' | last }};
+  font-size: {{ section.settings.coupon_code_text_font_size_mobile }}px;
+  line-height: {{ section.settings.coupon_code_text_line_height }};
+  
+  {% if section.settings.coupon_code_text_text_transform != "none" %}
+    text-transform: {{ section.settings.coupon_code_text_text_transform }};
+  {% endif %}
+  
+  {% if section.settings.coupon_code_text_font_style != "none" %}
+    font-style: {{ section.settings.coupon_code_text_font_style }};
+  {% endif %}
+  
+  {% if section.settings.coupon_code_text_letter_spacing != "none" %}
+    letter-spacing: {{ section.settings.coupon_code_text_letter_spacing }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .coupon_code_text_section_class {
+    text-align: {{ section.settings.coupon_code_text_text_align_desktop }};
+  }
+  .section-{{ section.id }} .coupon_code_text_section_class,
+  .section-{{ section.id }} .coupon_code_text_section_class > *  {
+    font-size: {{ section.settings.coupon_code_text_font_size_desktop }}px;
+  }
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'product_cards' %}
+    .section-{{ section.id }} .product_cards-{{ block.id }} .coupon_code_text_product_cards_block_class,
+    .section-{{ section.id }} .product_cards-{{ block.id }} .coupon_code_text_product_cards_block_class > * {
+      color: {{ block.settings.coupon_code_text_color }};
+    }
+  {% endif %}
+{% endfor %}
+{%- assign font_variable = section.settings.brand_text_font_family_font_weight | split: '|' | first -%}
+{%- render 'main_local-font', font_name: font_variable -%}
+.section-{{ section.id }} .brand_text_section_class {
+  text-align: {{ section.settings.brand_text_text_align_mobile }};
+}
+.section-{{ section.id }} .brand_text_section_class,
+.section-{{ section.id }} .brand_text_section_class > * {
+  font-family: {{ section.settings.brand_text_font_family_font_weight | split: '|' | first }};
+  font-weight: {{ section.settings.brand_text_font_family_font_weight | split: '|' | last }};
+  font-size: {{ section.settings.brand_text_font_size_mobile }}px;
+  line-height: {{ section.settings.brand_text_line_height }};
+  
+  {% if section.settings.brand_text_text_transform != "none" %}
+    text-transform: {{ section.settings.brand_text_text_transform }};
+  {% endif %}
+  
+  {% if section.settings.brand_text_font_style != "none" %}
+    font-style: {{ section.settings.brand_text_font_style }};
+  {% endif %}
+  
+  {% if section.settings.brand_text_letter_spacing != "none" %}
+    letter-spacing: {{ section.settings.brand_text_letter_spacing }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .brand_text_section_class {
+    text-align: {{ section.settings.brand_text_text_align_desktop }};
+  }
+  .section-{{ section.id }} .brand_text_section_class,
+  .section-{{ section.id }} .brand_text_section_class > *  {
+    font-size: {{ section.settings.brand_text_font_size_desktop }}px;
+  }
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'product_cards' %}
+    .section-{{ section.id }} .product_cards-{{ block.id }} .brand_text_product_cards_block_class,
+    .section-{{ section.id }} .product_cards-{{ block.id }} .brand_text_product_cards_block_class > * {
+      color: {{ block.settings.brand_text_color }};
+    }
+  {% endif %}
+{% endfor %}
+{%- assign font_variable = section.settings.product_title_text_font_family_font_weight | split: '|' | first -%}
+{%- render 'main_local-font', font_name: font_variable -%}
+.section-{{ section.id }} .product_title_text_section_class {
+  text-align: {{ section.settings.product_title_text_text_align_mobile }};
+}
+.section-{{ section.id }} .product_title_text_section_class,
+.section-{{ section.id }} .product_title_text_section_class > * {
+  font-family: {{ section.settings.product_title_text_font_family_font_weight | split: '|' | first }};
+  font-weight: {{ section.settings.product_title_text_font_family_font_weight | split: '|' | last }};
+  font-size: {{ section.settings.product_title_text_font_size_mobile }}px;
+  line-height: {{ section.settings.product_title_text_line_height }};
+  
+  {% if section.settings.product_title_text_text_transform != "none" %}
+    text-transform: {{ section.settings.product_title_text_text_transform }};
+  {% endif %}
+  
+  {% if section.settings.product_title_text_font_style != "none" %}
+    font-style: {{ section.settings.product_title_text_font_style }};
+  {% endif %}
+  
+  {% if section.settings.product_title_text_letter_spacing != "none" %}
+    letter-spacing: {{ section.settings.product_title_text_letter_spacing }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .product_title_text_section_class {
+    text-align: {{ section.settings.product_title_text_text_align_desktop }};
+  }
+  .section-{{ section.id }} .product_title_text_section_class,
+  .section-{{ section.id }} .product_title_text_section_class > *  {
+    font-size: {{ section.settings.product_title_text_font_size_desktop }}px;
+  }
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'product_cards' %}
+    .section-{{ section.id }} .product_cards-{{ block.id }} .product_title_text_product_cards_block_class,
+    .section-{{ section.id }} .product_cards-{{ block.id }} .product_title_text_product_cards_block_class > * {
+      color: {{ block.settings.product_title_text_color }};
+    }
+  {% endif %}
+{% endfor %}
+{%- assign font_variable = section.settings.product_price_text_font_family_font_weight | split: '|' | first -%}
+{%- render 'main_local-font', font_name: font_variable -%}
+.section-{{ section.id }} .product_price_text_section_class {
+  text-align: {{ section.settings.product_price_text_text_align_mobile }};
+}
+.section-{{ section.id }} .product_price_text_section_class,
+.section-{{ section.id }} .product_price_text_section_class > * {
+  font-family: {{ section.settings.product_price_text_font_family_font_weight | split: '|' | first }};
+  font-weight: {{ section.settings.product_price_text_font_family_font_weight | split: '|' | last }};
+  font-size: {{ section.settings.product_price_text_font_size_mobile }}px;
+  line-height: {{ section.settings.product_price_text_line_height }};
+  
+  {% if section.settings.product_price_text_text_transform != "none" %}
+    text-transform: {{ section.settings.product_price_text_text_transform }};
+  {% endif %}
+  
+  {% if section.settings.product_price_text_font_style != "none" %}
+    font-style: {{ section.settings.product_price_text_font_style }};
+  {% endif %}
+  
+  {% if section.settings.product_price_text_letter_spacing != "none" %}
+    letter-spacing: {{ section.settings.product_price_text_letter_spacing }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .product_price_text_section_class {
+    text-align: {{ section.settings.product_price_text_text_align_desktop }};
+  }
+  .section-{{ section.id }} .product_price_text_section_class,
+  .section-{{ section.id }} .product_price_text_section_class > *  {
+    font-size: {{ section.settings.product_price_text_font_size_desktop }}px;
+  }
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'product_cards' %}
+    .section-{{ section.id }} .product_cards-{{ block.id }} .product_price_text_product_cards_block_class,
+    .section-{{ section.id }} .product_cards-{{ block.id }} .product_price_text_product_cards_block_class > * {
+      color: {{ block.settings.product_price_text_color }};
+    }
+  {% endif %}
+{% endfor %}
+{%- assign font_variable = section.settings.product_discounted_price_text_font_family_font_weight | split: '|' | first -%}
+{%- render 'main_local-font', font_name: font_variable -%}
+.section-{{ section.id }} .product_discounted_price_text_section_class {
+  text-align: {{ section.settings.product_discounted_price_text_text_align_mobile }};
+}
+.section-{{ section.id }} .product_discounted_price_text_section_class,
+.section-{{ section.id }} .product_discounted_price_text_section_class > * {
+  font-family: {{ section.settings.product_discounted_price_text_font_family_font_weight | split: '|' | first }};
+  font-weight: {{ section.settings.product_discounted_price_text_font_family_font_weight | split: '|' | last }};
+  font-size: {{ section.settings.product_discounted_price_text_font_size_mobile }}px;
+  line-height: {{ section.settings.product_discounted_price_text_line_height }};
+  
+  {% if section.settings.product_discounted_price_text_text_transform != "none" %}
+    text-transform: {{ section.settings.product_discounted_price_text_text_transform }};
+  {% endif %}
+  
+  {% if section.settings.product_discounted_price_text_font_style != "none" %}
+    font-style: {{ section.settings.product_discounted_price_text_font_style }};
+  {% endif %}
+  
+  {% if section.settings.product_discounted_price_text_letter_spacing != "none" %}
+    letter-spacing: {{ section.settings.product_discounted_price_text_letter_spacing }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .product_discounted_price_text_section_class {
+    text-align: {{ section.settings.product_discounted_price_text_text_align_desktop }};
+  }
+  .section-{{ section.id }} .product_discounted_price_text_section_class,
+  .section-{{ section.id }} .product_discounted_price_text_section_class > *  {
+    font-size: {{ section.settings.product_discounted_price_text_font_size_desktop }}px;
+  }
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'product_cards' %}
+    .section-{{ section.id }} .product_cards-{{ block.id }} .product_discounted_price_text_product_cards_block_class,
+    .section-{{ section.id }} .product_cards-{{ block.id }} .product_discounted_price_text_product_cards_block_class > * {
+      color: {{ block.settings.product_discounted_price_text_color }};
+    }
+  {% endif %}
+{% endfor %}
+.section-{{ section.id }} .shop_now_button_section_class {
+  display: inline-block;
+  cursor: pointer;
+}
+
+.section-{{ section.id }} .shop_now_button_section_class,
+.section-{{ section.id }} .shop_now_button_section_class > * {
+  {% if section.settings.shop_now_button_font_style != "none" %}
+    font-style: {{ section.settings.shop_now_button_font_style }};
+  {% endif %}
+  
+  {% if section.settings.shop_now_button_line_height != "none" %}
+    line-height: {{ section.settings.shop_now_button_line_height }};
+  {% endif %}
+  
+  {% if section.settings.shop_now_button_letter_spacing != "none" %}
+    letter-spacing: {{ section.settings.shop_now_button_letter_spacing }};
+  {% endif %}
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'product_cards' %}
+    {%- assign font_variable = block.settings.shop_now_button_font_family_font_weight | split: '|' | first -%}
+    {%- render 'main_local-font', font_name: font_variable -%}
+    .section-{{ section.id }} .product_cards-{{ block.id }} .shop_now_button_product_cards_block_class {
+      display: inline-block;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 0 #fff, 3px 3px 0 1px #121212;
+      transition: box-shadow .2s, transform .2s;
+    }
+    
+    .section-{{ section.id }} .product_cards-{{ block.id }} .shop_now_button_product_cards_block_class {
+      background: {{ block.settings.shop_now_button_background_color }};
+      border-radius: {{ block.settings.shop_now_button_border_radius }}px;
+      min-width: {{ block.settings.shop_now_button_min_width_mobile }};
+      
+      {% if block.settings.shop_now_button_border_color != "transparent" %}
+        border-color: {{ block.settings.shop_now_button_border_color }};
+      {% endif %}
+      
+      {% if block.settings.shop_now_button_border_style != "none" %}
+        border-style: {{ block.settings.shop_now_button_border_style }};
+      {% endif %}
+      
+      {% if block.settings.shop_now_button_border_width != -1.0 %}
+        border-width: {{ block.settings.shop_now_button_border_width }}px;
+      {% endif %}
+      
+      {% if block.settings.shop_now_button_padding_top_mobile != -1.0 %}
+        padding-top: {{ block.settings.shop_now_button_padding_top_mobile }}px;
+      {% endif %}
+      
+      {% if block.settings.shop_now_button_padding_bottom_mobile != -1.0 %}
+        padding-bottom: {{ block.settings.shop_now_button_padding_bottom_mobile }}px;
+      {% endif %}
+      
+      {% if block.settings.shop_now_button_padding_right_mobile != -1.0 %}
+        padding-right: {{ block.settings.shop_now_button_padding_right_mobile }}px;
+      {% endif %}
+      
+      {% if block.settings.shop_now_button_padding_left_mobile != -1.0 %}
+        padding-left: {{ block.settings.shop_now_button_padding_left_mobile }}px;
+      {% endif %}
+      
+      {% if block.settings.shop_now_button_margin_top_mobile != -1.0 %}
+        margin-top: {{ block.settings.shop_now_button_margin_top_mobile }}px;
+      {% endif %}
+      
+      {% if block.settings.shop_now_button_margin_bottom_mobile != -1.0 %}
+        margin-bottom: {{ block.settings.shop_now_button_margin_bottom_mobile }}px;
+      {% endif %}
+    }
+    .section-{{ section.id }} .product_cards-{{ block.id }} .shop_now_button_product_cards_block_class,
+    .section-{{ section.id }} .product_cards-{{ block.id }} .shop_now_button_product_cards_block_class > * {
+      color: {{ block.settings.shop_now_button_color }};
+      font-family: {{ block.settings.shop_now_button_font_family_font_weight | split: '|' | first }};
+      font-weight: {{ block.settings.shop_now_button_font_family_font_weight | split: '|' | last }};
+      font-size: {{ block.settings.shop_now_button_font_size_mobile }}px;
+      
+      {% if block.settings.shop_now_button_text_decoration != "NA" %}
+        text-decoration: {{ block.settings.shop_now_button_text_decoration }};
+      {% endif %}
+      
+      {% if block.settings.shop_now_button_text_transform != "none" %}
+        text-transform: {{ block.settings.shop_now_button_text_transform }};
+      {% endif %}
+    }
+    .section-{{ section.id }} .product_cards-{{ block.id }} .shop_now_button_product_cards_block_class:hover {
+      {% if block.settings.shop_now_button_background_color_hover != "transparent" %}
+        background: {{ block.settings.shop_now_button_background_color_hover }};
+      {% endif %}
+      
+      {% if block.settings.shop_now_button_border_color_hover != "transparent" %}
+        border-color: {{ block.settings.shop_now_button_border_color_hover }};
+      {% endif %}
+    }
+    .section-{{ section.id }} .product_cards-{{ block.id }} .shop_now_button_product_cards_block_class:hover,
+    .section-{{ section.id }} .product_cards-{{ block.id }} .shop_now_button_product_cards_block_class:hover > *  {
+      {% if block.settings.shop_now_button_color_hover != "transparent" %}
+        color: {{ block.settings.shop_now_button_color_hover }};
+      {% endif %}
+    }
+    @media (min-width: 769px) {
+      .section-{{ section.id }} .product_cards-{{ block.id }} .shop_now_button_product_cards_block_class {
+        min-width: {{ block.settings.shop_now_button_min_width_desktop }};
+        
+        {% if block.settings.shop_now_button_padding_top_desktop != -1.0 %}
+          padding-top: {{ block.settings.shop_now_button_padding_top_desktop }}px;
+        {% endif %}
+        
+        {% if block.settings.shop_now_button_padding_bottom_desktop != -1.0 %}
+          padding-bottom: {{ block.settings.shop_now_button_padding_bottom_desktop }}px;
+        {% endif %}
+        
+        {% if block.settings.shop_now_button_padding_right_desktop != -1.0 %}
+          padding-right: {{ block.settings.shop_now_button_padding_right_desktop }}px;
+        {% endif %}
+        
+        {% if block.settings.shop_now_button_padding_left_desktop != -1.0 %}
+          padding-left: {{ block.settings.shop_now_button_padding_left_desktop }}px;
+        {% endif %}
+        
+        {% if block.settings.shop_now_button_margin_top_desktop != -1.0 %}
+          margin-top: {{ block.settings.shop_now_button_margin_top_desktop }}px;
+        {% endif %}
+        
+        {% if block.settings.shop_now_button_margin_bottom_desktop != -1.0 %}
+          margin-bottom: {{ block.settings.shop_now_button_margin_bottom_desktop }}px;
+        {% endif %}
+      }
+      .section-{{ section.id }} .product_cards-{{ block.id }} .shop_now_button_product_cards_block_class,
+      .section-{{ section.id }} .product_cards-{{ block.id }} .shop_now_button_product_cards_block_class > *  {
+        font-size: {{ block.settings.shop_now_button_font_size_desktop }}px;
+      }
+    }
+  {% endif %}
+{% endfor %}
+
+

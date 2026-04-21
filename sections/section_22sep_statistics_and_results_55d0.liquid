@@ -1,0 +1,1427 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+{% style %}
+  {% render 'section_22sep_statistics_and_results_55d0_css', section: section %}
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+  <section class="section-{{ section.id }}">
+    <div class="outer_container_section_class {% if section.settings.outer_container_full_width_layout %} wwai-w-full{% else %} wwai-page-width{% endif %} wwai-mx-auto">
+      <div class="px-[32px] py-[40px] md:px-[80px] md:pt-[40px] flex flex-col gap-[32px] md:gap-[66px]">
+        <div>
+          {%- render 'main_text',
+            text: section.settings.section_heading_text_content,
+            text_class: 'section_heading_section_class',
+            heading_level: section.settings.section_heading_heading_level,
+            element_id: 'section_heading',
+            block_type: 'wwai_base_settings',
+            block_index: -1
+          -%}
+        </div>
+
+        <div class="md:grid md:grid-rows-1 md:grid-cols-{{ section.blocks.size }} gap-[20px]">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'red_flag_cards' -%}
+                <div class="red_flag_cards-{{ block.id }}" {{ block.shopify_attributes }}>
+                  <div class="red_flag_card_container_red_flag_cards_block_class red_flag_card_container_section_class h-full flex flex-col gap-[24px] p-[16px] items-center justify-start mb-[20px] md:mb-[0]"
+                    data-wwai-element-id="red_flag_card_container"
+                    data-wwai-block-type="red_flag_cards"
+                    data-wwai-block-index={{ forloop.index0 }}
+                  >
+                    {% assign class = 'red_flag_image_section_class red_flag_image_red_flag_cards_block_class aspect-[411/274] object-cover' %}
+                    {%- render 'main_image',
+                      desktop_src: block.settings.red_flag_image_src_desktop,
+                      mobile_src: block.settings.red_flag_image_src_mobile,
+                      class: class,
+                      alt: block.settings.red_flag_image_alt,
+                      loading: block.settings.red_flag_image_lazy_loading,
+                      fetchpriority: block.settings.red_flag_image_fetch_priority,
+                      desktopSize: '50vw',
+                      mobileSize: '50vw',
+                      decoding: 'async',
+                      element_id: 'red_flag_image',
+                      block_type: 'red_flag_cards',
+                      block_index: forloop.index0
+                    -%}
+                    <div class="flex justify-center gap-[5px]">
+                      {%- render 'main_text',
+                        text: block.settings.red_flag_block_number_text_content,
+                        text_class: 'red_flag_block_number_red_flag_cards_block_class red_flag_block_number_section_class',
+                        heading_level: block.settings.red_flag_block_number_heading_level,
+                        element_id: 'red_flag_block_number',
+                        block_type: 'red_flag_cards',
+                        block_index: forloop.index0
+                      -%}
+                      {%- render 'main_text',
+                        text: block.settings.red_flag_title_text_content,
+                        text_class: 'red_flag_title_red_flag_cards_block_class red_flag_title_section_class',
+                        heading_level: block.settings.red_flag_title_heading_level,
+                        element_id: 'red_flag_title',
+                        block_type: 'red_flag_cards',
+                        block_index: forloop.index0
+                      -%}
+                    </div>
+                    {%- render 'main_text',
+                      text: block.settings.red_flag_description_text_content,
+                      text_class: 'red_flag_description_section_class red_flag_description_red_flag_cards_block_class',
+                      heading_level: block.settings.red_flag_description_heading_level,
+                      element_id: 'red_flag_description',
+                      block_type: 'red_flag_cards',
+                      block_index: forloop.index0
+                    -%}
+                  </div>
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "SP_55d0",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Outer Container"
+    },
+    {
+      "type": "header",
+      "content": "Outer Container Styles (Outer Container)"
+    },
+    {
+      "id": "outer_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "outer_container_max_width_mobile",
+      "type": "text",
+      "label": "Max Width (Mobile)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_container_max_width_desktop",
+      "type": "text",
+      "label": "Max Width (Desktop)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_container_full_width_layout",
+      "type": "checkbox",
+      "label": "Full Width Layout",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section Heading"
+    },
+    {
+      "type": "header",
+      "content": "Text Content (Section Heading)"
+    },
+    {
+      "id": "section_heading_text_content",
+      "type": "richtext",
+      "label": "Text Content",
+      "default": "<p></p>"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Section Heading)"
+    },
+    {
+      "id": "section_heading_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "Arial|400",
+      "options": [
+        {  
+          "value": "Gelica|400",
+          "label": "Gelica 400"
+        },
+        {
+          "value": "Gelica|600",
+          "label": "Gelica 600"
+        },
+        {
+          "value": "SofiaPro|400",
+          "label": "SofiaPro 400"
+        },
+        {
+          "value": "SofiaPro|700",
+          "label": "SofiaPro 700"
+        },
+        {
+          "value": "Roboto|400",
+          "label": "Roboto 400"
+        },
+        {
+          "value": "Roboto|700",
+          "label": "Roboto 700"
+        },
+        {
+          "value": "Arial|400",
+          "label": "Arial 400"
+        },
+        {
+          "value": "Georgia|400",
+          "label": "Georgia 400"
+        },
+        {
+          "value": "Georgia|700",
+          "label": "Georgia 700"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "section_heading_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Section Heading)"
+    },
+    {
+      "id": "section_heading_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_color",
+      "type": "color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "id": "section_heading_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "section_heading_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "section_heading_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Ada (Section Heading)"
+    },
+    {
+      "id": "section_heading_heading_level",
+      "type": "select",
+      "label": "Heading Level",
+      "default": "div",
+      "options": [
+        {
+          "value": "div",
+          "label": "Div"
+        },
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "p",
+          "label": "P"
+        },
+        {
+          "value": "span",
+          "label": "Span"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Red Flag Card Container"
+    },
+    {
+      "type": "header",
+      "content": "Container Styles (Red Flag Card Container)"
+    },
+    {
+      "id": "red_flag_card_container_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "id": "red_flag_card_container_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "dashed",
+          "label": "Dashed"
+        },
+        {
+          "value": "dotted",
+          "label": "Dotted"
+        },
+        {
+          "value": "double",
+          "label": "Double"
+        }
+      ]
+    },
+    {
+      "id": "red_flag_card_container_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "red_flag_card_container_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": -1,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Red Flag Image"
+    },
+    {
+      "type": "header",
+      "content": "Image Styles (Red Flag Image)"
+    },
+    {
+      "id": "red_flag_image_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": 0,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "id": "red_flag_image_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "id": "red_flag_image_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Padding And Margin (Red Flag Image)"
+    },
+    {
+      "id": "red_flag_image_margin_top",
+      "type": "range",
+      "label": "Margin Top",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "red_flag_image_margin_bottom",
+      "type": "range",
+      "label": "Margin Bottom",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "red_flag_image_margin_left",
+      "type": "range",
+      "label": "Margin Left",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "red_flag_image_margin_right",
+      "type": "range",
+      "label": "Margin Right",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Red Flag Block Number"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Red Flag Block Number)"
+    },
+    {
+      "id": "red_flag_block_number_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "Arial|400",
+      "options": [
+        {  
+          "value": "Gelica|400",
+          "label": "Gelica 400"
+        },
+        {
+          "value": "Gelica|600",
+          "label": "Gelica 600"
+        },
+        {
+          "value": "SofiaPro|400",
+          "label": "SofiaPro 400"
+        },
+        {
+          "value": "SofiaPro|700",
+          "label": "SofiaPro 700"
+        },
+        {
+          "value": "Roboto|400",
+          "label": "Roboto 400"
+        },
+        {
+          "value": "Roboto|700",
+          "label": "Roboto 700"
+        },
+        {
+          "value": "Arial|400",
+          "label": "Arial 400"
+        },
+        {
+          "value": "Georgia|400",
+          "label": "Georgia 400"
+        },
+        {
+          "value": "Georgia|700",
+          "label": "Georgia 700"
+        }
+      ]
+    },
+    {
+      "id": "red_flag_block_number_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "red_flag_block_number_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Red Flag Block Number)"
+    },
+    {
+      "id": "red_flag_block_number_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "red_flag_block_number_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "red_flag_block_number_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "red_flag_block_number_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "red_flag_block_number_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "red_flag_block_number_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Red Flag Title"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Red Flag Title)"
+    },
+    {
+      "id": "red_flag_title_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "Arial|400",
+      "options": [
+        {  
+          "value": "Gelica|400",
+          "label": "Gelica 400"
+        },
+        {
+          "value": "Gelica|600",
+          "label": "Gelica 600"
+        },
+        {
+          "value": "SofiaPro|400",
+          "label": "SofiaPro 400"
+        },
+        {
+          "value": "SofiaPro|700",
+          "label": "SofiaPro 700"
+        },
+        {
+          "value": "Roboto|400",
+          "label": "Roboto 400"
+        },
+        {
+          "value": "Roboto|700",
+          "label": "Roboto 700"
+        },
+        {
+          "value": "Arial|400",
+          "label": "Arial 400"
+        },
+        {
+          "value": "Georgia|400",
+          "label": "Georgia 400"
+        },
+        {
+          "value": "Georgia|700",
+          "label": "Georgia 700"
+        }
+      ]
+    },
+    {
+      "id": "red_flag_title_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "red_flag_title_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Red Flag Title)"
+    },
+    {
+      "id": "red_flag_title_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "red_flag_title_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "red_flag_title_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "red_flag_title_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "red_flag_title_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "red_flag_title_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Red Flag Description"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Red Flag Description)"
+    },
+    {
+      "id": "red_flag_description_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "Arial|400",
+      "options": [
+        {  
+          "value": "Gelica|400",
+          "label": "Gelica 400"
+        },
+        {
+          "value": "Gelica|600",
+          "label": "Gelica 600"
+        },
+        {
+          "value": "SofiaPro|400",
+          "label": "SofiaPro 400"
+        },
+        {
+          "value": "SofiaPro|700",
+          "label": "SofiaPro 700"
+        },
+        {
+          "value": "Roboto|400",
+          "label": "Roboto 400"
+        },
+        {
+          "value": "Roboto|700",
+          "label": "Roboto 700"
+        },
+        {
+          "value": "Arial|400",
+          "label": "Arial 400"
+        },
+        {
+          "value": "Georgia|400",
+          "label": "Georgia 400"
+        },
+        {
+          "value": "Georgia|700",
+          "label": "Georgia 700"
+        }
+      ]
+    },
+    {
+      "id": "red_flag_description_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "red_flag_description_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Red Flag Description)"
+    },
+    {
+      "id": "red_flag_description_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "red_flag_description_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "red_flag_description_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "red_flag_description_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "red_flag_description_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "red_flag_description_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "red_flag_cards",
+      "name": "Red Flag Cards",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Red Flag Card Container"
+        },
+        {
+          "type": "header",
+          "content": "Container Styles (Red Flag Card Container)"
+        },
+        {
+          "id": "red_flag_card_container_background_color",
+          "type": "color_background",
+          "label": "Background Color",
+          "default": "transparent"
+        },
+        {
+          "type": "header",
+          "content": "Red Flag Image"
+        },
+        {
+          "type": "header",
+          "content": "Image Content (Red Flag Image)"
+        },
+        {
+          "id": "red_flag_image_src_mobile",
+          "type": "image_picker",
+          "label": "Src (Mobile)"
+        },
+        {
+          "id": "red_flag_image_src_desktop",
+          "type": "image_picker",
+          "label": "Src (Desktop)"
+        },
+        {
+          "id": "red_flag_image_lazy_loading",
+          "type": "select",
+          "label": "Lazy Loading",
+          "default": "lazy",
+          "options": [
+            {
+              "value": "lazy",
+              "label": "Lazy"
+            },
+            {
+              "value": "eager",
+              "label": "Eager"
+            }
+          ]
+        },
+        {
+          "id": "red_flag_image_fetch_priority",
+          "type": "select",
+          "label": "Fetch Priority",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Image Size (Red Flag Image)"
+        },
+        {
+          "id": "red_flag_image_aspect_ratio_mobile",
+          "type": "text",
+          "label": "Aspect Ratio (Mobile)",
+          "default": "auto"
+        },
+        {
+          "id": "red_flag_image_aspect_ratio_desktop",
+          "type": "text",
+          "label": "Aspect Ratio (Desktop)",
+          "default": "auto"
+        },
+        {
+          "id": "red_flag_image_object_fit_mobile",
+          "type": "select",
+          "label": "Object Fit (Mobile)",
+          "default": "NA",
+          "options": [
+            {
+              "value": "cover",
+              "label": "Cover"
+            },
+            {
+              "value": "contain",
+              "label": "Contain"
+            },
+            {
+              "value": "NA",
+              "label": "Na"
+            }
+          ]
+        },
+        {
+          "id": "red_flag_image_object_fit_desktop",
+          "type": "select",
+          "label": "Object Fit (Desktop)",
+          "default": "NA",
+          "options": [
+            {
+              "value": "cover",
+              "label": "Cover"
+            },
+            {
+              "value": "contain",
+              "label": "Contain"
+            },
+            {
+              "value": "NA",
+              "label": "Na"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Image Styles (Red Flag Image)"
+        },
+        {
+          "id": "red_flag_image_border_color",
+          "type": "color",
+          "label": "Border Color",
+          "default": "transparent"
+        },
+        {
+          "type": "header",
+          "content": "Ada (Red Flag Image)"
+        },
+        {
+          "id": "red_flag_image_alt",
+          "type": "text",
+          "label": "Alt",
+          "default": "brand image"
+        },
+        {
+          "type": "header",
+          "content": "Red Flag Block Number"
+        },
+        {
+          "type": "header",
+          "content": "Text Content (Red Flag Block Number)"
+        },
+        {
+          "id": "red_flag_block_number_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p></p>"
+        },
+        {
+          "type": "header",
+          "content": "Text Styles (Red Flag Block Number)"
+        },
+        {
+          "id": "red_flag_block_number_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Ada (Red Flag Block Number)"
+        },
+        {
+          "id": "red_flag_block_number_heading_level",
+          "type": "select",
+          "label": "Heading Level",
+          "default": "div",
+          "options": [
+            {
+              "value": "div",
+              "label": "Div"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            },
+            {
+              "value": "p",
+              "label": "P"
+            },
+            {
+              "value": "span",
+              "label": "Span"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Red Flag Title"
+        },
+        {
+          "type": "header",
+          "content": "Text Content (Red Flag Title)"
+        },
+        {
+          "id": "red_flag_title_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p></p>"
+        },
+        {
+          "type": "header",
+          "content": "Text Styles (Red Flag Title)"
+        },
+        {
+          "id": "red_flag_title_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Ada (Red Flag Title)"
+        },
+        {
+          "id": "red_flag_title_heading_level",
+          "type": "select",
+          "label": "Heading Level",
+          "default": "div",
+          "options": [
+            {
+              "value": "div",
+              "label": "Div"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            },
+            {
+              "value": "p",
+              "label": "P"
+            },
+            {
+              "value": "span",
+              "label": "Span"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Red Flag Description"
+        },
+        {
+          "type": "header",
+          "content": "Text Content (Red Flag Description)"
+        },
+        {
+          "id": "red_flag_description_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p></p>"
+        },
+        {
+          "type": "header",
+          "content": "Text Styles (Red Flag Description)"
+        },
+        {
+          "id": "red_flag_description_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Ada (Red Flag Description)"
+        },
+        {
+          "id": "red_flag_description_heading_level",
+          "type": "select",
+          "label": "Heading Level",
+          "default": "div",
+          "options": [
+            {
+              "value": "div",
+              "label": "Div"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            },
+            {
+              "value": "p",
+              "label": "P"
+            },
+            {
+              "value": "span",
+              "label": "Span"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SP_55d0"
+    }
+  ]
+}
+{% endschema %}

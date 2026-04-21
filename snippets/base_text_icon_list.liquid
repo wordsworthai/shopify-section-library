@@ -1,0 +1,51 @@
+{% style %}
+  {% render 'base_text_icon_list_css' %}
+{% endstyle %}
+
+<div class="wwai-isolated-block" {{ block.shopify_attributes }}>
+    {%- for block in section.blocks -%}
+        {%- case block.type -%}
+            {%- when 'text_icon_list' -%}
+            <div class="text_icon_list_wrap text_icon_list-{{ block.id }}" {{ block.shopify_attributes }}>
+                <div class="base_text_icon_wrapper">
+
+                    {% for i in (1..6) %}
+                        {% assign text_id = 'icon_text_content_' | append: i %}
+                        {% assign icon_id = 'text_icon_svg_text_' | append: i %}
+                        {% assign icon_url_id = 'text_icon_url_' | append: i %}
+
+                        {% if block.settings[text_id] != blank %}
+                            <div class="base_text_icon_container">
+                                {% if block.settings[icon_id] != blank or block.settings[icon_url_id] != blank %}
+                                    {% assign aria_label = block.settings[text_id] | strip_html | append: ' Icon' %}
+                                    {%- render 'main_icon',
+                                        icon_svg_text: block.settings[icon_id],
+                                        icon_url: block.settings[icon_url_id],
+                                        icon_width: block.settings.text_icon_width_mobile,
+                                        icon_height: block.settings.text_icon_height_mobile,
+                                        icon_class: 'text_icon_block_class',
+                                        aria_label: aria_label,
+                                        loading: 'lazy',
+                                        element_id: 'text_icon_block',
+                                        block_type: 'text_icon',
+                                        block_index: forloop.index0
+                                    -%}
+                                {% endif %}
+                                {% if block.settings[text_id] != blank %}
+                                    {%- render 'main_text',
+                                        text: block.settings[text_id],
+                                        text_class: 'icon_text_block_class',
+                                        heading_level: 'div',
+                                        element_id: 'icon_text',
+                                        block_type: 'icon_text',
+                                        block_index: forloop.index0
+                                    -%}
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        {%- endcase -%}
+    {%- endfor -%}
+</div>

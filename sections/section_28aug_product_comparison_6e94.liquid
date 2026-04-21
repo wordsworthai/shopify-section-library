@@ -1,0 +1,2741 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+{% style %}
+  {% render 'section_28aug_product_comparison_6e94_css', section: section %}
+{% endstyle %}
+{% style %}
+  .section-{{ section.id }} .plan_price_text_pricing_card_block_block_class {
+    display: flex;
+  }
+  .section-{{ section.id }} .plan_price_text_pricing_card_block_block_class strong {
+    font-size: 25px!important;
+  }
+
+  @media (min-width: 769px) {
+    .section-{{ section.id }} .plan_price_text_pricing_card_block_block_class strong {
+      font-size: 31px!important;
+    }
+    .pricing_card_block_wrap:nth-child(3) .plan_price_text_pricing_card_block_block_class strong,
+    .pricing_card_block_wrap:nth-child(1) .plan_price_text_pricing_card_block_block_class strong {
+      font-size: 25px!important;
+    }
+  }
+{% endstyle %}
+<div class="wwai-isolated-section">
+  <section class="section-{{ section.id }}">
+    <div class="section_outer_container_section_class {% if section.settings.section_outer_container_full_width_layout %} wwai-w-full{% else %} wwai-page-width{% endif %} wwai-mx-auto py-[24px] px-[27px] md:py-[48px] md:px-[145px]">
+      <div class="flex md:flex-row flex-col items-center justify-items-center md:gap-[48px] gap-[24px]">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'pricing_card_block' -%}
+              <div class="pricing_card_block-{{ block.id }} pricing_card_block_wrap max-md:w-[100%]" {{ block.shopify_attributes }}>
+                <div class="pricing_card_container_pricing_card_block_block_class flex flex-col md:gap-[24px] gap-[16px] md:p-[30px] py-[30px] px-[24px] relative" data-wwai-element-id="pricing_card_container" data-wwai-block-type="pricing_card_block" data-wwai-block-index={{ forloop.index0 }}>
+                  <div class="absolute top-0 right-0 md:w-[111px] md:h-[119px] w-[100px] h-[107px]">
+                    {% if block.settings.plan_overlay_image_src_desktop or block.settings.plan_overlay_image_src_mobile %}
+                      {%- render 'main_image',
+                          desktop_src: block.settings.plan_overlay_image_src_desktop,
+                          mobile_src: block.settings.plan_overlay_image_src_mobile,
+                          class: 'plan_overlay_image_pricing_card_block_block_class',
+                          alt: block.settings.plan_overlay_image_alt,
+                          loading: block.settings.plan_overlay_image_lazy_loading,
+                          fetchpriority: block.settings.plan_overlay_image_fetch_priority,
+                          desktopSize: '50vw',
+                          mobileSize: '50vw',
+                          decoding: 'async',
+                          element_id: 'plan_overlay_image',
+                          block_type: 'pricing_card_block',
+                          block_index: forloop.index0
+                      -%}
+                    {% endif %}
+                  </div>
+                  <div class="plan_tag_container_pricing_card_block_block_class md:px-[15px] md:py-[10px] px-[12px] py-[8px] w-fit" data-wwai-element-id="plan_tag_container" data-wwai-block-type="pricing_card_block" data-wwai-block-index={{ forloop.index0 }}>
+                      {%- render 'main_text',
+                        text: block.settings.plan_tag_text_text_content,
+                        text_class: 'plan_tag_text_pricing_card_block_block_class',
+                        heading_level: block.settings.plan_tag_text_heading_level,
+                        element_id: 'plan_tag_text',
+                        block_type: 'pricing_card_block',
+                        block_index: forloop.index0
+                    -%}
+                  </div>
+                
+                  {%- render 'main_text',
+                      text: block.settings.plan_starting_at_text_text_content,
+                      text_class: 'plan_starting_at_text_pricing_card_block_block_class',
+                      heading_level: block.settings.plan_starting_at_text_heading_level,
+                      element_id: 'plan_starting_at_text',
+                      block_type: 'pricing_card_block',
+                      block_index: forloop.index0
+                  -%}
+                  <div class="flex flew-row items-end justify-items-start">
+                    {%- render 'main_text',
+                        text: block.settings.plan_price_text_text_content,
+                        text_class: 'plan_price_text_pricing_card_block_block_class',
+                        heading_level: block.settings.plan_price_text_heading_level,
+                        element_id: 'plan_price_text',
+                        block_type: 'pricing_card_block',
+                        block_index: forloop.index0
+                    -%}
+                    {%- render 'main_text',
+                        text: block.settings.plan_price_unit_text_text_content,
+                        text_class: 'plan_price_unit_text_pricing_card_block_block_class',
+                        heading_level: block.settings.plan_price_unit_text_heading_level,
+                        element_id: 'plan_price_unit_text',
+                        block_type: 'pricing_card_block',
+                        block_index: forloop.index0
+                    -%}
+                  </div>
+                  {%- render 'main_text',
+                      text: block.settings.plan_billing_cycle_text_text_content,
+                      text_class: 'plan_billing_cycle_text_pricing_card_block_block_class',
+                      heading_level: block.settings.plan_billing_cycle_text_heading_level,
+                      element_id: 'plan_billing_cycle_text',
+                      block_type: 'pricing_card_block',
+                      block_index: forloop.index0
+                  -%}
+                  {%- render 'main_text',
+                      text: block.settings.plan_description_text_text_content,
+                      text_class: 'plan_description_text_pricing_card_block_block_class',
+                      heading_level: block.settings.plan_description_text_heading_level,
+                      element_id: 'plan_description_text',
+                      block_type: 'pricing_card_block',
+                      block_index: forloop.index0
+                  -%}
+
+                  {% for i in (1..4) %}
+                    {% assign icon_text = 'feature_row_text_text_content_' | append: i %}
+                    {% assign icon_text = block.settings[icon_text] %}
+                    {% if icon_text != blank %}
+                      <div class="flex flew-row items-center justify-items-start gap-[15px]">
+                        {%- render 'main_icon',
+                            icon_svg_text: block.settings.feature_row_icon_svg_text,
+                            icon_url: block.settings.feature_row_icon_url,
+                            icon_width: block.settings.feature_row_icon_width_mobile,
+                            icon_height: block.settings.feature_row_icon_height_mobile,
+                            icon_class: 'feature_row_icon_pricing_card_block_block_class',
+                            aria_label: block.settings.feature_row_icon_alt,
+                            loading: 'lazy',
+                            element_id: 'feature_row_icon',
+                            block_type: 'pricing_card_block',
+                            block_index: forloop.index0
+                        -%}
+                        {%- render 'main_text',
+                            text: icon_text,
+                            text_class: 'feature_row_text_pricing_card_block_block_class',
+                            heading_level: block.settings.feature_row_text_heading_level,
+                            element_id: 'feature_row_text',
+                            block_type: 'pricing_card_block',
+                            block_index: forloop.index0
+                        -%}
+                      </div>
+                    {% endif %}
+                  {% endfor %}
+                  {% assign button_class = 'card_cta_button_pricing_card_block_block_class text-center' %}
+                  {%- render 'main_button',
+                      text: block.settings.card_cta_button_text_content,
+                      link: block.settings.card_cta_button_href,
+                      class: button_class,
+                      aria_label: block.settings.card_cta_button_aria_label,
+                      element_id: 'card_cta_button',
+                      block_type: 'pricing_card_block',
+                      block_index: forloop.index0
+                  -%}
+                </div>
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>  
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Product Highlights VW",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Outer Container"
+    },
+    {
+      "type": "header",
+      "content": "Outer Container Styles (Section Outer Container)"
+    },
+    {
+      "id": "section_outer_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "section_outer_container_max_width_mobile",
+      "type": "text",
+      "label": "Max Width (Mobile)",
+      "default": "NA"
+    },
+    {
+      "id": "section_outer_container_max_width_desktop",
+      "type": "text",
+      "label": "Max Width (Desktop)",
+      "default": "NA"
+    },
+    {
+      "id": "section_outer_container_full_width_layout",
+      "type": "checkbox",
+      "label": "Full Width Layout",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pricing_card_block",
+      "name": "Pricing Card Block",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Pricing Card Container"
+        },
+        {
+          "type": "header",
+          "content": "Container Styles (Pricing Card Container)"
+        },
+        {
+          "id": "pricing_card_container_background_color",
+          "type": "color_background",
+          "label": "Background Color",
+          "default": "transparent"
+        },
+        {
+          "id": "pricing_card_container_border_width",
+          "type": "range",
+          "label": "Border Width",
+          "default": -1,
+          "min": -1,
+          "max": 20,
+          "step": 1
+        },
+        {
+          "id": "pricing_card_container_border_style",
+          "type": "select",
+          "label": "Border Style",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "solid",
+              "label": "Solid"
+            },
+            {
+              "value": "dashed",
+              "label": "Dashed"
+            },
+            {
+              "value": "dotted",
+              "label": "Dotted"
+            },
+            {
+              "value": "double",
+              "label": "Double"
+            }
+          ]
+        },
+        {
+          "id": "pricing_card_container_border_color",
+          "type": "color",
+          "label": "Border Color",
+          "default": "transparent"
+        },
+        {
+          "id": "pricing_card_container_border_radius",
+          "type": "range",
+          "label": "Border Radius",
+          "default": -1,
+          "min": -1,
+          "max": 99,
+          "step": 1
+        },
+        {
+          "type": "header",
+          "content": "Plan Overlay Image"
+        },
+        {
+          "type": "header",
+          "content": "Image Content (Plan Overlay Image)"
+        },
+        {
+          "id": "plan_overlay_image_src_mobile",
+          "type": "image_picker",
+          "label": "Src (Mobile)"
+        },
+        {
+          "id": "plan_overlay_image_src_desktop",
+          "type": "image_picker",
+          "label": "Src (Desktop)"
+        },
+        {
+          "id": "plan_overlay_image_lazy_loading",
+          "type": "select",
+          "label": "Lazy Loading",
+          "default": "lazy",
+          "options": [
+            {
+              "value": "lazy",
+              "label": "Lazy"
+            },
+            {
+              "value": "eager",
+              "label": "Eager"
+            }
+          ]
+        },
+        {
+          "id": "plan_overlay_image_fetch_priority",
+          "type": "select",
+          "label": "Fetch Priority",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Image Size (Plan Overlay Image)"
+        },
+        {
+          "id": "plan_overlay_image_aspect_ratio_mobile",
+          "type": "text",
+          "label": "Aspect Ratio (Mobile)",
+          "default": "auto"
+        },
+        {
+          "id": "plan_overlay_image_aspect_ratio_desktop",
+          "type": "text",
+          "label": "Aspect Ratio (Desktop)",
+          "default": "auto"
+        },
+        {
+          "id": "plan_overlay_image_object_fit_mobile",
+          "type": "select",
+          "label": "Object Fit (Mobile)",
+          "default": "NA",
+          "options": [
+            {
+              "value": "cover",
+              "label": "Cover"
+            },
+            {
+              "value": "contain",
+              "label": "Contain"
+            },
+            {
+              "value": "NA",
+              "label": "Na"
+            }
+          ]
+        },
+        {
+          "id": "plan_overlay_image_object_fit_desktop",
+          "type": "select",
+          "label": "Object Fit (Desktop)",
+          "default": "NA",
+          "options": [
+            {
+              "value": "cover",
+              "label": "Cover"
+            },
+            {
+              "value": "contain",
+              "label": "Contain"
+            },
+            {
+              "value": "NA",
+              "label": "Na"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Image Styles (Plan Overlay Image)"
+        },
+        {
+          "id": "plan_overlay_image_border_color",
+          "type": "color",
+          "label": "Border Color",
+          "default": "transparent"
+        },
+        {
+          "id": "plan_overlay_image_border_radius",
+          "type": "range",
+          "label": "Border Radius",
+          "default": 0,
+          "min": -1,
+          "max": 99,
+          "step": 1
+        },
+        {
+          "id": "plan_overlay_image_border_width",
+          "type": "range",
+          "label": "Border Width",
+          "default": -1,
+          "min": -1,
+          "max": 10,
+          "step": 1
+        },
+        {
+          "id": "plan_overlay_image_border_style",
+          "type": "select",
+          "label": "Border Style",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "solid",
+              "label": "Solid"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Padding And Margin (Plan Overlay Image)"
+        },
+        {
+          "id": "plan_overlay_image_margin_top",
+          "type": "range",
+          "label": "Margin Top",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "plan_overlay_image_margin_bottom",
+          "type": "range",
+          "label": "Margin Bottom",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "plan_overlay_image_margin_left",
+          "type": "range",
+          "label": "Margin Left",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "plan_overlay_image_margin_right",
+          "type": "range",
+          "label": "Margin Right",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "type": "header",
+          "content": "Ada (Plan Overlay Image)"
+        },
+        {
+          "id": "plan_overlay_image_alt",
+          "type": "text",
+          "label": "Alt",
+          "default": "brand image"
+        },
+        {
+          "type": "header",
+          "content": "Plan Tag Container"
+        },
+        {
+          "type": "header",
+          "content": "Container Styles (Plan Tag Container)"
+        },
+        {
+          "id": "plan_tag_container_background_color",
+          "type": "color_background",
+          "label": "Background Color",
+          "default": "transparent"
+        },
+        {
+          "id": "plan_tag_container_border_color",
+          "type": "color",
+          "label": "Border Color",
+          "default": "transparent"
+        },
+        {
+          "id": "plan_tag_container_border_radius",
+          "type": "range",
+          "label": "Border Radius",
+          "default": 0,
+          "min": -1,
+          "max": 99,
+          "step": 1
+        },
+        {
+          "id": "plan_tag_container_border_width",
+          "type": "range",
+          "label": "Border Width",
+          "default": -1,
+          "min": -1,
+          "max": 10,
+          "step": 1
+        },
+        {
+          "id": "plan_tag_container_border_style",
+          "type": "select",
+          "label": "Border Style",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "solid",
+              "label": "Solid"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Plan Tag Text"
+        },
+        {
+          "type": "header",
+          "content": "Text Content (Plan Tag Text)"
+        },
+        {
+          "id": "plan_tag_text_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p></p>"
+        },
+        {
+          "type": "header",
+          "content": "Text Content Styles (Plan Tag Text)"
+        },
+        {
+          "id": "plan_tag_text_font_family_font_weight",
+          "type": "select",
+          "label": "Font Family|Font Weight",
+          "default": "Arial|400",
+          "options": [
+            {
+                "value": "Nunito Sans|400",
+                "label": "Nunito Sans 400"
+              },
+              {
+                "value": "Nunito Sans|500",
+                "label": "Nunito Sans 500"
+              },
+              {
+                "value": "Nunito Sans|600",
+                "label": "Nunito Sans 600"
+              },
+              {
+                "value": "Nunito Sans|700",
+                "label": "Nunito Sans 700"
+              },
+            {
+              "value": "Roboto|400",
+              "label": "Roboto 400"
+            },
+            {
+              "value": "Roboto|700",
+              "label": "Roboto 700"
+            },
+            {
+              "value": "Arial|400",
+              "label": "Arial 400"
+            },
+            {
+              "value": "Georgia|400",
+              "label": "Georgia 400"
+            },
+            {
+              "value": "Georgia|700",
+              "label": "Georgia 700"
+            }
+          ]
+        },
+        {
+          "id": "plan_tag_text_font_size_mobile",
+          "type": "range",
+          "label": "Font Size (Mobile)",
+          "default": 16,
+          "min": 8,
+          "max": 80,
+          "step": 1
+        },
+        {
+          "id": "plan_tag_text_font_size_desktop",
+          "type": "range",
+          "label": "Font Size (Desktop)",
+          "default": 16,
+          "min": 8,
+          "max": 80,
+          "step": 1
+        },
+        {
+          "type": "header",
+          "content": "Text Styles (Plan Tag Text)"
+        },
+        {
+          "id": "plan_tag_text_text_transform",
+          "type": "select",
+          "label": "Text Transform",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "uppercase",
+              "label": "Uppercase"
+            },
+            {
+              "value": "lowercase",
+              "label": "Lowercase"
+            },
+            {
+              "value": "capitalize",
+              "label": "Capitalize"
+            }
+          ]
+        },
+        {
+          "id": "plan_tag_text_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000000"
+        },
+        {
+          "id": "plan_tag_text_font_style",
+          "type": "select",
+          "label": "Font Style",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "normal",
+              "label": "Normal"
+            },
+            {
+              "value": "italic",
+              "label": "Italic"
+            },
+            {
+              "value": "oblique",
+              "label": "Oblique"
+            }
+          ]
+        },
+        {
+          "id": "plan_tag_text_letter_spacing",
+          "type": "text",
+          "label": "Letter Spacing",
+          "default": "none"
+        },
+        {
+          "id": "plan_tag_text_line_height",
+          "type": "text",
+          "label": "Line Height",
+          "default": "normal"
+        },
+        {
+          "id": "plan_tag_text_text_align_mobile",
+          "type": "select",
+          "label": "Text Align (Mobile)",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "justify",
+              "label": "Justify"
+            }
+          ]
+        },
+        {
+          "id": "plan_tag_text_text_align_desktop",
+          "type": "select",
+          "label": "Text Align (Desktop)",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "justify",
+              "label": "Justify"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Ada (Plan Tag Text)"
+        },
+        {
+          "id": "plan_tag_text_heading_level",
+          "type": "select",
+          "label": "Heading Level",
+          "default": "div",
+          "options": [
+            {
+              "value": "div",
+              "label": "Div"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            },
+            {
+              "value": "p",
+              "label": "P"
+            },
+            {
+              "value": "span",
+              "label": "Span"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Plan Starting At Text"
+        },
+        {
+          "type": "header",
+          "content": "Text Content (Plan Starting At Text)"
+        },
+        {
+          "id": "plan_starting_at_text_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p></p>"
+        },
+        {
+          "type": "header",
+          "content": "Text Content Styles (Plan Starting At Text)"
+        },
+        {
+          "id": "plan_starting_at_text_font_family_font_weight",
+          "type": "select",
+          "label": "Font Family|Font Weight",
+          "default": "Arial|400",
+          "options": [
+            {
+                "value": "Nunito Sans|400",
+                "label": "Nunito Sans 400"
+              },
+              {
+                "value": "Nunito Sans|500",
+                "label": "Nunito Sans 500"
+              },
+              {
+                "value": "Nunito Sans|600",
+                "label": "Nunito Sans 600"
+              },
+              {
+                "value": "Nunito Sans|700",
+                "label": "Nunito Sans 700"
+              },
+            {
+              "value": "Roboto|400",
+              "label": "Roboto 400"
+            },
+            {
+              "value": "Roboto|700",
+              "label": "Roboto 700"
+            },
+            {
+              "value": "Arial|400",
+              "label": "Arial 400"
+            },
+            {
+              "value": "Georgia|400",
+              "label": "Georgia 400"
+            },
+            {
+              "value": "Georgia|700",
+              "label": "Georgia 700"
+            }
+          ]
+        },
+        {
+          "id": "plan_starting_at_text_font_size_mobile",
+          "type": "range",
+          "label": "Font Size (Mobile)",
+          "default": 16,
+          "min": 8,
+          "max": 80,
+          "step": 1
+        },
+        {
+          "id": "plan_starting_at_text_font_size_desktop",
+          "type": "range",
+          "label": "Font Size (Desktop)",
+          "default": 16,
+          "min": 8,
+          "max": 80,
+          "step": 1
+        },
+        {
+          "type": "header",
+          "content": "Text Styles (Plan Starting At Text)"
+        },
+        {
+          "id": "plan_starting_at_text_text_transform",
+          "type": "select",
+          "label": "Text Transform",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "uppercase",
+              "label": "Uppercase"
+            },
+            {
+              "value": "lowercase",
+              "label": "Lowercase"
+            },
+            {
+              "value": "capitalize",
+              "label": "Capitalize"
+            }
+          ]
+        },
+        {
+          "id": "plan_starting_at_text_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000000"
+        },
+        {
+          "id": "plan_starting_at_text_font_style",
+          "type": "select",
+          "label": "Font Style",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "normal",
+              "label": "Normal"
+            },
+            {
+              "value": "italic",
+              "label": "Italic"
+            },
+            {
+              "value": "oblique",
+              "label": "Oblique"
+            }
+          ]
+        },
+        {
+          "id": "plan_starting_at_text_letter_spacing",
+          "type": "text",
+          "label": "Letter Spacing",
+          "default": "none"
+        },
+        {
+          "id": "plan_starting_at_text_line_height",
+          "type": "text",
+          "label": "Line Height",
+          "default": "normal"
+        },
+        {
+          "id": "plan_starting_at_text_text_align_mobile",
+          "type": "select",
+          "label": "Text Align (Mobile)",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "justify",
+              "label": "Justify"
+            }
+          ]
+        },
+        {
+          "id": "plan_starting_at_text_text_align_desktop",
+          "type": "select",
+          "label": "Text Align (Desktop)",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "justify",
+              "label": "Justify"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Ada (Plan Starting At Text)"
+        },
+        {
+          "id": "plan_starting_at_text_heading_level",
+          "type": "select",
+          "label": "Heading Level",
+          "default": "div",
+          "options": [
+            {
+              "value": "div",
+              "label": "Div"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            },
+            {
+              "value": "p",
+              "label": "P"
+            },
+            {
+              "value": "span",
+              "label": "Span"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Plan Price Text"
+        },
+        {
+          "type": "header",
+          "content": "Text Content (Plan Price Text)"
+        },
+        {
+          "id": "plan_price_text_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p></p>"
+        },
+        {
+          "type": "header",
+          "content": "Text Content Styles (Plan Price Text)"
+        },
+        {
+          "id": "plan_price_text_font_family_font_weight",
+          "type": "select",
+          "label": "Font Family|Font Weight",
+          "default": "Arial|400",
+          "options": [{
+            "value": "Nunito Sans|400",
+            "label": "Nunito Sans 400"
+          },
+          {
+            "value": "Nunito Sans|500",
+            "label": "Nunito Sans 500"
+          },
+          {
+            "value": "Nunito Sans|600",
+            "label": "Nunito Sans 600"
+          },
+          {
+            "value": "Nunito Sans|700",
+            "label": "Nunito Sans 700"
+          },
+            {
+              "value": "Roboto|400",
+              "label": "Roboto 400"
+            },
+            {
+              "value": "Roboto|700",
+              "label": "Roboto 700"
+            },
+            {
+              "value": "Arial|400",
+              "label": "Arial 400"
+            },
+            {
+              "value": "Georgia|400",
+              "label": "Georgia 400"
+            },
+            {
+              "value": "Georgia|700",
+              "label": "Georgia 700"
+            }
+          ]
+        },
+        {
+          "id": "plan_price_text_font_size_mobile",
+          "type": "range",
+          "label": "Font Size (Mobile)",
+          "default": 16,
+          "min": 8,
+          "max": 80,
+          "step": 1
+        },
+        {
+          "id": "plan_price_text_font_size_desktop",
+          "type": "range",
+          "label": "Font Size (Desktop)",
+          "default": 16,
+          "min": 8,
+          "max": 80,
+          "step": 1
+        },
+        {
+          "type": "header",
+          "content": "Text Styles (Plan Price Text)"
+        },
+        {
+          "id": "plan_price_text_text_transform",
+          "type": "select",
+          "label": "Text Transform",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "uppercase",
+              "label": "Uppercase"
+            },
+            {
+              "value": "lowercase",
+              "label": "Lowercase"
+            },
+            {
+              "value": "capitalize",
+              "label": "Capitalize"
+            }
+          ]
+        },
+        {
+          "id": "plan_price_text_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000000"
+        },
+        {
+          "id": "plan_price_text_font_style",
+          "type": "select",
+          "label": "Font Style",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "normal",
+              "label": "Normal"
+            },
+            {
+              "value": "italic",
+              "label": "Italic"
+            },
+            {
+              "value": "oblique",
+              "label": "Oblique"
+            }
+          ]
+        },
+        {
+          "id": "plan_price_text_letter_spacing",
+          "type": "text",
+          "label": "Letter Spacing",
+          "default": "none"
+        },
+        {
+          "id": "plan_price_text_line_height",
+          "type": "text",
+          "label": "Line Height",
+          "default": "normal"
+        },
+        {
+          "id": "plan_price_text_text_align_mobile",
+          "type": "select",
+          "label": "Text Align (Mobile)",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "justify",
+              "label": "Justify"
+            }
+          ]
+        },
+        {
+          "id": "plan_price_text_text_align_desktop",
+          "type": "select",
+          "label": "Text Align (Desktop)",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "justify",
+              "label": "Justify"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Ada (Plan Price Text)"
+        },
+        {
+          "id": "plan_price_text_heading_level",
+          "type": "select",
+          "label": "Heading Level",
+          "default": "div",
+          "options": [
+            {
+              "value": "div",
+              "label": "Div"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            },
+            {
+              "value": "p",
+              "label": "P"
+            },
+            {
+              "value": "span",
+              "label": "Span"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Plan Price Unit Text"
+        },
+        {
+          "type": "header",
+          "content": "Text Content (Plan Price Unit Text)"
+        },
+        {
+          "id": "plan_price_unit_text_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p></p>"
+        },
+        {
+          "type": "header",
+          "content": "Text Content Styles (Plan Price Unit Text)"
+        },
+        {
+          "id": "plan_price_unit_text_font_family_font_weight",
+          "type": "select",
+          "label": "Font Family|Font Weight",
+          "default": "Arial|400",
+          "options": [
+            {
+              "value": "Nunito Sans|400",
+              "label": "Nunito Sans 400"
+            },
+            {
+              "value": "Nunito Sans|500",
+              "label": "Nunito Sans 500"
+            },
+            {
+              "value": "Nunito Sans|600",
+              "label": "Nunito Sans 600"
+            },
+            {
+              "value": "Nunito Sans|700",
+              "label": "Nunito Sans 700"
+            },
+            {
+              "value": "Roboto|400",
+              "label": "Roboto 400"
+            },
+            {
+              "value": "Roboto|700",
+              "label": "Roboto 700"
+            },
+            {
+              "value": "Arial|400",
+              "label": "Arial 400"
+            },
+            {
+              "value": "Georgia|400",
+              "label": "Georgia 400"
+            },
+            {
+              "value": "Georgia|700",
+              "label": "Georgia 700"
+            }
+          ]
+        },
+        {
+          "id": "plan_price_unit_text_font_size_mobile",
+          "type": "range",
+          "label": "Font Size (Mobile)",
+          "default": 16,
+          "min": 8,
+          "max": 80,
+          "step": 1
+        },
+        {
+          "id": "plan_price_unit_text_font_size_desktop",
+          "type": "range",
+          "label": "Font Size (Desktop)",
+          "default": 16,
+          "min": 8,
+          "max": 80,
+          "step": 1
+        },
+        {
+          "type": "header",
+          "content": "Text Styles (Plan Price Unit Text)"
+        },
+        {
+          "id": "plan_price_unit_text_text_transform",
+          "type": "select",
+          "label": "Text Transform",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "uppercase",
+              "label": "Uppercase"
+            },
+            {
+              "value": "lowercase",
+              "label": "Lowercase"
+            },
+            {
+              "value": "capitalize",
+              "label": "Capitalize"
+            }
+          ]
+        },
+        {
+          "id": "plan_price_unit_text_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000000"
+        },
+        {
+          "id": "plan_price_unit_text_font_style",
+          "type": "select",
+          "label": "Font Style",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "normal",
+              "label": "Normal"
+            },
+            {
+              "value": "italic",
+              "label": "Italic"
+            },
+            {
+              "value": "oblique",
+              "label": "Oblique"
+            }
+          ]
+        },
+        {
+          "id": "plan_price_unit_text_letter_spacing",
+          "type": "text",
+          "label": "Letter Spacing",
+          "default": "none"
+        },
+        {
+          "id": "plan_price_unit_text_line_height",
+          "type": "text",
+          "label": "Line Height",
+          "default": "normal"
+        },
+        {
+          "id": "plan_price_unit_text_text_align_mobile",
+          "type": "select",
+          "label": "Text Align (Mobile)",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "justify",
+              "label": "Justify"
+            }
+          ]
+        },
+        {
+          "id": "plan_price_unit_text_text_align_desktop",
+          "type": "select",
+          "label": "Text Align (Desktop)",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "justify",
+              "label": "Justify"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Ada (Plan Price Unit Text)"
+        },
+        {
+          "id": "plan_price_unit_text_heading_level",
+          "type": "select",
+          "label": "Heading Level",
+          "default": "div",
+          "options": [
+            {
+              "value": "div",
+              "label": "Div"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            },
+            {
+              "value": "p",
+              "label": "P"
+            },
+            {
+              "value": "span",
+              "label": "Span"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Plan Billing Cycle Text"
+        },
+        {
+          "type": "header",
+          "content": "Text Content (Plan Billing Cycle Text)"
+        },
+        {
+          "id": "plan_billing_cycle_text_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p></p>"
+        },
+        {
+          "type": "header",
+          "content": "Text Content Styles (Plan Billing Cycle Text)"
+        },
+        {
+          "id": "plan_billing_cycle_text_font_family_font_weight",
+          "type": "select",
+          "label": "Font Family|Font Weight",
+          "default": "Arial|400",
+          "options": [
+            {
+              "value": "Nunito Sans|400",
+              "label": "Nunito Sans 400"
+            },
+            {
+              "value": "Nunito Sans|500",
+              "label": "Nunito Sans 500"
+            },
+            {
+              "value": "Nunito Sans|600",
+              "label": "Nunito Sans 600"
+            },
+            {
+              "value": "Nunito Sans|700",
+              "label": "Nunito Sans 700"
+            },
+            {
+              "value": "Roboto|400",
+              "label": "Roboto 400"
+            },
+            {
+              "value": "Roboto|700",
+              "label": "Roboto 700"
+            },
+            {
+              "value": "Arial|400",
+              "label": "Arial 400"
+            },
+            {
+              "value": "Georgia|400",
+              "label": "Georgia 400"
+            },
+            {
+              "value": "Georgia|700",
+              "label": "Georgia 700"
+            }
+          ]
+        },
+        {
+          "id": "plan_billing_cycle_text_font_size_mobile",
+          "type": "range",
+          "label": "Font Size (Mobile)",
+          "default": 16,
+          "min": 8,
+          "max": 80,
+          "step": 1
+        },
+        {
+          "id": "plan_billing_cycle_text_font_size_desktop",
+          "type": "range",
+          "label": "Font Size (Desktop)",
+          "default": 16,
+          "min": 8,
+          "max": 80,
+          "step": 1
+        },
+        {
+          "type": "header",
+          "content": "Text Styles (Plan Billing Cycle Text)"
+        },
+        {
+          "id": "plan_billing_cycle_text_text_transform",
+          "type": "select",
+          "label": "Text Transform",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "uppercase",
+              "label": "Uppercase"
+            },
+            {
+              "value": "lowercase",
+              "label": "Lowercase"
+            },
+            {
+              "value": "capitalize",
+              "label": "Capitalize"
+            }
+          ]
+        },
+        {
+          "id": "plan_billing_cycle_text_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000000"
+        },
+        {
+          "id": "plan_billing_cycle_text_font_style",
+          "type": "select",
+          "label": "Font Style",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "normal",
+              "label": "Normal"
+            },
+            {
+              "value": "italic",
+              "label": "Italic"
+            },
+            {
+              "value": "oblique",
+              "label": "Oblique"
+            }
+          ]
+        },
+        {
+          "id": "plan_billing_cycle_text_letter_spacing",
+          "type": "text",
+          "label": "Letter Spacing",
+          "default": "none"
+        },
+        {
+          "id": "plan_billing_cycle_text_line_height",
+          "type": "text",
+          "label": "Line Height",
+          "default": "normal"
+        },
+        {
+          "id": "plan_billing_cycle_text_text_align_mobile",
+          "type": "select",
+          "label": "Text Align (Mobile)",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "justify",
+              "label": "Justify"
+            }
+          ]
+        },
+        {
+          "id": "plan_billing_cycle_text_text_align_desktop",
+          "type": "select",
+          "label": "Text Align (Desktop)",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "justify",
+              "label": "Justify"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Ada (Plan Billing Cycle Text)"
+        },
+        {
+          "id": "plan_billing_cycle_text_heading_level",
+          "type": "select",
+          "label": "Heading Level",
+          "default": "div",
+          "options": [
+            {
+              "value": "div",
+              "label": "Div"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            },
+            {
+              "value": "p",
+              "label": "P"
+            },
+            {
+              "value": "span",
+              "label": "Span"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Plan Description Text"
+        },
+        {
+          "type": "header",
+          "content": "Text Content (Plan Description Text)"
+        },
+        {
+          "id": "plan_description_text_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p></p>"
+        },
+        {
+          "type": "header",
+          "content": "Text Content Styles (Plan Description Text)"
+        },
+        {
+          "id": "plan_description_text_font_family_font_weight",
+          "type": "select",
+          "label": "Font Family|Font Weight",
+          "default": "Arial|400",
+          "options": [
+            {
+              "value": "Nunito Sans|400",
+              "label": "Nunito Sans 400"
+            },
+            {
+              "value": "Nunito Sans|500",
+              "label": "Nunito Sans 500"
+            },
+            {
+              "value": "Nunito Sans|600",
+              "label": "Nunito Sans 600"
+            },
+            {
+              "value": "Nunito Sans|700",
+              "label": "Nunito Sans 700"
+            },
+            {
+              "value": "Roboto|400",
+              "label": "Roboto 400"
+            },
+            {
+              "value": "Roboto|700",
+              "label": "Roboto 700"
+            },
+            {
+              "value": "Arial|400",
+              "label": "Arial 400"
+            },
+            {
+              "value": "Georgia|400",
+              "label": "Georgia 400"
+            },
+            {
+              "value": "Georgia|700",
+              "label": "Georgia 700"
+            }
+          ]
+        },
+        {
+          "id": "plan_description_text_font_size_mobile",
+          "type": "range",
+          "label": "Font Size (Mobile)",
+          "default": 16,
+          "min": 8,
+          "max": 80,
+          "step": 1
+        },
+        {
+          "id": "plan_description_text_font_size_desktop",
+          "type": "range",
+          "label": "Font Size (Desktop)",
+          "default": 16,
+          "min": 8,
+          "max": 80,
+          "step": 1
+        },
+        {
+          "type": "header",
+          "content": "Text Styles (Plan Description Text)"
+        },
+        {
+          "id": "plan_description_text_text_transform",
+          "type": "select",
+          "label": "Text Transform",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "uppercase",
+              "label": "Uppercase"
+            },
+            {
+              "value": "lowercase",
+              "label": "Lowercase"
+            },
+            {
+              "value": "capitalize",
+              "label": "Capitalize"
+            }
+          ]
+        },
+        {
+          "id": "plan_description_text_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000000"
+        },
+        {
+          "id": "plan_description_text_font_style",
+          "type": "select",
+          "label": "Font Style",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "normal",
+              "label": "Normal"
+            },
+            {
+              "value": "italic",
+              "label": "Italic"
+            },
+            {
+              "value": "oblique",
+              "label": "Oblique"
+            }
+          ]
+        },
+        {
+          "id": "plan_description_text_letter_spacing",
+          "type": "text",
+          "label": "Letter Spacing",
+          "default": "none"
+        },
+        {
+          "id": "plan_description_text_line_height",
+          "type": "text",
+          "label": "Line Height",
+          "default": "normal"
+        },
+        {
+          "id": "plan_description_text_text_align_mobile",
+          "type": "select",
+          "label": "Text Align (Mobile)",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "justify",
+              "label": "Justify"
+            }
+          ]
+        },
+        {
+          "id": "plan_description_text_text_align_desktop",
+          "type": "select",
+          "label": "Text Align (Desktop)",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "justify",
+              "label": "Justify"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Ada (Plan Description Text)"
+        },
+        {
+          "id": "plan_description_text_heading_level",
+          "type": "select",
+          "label": "Heading Level",
+          "default": "div",
+          "options": [
+            {
+              "value": "div",
+              "label": "Div"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            },
+            {
+              "value": "p",
+              "label": "P"
+            },
+            {
+              "value": "span",
+              "label": "Span"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Feature Row Icon"
+        },
+        {
+          "type": "header",
+          "content": "Icon Content (Feature Row Icon)"
+        },
+        {
+          "id": "feature_row_icon_svg_text",
+          "type": "html",
+          "label": "Svg Text"
+        },
+        {
+          "id": "feature_row_icon_url",
+          "type": "text",
+          "label": "Url"
+        },
+        {
+          "type": "header",
+          "content": "Icon Styles (Feature Row Icon)"
+        },
+        {
+          "id": "feature_row_icon_fill",
+          "type": "color",
+          "label": "Fill",
+          "default": "transparent"
+        },
+        {
+          "id": "feature_row_icon_stroke",
+          "type": "color",
+          "label": "Stroke",
+          "default": "transparent"
+        },
+        {
+          "id": "feature_row_icon_stroke_width",
+          "type": "range",
+          "label": "Stroke Width",
+          "default": 0,
+          "min": 0,
+          "max": 10,
+          "step": 0.5
+        },
+        {
+          "id": "feature_row_icon_width_mobile",
+          "type": "range",
+          "label": "Width (Mobile)",
+          "default": 24,
+          "min": 5,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "id": "feature_row_icon_width_desktop",
+          "type": "range",
+          "label": "Width (Desktop)",
+          "default": 24,
+          "min": 5,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "id": "feature_row_icon_height_mobile",
+          "type": "range",
+          "label": "Height (Mobile)",
+          "default": 24,
+          "min": 5,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "id": "feature_row_icon_height_desktop",
+          "type": "range",
+          "label": "Height (Desktop)",
+          "default": 24,
+          "min": 5,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "type": "header",
+          "content": "Ada (Feature Row Icon)"
+        },
+        {
+          "id": "feature_row_icon_alt",
+          "type": "text",
+          "label": "Alt",
+          "default": "icon"
+        },
+        {
+          "type": "header",
+          "content": "Feature Row Text"
+        },
+        {
+          "type": "header",
+          "content": "Text Content (Feature Row Text)"
+        },
+        {
+          "id": "feature_row_text_text_content_1",
+          "type": "richtext",
+          "label": "Text Content 1",
+          "default": "<p></p>"
+        },
+        {
+          "id": "feature_row_text_text_content_2",
+          "type": "richtext",
+          "label": "Text Content 2",
+          "default": "<p></p>"
+        },
+        {
+          "id": "feature_row_text_text_content_3",
+          "type": "richtext",
+          "label": "Text Content 3",
+          "default": "<p></p>"
+        },
+        {
+          "type": "header",
+          "content": "Text Content Styles (Feature Row Text)"
+        },
+        {
+          "id": "feature_row_text_font_family_font_weight",
+          "type": "select",
+          "label": "Font Family|Font Weight",
+          "default": "Arial|400",
+          "options": [
+            {
+              "value": "Nunito Sans|400",
+              "label": "Nunito Sans 400"
+            },
+            {
+              "value": "Nunito Sans|500",
+              "label": "Nunito Sans 500"
+            },
+            {
+              "value": "Nunito Sans|600",
+              "label": "Nunito Sans 600"
+            },
+            {
+              "value": "Nunito Sans|700",
+              "label": "Nunito Sans 700"
+            },
+            {
+              "value": "Roboto|400",
+              "label": "Roboto 400"
+            },
+            {
+              "value": "Roboto|700",
+              "label": "Roboto 700"
+            },
+            {
+              "value": "Arial|400",
+              "label": "Arial 400"
+            },
+            {
+              "value": "Georgia|400",
+              "label": "Georgia 400"
+            },
+            {
+              "value": "Georgia|700",
+              "label": "Georgia 700"
+            }
+          ]
+        },
+        {
+          "id": "feature_row_text_font_size_mobile",
+          "type": "range",
+          "label": "Font Size (Mobile)",
+          "default": 16,
+          "min": 8,
+          "max": 80,
+          "step": 1
+        },
+        {
+          "id": "feature_row_text_font_size_desktop",
+          "type": "range",
+          "label": "Font Size (Desktop)",
+          "default": 16,
+          "min": 8,
+          "max": 80,
+          "step": 1
+        },
+        {
+          "type": "header",
+          "content": "Text Styles (Feature Row Text)"
+        },
+        {
+          "id": "feature_row_text_text_transform",
+          "type": "select",
+          "label": "Text Transform",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "uppercase",
+              "label": "Uppercase"
+            },
+            {
+              "value": "lowercase",
+              "label": "Lowercase"
+            },
+            {
+              "value": "capitalize",
+              "label": "Capitalize"
+            }
+          ]
+        },
+        {
+          "id": "feature_row_text_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000000"
+        },
+        {
+          "id": "feature_row_text_font_style",
+          "type": "select",
+          "label": "Font Style",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "normal",
+              "label": "Normal"
+            },
+            {
+              "value": "italic",
+              "label": "Italic"
+            },
+            {
+              "value": "oblique",
+              "label": "Oblique"
+            }
+          ]
+        },
+        {
+          "id": "feature_row_text_letter_spacing",
+          "type": "text",
+          "label": "Letter Spacing",
+          "default": "none"
+        },
+        {
+          "id": "feature_row_text_line_height",
+          "type": "text",
+          "label": "Line Height",
+          "default": "normal"
+        },
+        {
+          "id": "feature_row_text_text_align_mobile",
+          "type": "select",
+          "label": "Text Align (Mobile)",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "justify",
+              "label": "Justify"
+            }
+          ]
+        },
+        {
+          "id": "feature_row_text_text_align_desktop",
+          "type": "select",
+          "label": "Text Align (Desktop)",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "justify",
+              "label": "Justify"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Ada (Feature Row Text)"
+        },
+        {
+          "id": "feature_row_text_heading_level",
+          "type": "select",
+          "label": "Heading Level",
+          "default": "div",
+          "options": [
+            {
+              "value": "div",
+              "label": "Div"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            },
+            {
+              "value": "p",
+              "label": "P"
+            },
+            {
+              "value": "span",
+              "label": "Span"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Card Cta Button"
+        },
+        {
+          "type": "header",
+          "content": "Button Text Content (Card Cta Button)"
+        },
+        {
+          "id": "card_cta_button_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p>Click Me</p>"
+        },
+        {
+          "id": "card_cta_button_href",
+          "type": "url",
+          "label": "Href"
+        },
+        {
+          "type": "header",
+          "content": "Button Text Styles (Card Cta Button)"
+        },
+        {
+          "id": "card_cta_button_text_decoration",
+          "type": "select",
+          "label": "Text Decoration",
+          "default": "NA",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "underline",
+              "label": "Underline"
+            },
+            {
+              "value": "overline",
+              "label": "Overline"
+            },
+            {
+              "value": "line-through",
+              "label": "Line-Through"
+            },
+            {
+              "value": "NA",
+              "label": "Na"
+            }
+          ]
+        },
+        {
+          "id": "card_cta_button_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#ffffff"
+        },
+        {
+          "id": "card_cta_button_font_family_font_weight",
+          "type": "select",
+          "label": "Font Family|Font Weight",
+          "default": "Arial|400",
+          "options": [
+            {
+              "value": "Nunito Sans|400",
+              "label": "Nunito Sans 400"
+            },
+            {
+              "value": "Nunito Sans|500",
+              "label": "Nunito Sans 500"
+            },
+            {
+              "value": "Nunito Sans|600",
+              "label": "Nunito Sans 600"
+            },
+            {
+              "value": "Nunito Sans|700",
+              "label": "Nunito Sans 700"
+            },
+            {
+              "value": "Roboto|400",
+              "label": "Roboto 400"
+            },
+            {
+              "value": "Roboto|700",
+              "label": "Roboto 700"
+            },
+            {
+              "value": "Arial|400",
+              "label": "Arial 400"
+            },
+            {
+              "value": "Georgia|400",
+              "label": "Georgia 400"
+            },
+            {
+              "value": "Georgia|700",
+              "label": "Georgia 700"
+            }
+          ]
+        },
+        {
+          "id": "card_cta_button_text_transform",
+          "type": "select",
+          "label": "Text Transform",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "uppercase",
+              "label": "Uppercase"
+            },
+            {
+              "value": "lowercase",
+              "label": "Lowercase"
+            },
+            {
+              "value": "capitalize",
+              "label": "Capitalize"
+            }
+          ]
+        },
+        {
+          "id": "card_cta_button_font_size_mobile",
+          "type": "range",
+          "label": "Font Size (Mobile)",
+          "default": 16,
+          "min": 8,
+          "max": 80,
+          "step": 1
+        },
+        {
+          "id": "card_cta_button_font_size_desktop",
+          "type": "range",
+          "label": "Font Size (Desktop)",
+          "default": 16,
+          "min": 8,
+          "max": 80,
+          "step": 1
+        },
+        {
+          "id": "card_cta_button_font_style",
+          "type": "select",
+          "label": "Font Style",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "normal",
+              "label": "Normal"
+            },
+            {
+              "value": "italic",
+              "label": "Italic"
+            },
+            {
+              "value": "oblique",
+              "label": "Oblique"
+            }
+          ]
+        },
+        {
+          "id": "card_cta_button_line_height",
+          "type": "text",
+          "label": "Line Height",
+          "default": "none"
+        },
+        {
+          "id": "card_cta_button_letter_spacing",
+          "type": "text",
+          "label": "Letter Spacing",
+          "default": "none"
+        },
+        {
+          "type": "header",
+          "content": "Button Styles (Card Cta Button)"
+        },
+        {
+          "id": "card_cta_button_background_color",
+          "type": "color",
+          "label": "Background Color",
+          "default": "#007bff"
+        },
+        {
+          "id": "card_cta_button_border_radius",
+          "type": "range",
+          "label": "Border Radius",
+          "default": -1,
+          "min": -1,
+          "max": 99,
+          "step": 1
+        },
+        {
+          "id": "card_cta_button_border_color",
+          "type": "color",
+          "label": "Border Color",
+          "default": "transparent"
+        },
+        {
+          "id": "card_cta_button_border_style",
+          "type": "select",
+          "label": "Border Style",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "solid",
+              "label": "Solid"
+            },
+            {
+              "value": "dotted",
+              "label": "Dotted"
+            },
+            {
+              "value": "dashed",
+              "label": "Dashed"
+            }
+          ]
+        },
+        {
+          "id": "card_cta_button_border_width",
+          "type": "range",
+          "label": "Border Width",
+          "default": -1,
+          "min": -1,
+          "max": 10,
+          "step": 1
+        },
+        {
+          "id": "card_cta_button_min_width_mobile",
+          "type": "text",
+          "label": "Min Width (Mobile)",
+          "default": "none"
+        },
+        {
+          "id": "card_cta_button_min_width_desktop",
+          "type": "text",
+          "label": "Min Width (Desktop)",
+          "default": "none"
+        },
+        {
+          "type": "header",
+          "content": "Padding And Margin (Card Cta Button)"
+        },
+        {
+          "id": "card_cta_button_padding_top_mobile",
+          "type": "range",
+          "label": "Padding Top (Mobile)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "card_cta_button_padding_top_desktop",
+          "type": "range",
+          "label": "Padding Top (Desktop)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "card_cta_button_padding_bottom_mobile",
+          "type": "range",
+          "label": "Padding Bottom (Mobile)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "card_cta_button_padding_bottom_desktop",
+          "type": "range",
+          "label": "Padding Bottom (Desktop)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "card_cta_button_padding_right_mobile",
+          "type": "range",
+          "label": "Padding Right (Mobile)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "card_cta_button_padding_right_desktop",
+          "type": "range",
+          "label": "Padding Right (Desktop)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "card_cta_button_padding_left_mobile",
+          "type": "range",
+          "label": "Padding Left (Mobile)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "card_cta_button_padding_left_desktop",
+          "type": "range",
+          "label": "Padding Left (Desktop)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "card_cta_button_margin_top_mobile",
+          "type": "range",
+          "label": "Margin Top (Mobile)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "card_cta_button_margin_top_desktop",
+          "type": "range",
+          "label": "Margin Top (Desktop)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "card_cta_button_margin_bottom_mobile",
+          "type": "range",
+          "label": "Margin Bottom (Mobile)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "card_cta_button_margin_bottom_desktop",
+          "type": "range",
+          "label": "Margin Bottom (Desktop)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "type": "header",
+          "content": "Button Styles Hover (Card Cta Button)"
+        },
+        {
+          "id": "card_cta_button_background_color_hover",
+          "type": "color",
+          "label": "Background Color:Hover",
+          "default": "transparent"
+        },
+        {
+          "id": "card_cta_button_color_hover",
+          "type": "color",
+          "label": "Color:Hover",
+          "default": "transparent"
+        },
+        {
+          "id": "card_cta_button_border_color_hover",
+          "type": "color",
+          "label": "Border Color:Hover",
+          "default": "transparent"
+        },
+        {
+          "type": "header",
+          "content": "Ada (Card Cta Button)"
+        },
+        {
+          "id": "card_cta_button_aria_label",
+          "type": "text",
+          "label": "Aria Label",
+          "default": "button"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Highlights VW"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,39 @@
+<!-- WWAI_PRODUCT_CONNECTOR: Start -->
+{% if all_products != blank %}
+   
+
+    {%- assign product_mapping_str = "
+      major-fade-solution-system:major-fade-solution-system:major-fade-solution-system,
+      mini-bestsellers-set:mini-bestsellers-set:mini-bestsellers-set,
+      barrier-baste-lip-basting-duo:barrier-baste-lip-basting-duo:barrier-baste-lip-basting-duo,
+      barrier-baste-tinted-lip-set:barrier-baste-tinted-lip-set:barrier-baste-tinted-lip-set
+    " -%}
+  
+     
+      
+        
+  
+    {% render 'liquid_static_product_connection_json',
+      product_mapping_str: product_mapping_str,
+      use_mock_subscription: true
+    %}
+  
+    <script src="{{ 'pdp_connect_dr_idriss_holiday.js' | asset_url }}" defer></script>
+    <script src="{{ 'functionality-generator-v1.js' | asset_url }}" defer></script>
+  {% endif %}
+  <!-- WWAI_PRODUCT_CONNECTOR: End -->
+  
+  {% schema %}
+  {
+    "name": "DrId Holiday PDP connect",
+    "class": "empty-section",
+    "settings": [],
+    "blocks": [],
+    "presets": [
+      {
+        "name": "DrId Holiday PDP connect",
+        "category": "Custom"
+      }
+    ]
+  }
+{% endschema %}

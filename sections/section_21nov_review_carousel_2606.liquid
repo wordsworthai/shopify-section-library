@@ -1,0 +1,1394 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'section_21nov_review_carousel_2606_css', section: section %}
+{% endstyle %}
+
+{% style %}  
+    .marquee-inner {
+        width: max-content;
+    }
+    .marquee-top .marquee-inner {
+        animation: marquee-move 25s linear infinite;
+    }
+    .marquee-bottom .marquee-inner {
+        animation: marquee-move 25s linear infinite reverse;
+    }
+    @keyframes marquee-move {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+    <section class="section-{{ section.id }}">
+        <div class="section_outer_container_section_class {% if section.settings.section_outer_container_full_width_layout %} wwai-w-full{% else %} wwai-page-width{% endif %} mx-auto">
+            <div class="flex flex-col gap-[24px] md:gap-[48px] py-[24px] md:py-[64px]">
+                {%- render 'main_text',
+                    text: section.settings.section_heading_text_content,
+                    text_class: 'section_heading_section_class',
+                    heading_level: section.settings.section_heading_heading_level,
+                    element_id: 'section_heading',
+                    block_type: 'wwai_base_settings',
+                    block_index: -1
+                -%}
+                
+                <div class="flex flex-col gap-[20px] md:gap-[30px] mb-[2px]">
+                    <div class="marquee marquee-top overflow-hidden relative w-full overflow-hidden">
+                        <div class="marquee-inner flex gap-[16px] md:gap-[32px]">
+                            <div class="marquee-content flex gap-[16px] md:gap-[32px]">
+                                {%- assign total_blocks = section.blocks.size -%}
+                                {%- assign half_point = total_blocks | divided_by: 2.0 | ceil -%}
+                                {%- for block in section.blocks limit: half_point -%}
+                                    {%- case block.type -%}
+                                        {%- when 'review_blocks' -%}
+                                            <div class="review_blocks-{{ block.id }} !w-[230px] md:!w-[300px]" {{ block.shopify_attributes }}>
+                                                <div class="review_card_container_section_class review_card_container_review_blocks_block_class p-[20px] md:p-[24px] h-full flex flex-col gap-[17px]"
+                                                    data-wwai-element-id="review_card_container"
+                                                    data-wwai-block-type="review_blocks"
+                                                    data-wwai-block-index={{ forloop.index0 }}>
+                                                    <div class="flex flex-col gap-[5px]">
+                                                        {% assign class_var = 'reviewer_name_section_class reviewer_name_review_blocks_block_class' %}
+                                                        {%- render 'main_text', 
+                                                            text: block.settings.reviewer_name_text_content,
+                                                            text_class: class_var,
+                                                            heading_level: block.settings.reviewer_name_heading_level,
+                                                            element_id: 'reviewer_name',
+                                                            block_type: 'review_blocks',
+                                                            block_index: forloop.index0
+                                                        -%}
+
+                                                        <div class="flex items-center gap-[4px]">
+                                                            {% assign id_var = 'review_star_rating' | append: '-' | append: block.id %}
+                                                            {% assign id_aria_var = block.settings.review_star_rating_rating | append: ' out of 5 stars.' %}
+                                                            {% assign class_var = 'review_star_rating_section_class review_star_rating_review_blocks_block_class' %}
+                                                            {%- render 'main_star',
+                                                                star_rating: block.settings.review_star_rating_rating,
+                                                                star_id: id_var,
+                                                                star_class: class_var,
+                                                                star_color: section.settings.review_star_rating_fill,
+                                                                star_stroke: section.settings.review_star_rating_stroke,
+                                                                star_stop_color: section.settings.review_star_rating_stop_fill,
+                                                                star_width: section.settings.review_star_rating_width_desktop,
+                                                                star_height: section.settings.review_star_rating_height_desktop,
+                                                                custom_svg: block.settings.review_star_rating_custom_svg,
+                                                                custom_half_svg: block.settings.review_star_rating_custom_half_svg,
+                                                                custom_empty_svg: block.settings.review_star_rating_custom_empty_svg,
+                                                                custom_svg_url: block.settings.review_star_rating_custom_svg_url,
+                                                                custom_half_svg_url: block.settings.review_star_rating_custom_half_svg_url,
+                                                                custom_empty_svg_url: block.settings.review_star_rating_custom_empty_svg_url,
+                                                                aria_label: id_aria_var,
+                                                                element_id: 'review_star_rating',
+                                                                block_type: 'review_blocks',
+                                                                block_index: forloop.index0
+                                                            -%}
+
+                                                            {% assign class_var = 'review_star_count_section_class review_star_count_review_blocks_block_class' %}
+                                                            {%- render 'main_text',
+                                                                text: block.settings.review_star_count_text_content,
+                                                                text_class: class_var,
+                                                                heading_level: block.settings.review_star_count_heading_level,
+                                                                element_id: 'review_star_count',
+                                                                block_type: 'review_blocks',
+                                                                block_index: forloop.index0
+                                                            -%}
+                                                        </div>
+                                                    </div>
+
+                                                    {% assign class_var = 'review_text_section_class review_text_review_blocks_block_class' %}
+                                                    {%- render 'main_text',
+                                                        text: block.settings.review_text_text_content,
+                                                        text_class: class_var,
+                                                        heading_level: block.settings.review_text_heading_level,
+                                                        element_id: 'review_text',
+                                                        block_type: 'review_blocks',
+                                                        block_index: forloop.index0
+                                                    -%}
+                                                </div>
+                                            </div>
+                                    {%- endcase -%}
+                                {%- endfor -%}
+                                <!-- duplicate added by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="marquee marquee-bottom overflow-hidden relative w-full overflow-hidden">
+                        <div class="marquee-inner flex gap-[16px] md:gap-[32px]">
+                            <div class="marquee-content flex gap-[16px] md:gap-[32px]">
+                                {%- for block in section.blocks offset: half_point -%}
+                                    {%- case block.type -%}
+                                        {%- when 'review_blocks' -%}
+                                            <div class="review_blocks-{{ block.id }} !w-[230px] md:!w-[300px]" {{ block.shopify_attributes }}>
+                                                <div class="review_card_container_section_class review_card_container_review_blocks_block_class p-[20px] md:p-[24px] h-full flex flex-col gap-[17px]"
+                                                    data-wwai-element-id="review_card_container"
+                                                    data-wwai-block-type="review_blocks"
+                                                    data-wwai-block-index={{ forloop.index0 }}>
+                                                    <div class="flex flex-col gap-[5px]">
+                                                        {% assign class_var = 'reviewer_name_section_class reviewer_name_review_blocks_block_class' %}
+                                                        {%- render 'main_text', 
+                                                            text: block.settings.reviewer_name_text_content,
+                                                            text_class: class_var,
+                                                            heading_level: block.settings.reviewer_name_heading_level,
+                                                            element_id: 'reviewer_name',
+                                                            block_type: 'review_blocks',
+                                                            block_index: forloop.index0
+                                                        -%}
+
+                                                        <div class="flex items-center gap-[4px]">
+                                                            {% assign id_var = 'review_star_rating' | append: '-' | append: block.id %}
+                                                            {% assign id_aria_var = block.settings.review_star_rating_rating | append: ' out of 5 stars.' %}
+                                                            {% assign class_var = 'review_star_rating_section_class review_star_rating_review_blocks_block_class' %}
+                                                            {%- render 'main_star',
+                                                               star_rating: block.settings.review_star_rating_rating,
+                                                               star_id: id_var,
+                                                               star_class: class_var,
+                                                               star_color: section.settings.review_star_rating_fill,
+                                                               star_stroke: section.settings.review_star_rating_stroke,
+                                                               star_stop_color: section.settings.review_star_rating_stop_fill,
+                                                               star_width: section.settings.review_star_rating_width_desktop,
+                                                               star_height: section.settings.review_star_rating_height_desktop,
+                                                               custom_svg: block.settings.review_star_rating_custom_svg,
+                                                               custom_half_svg: block.settings.review_star_rating_custom_half_svg,
+                                                               custom_empty_svg: block.settings.review_star_rating_custom_empty_svg,
+                                                               custom_svg_url: block.settings.review_star_rating_custom_svg_url,
+                                                               custom_half_svg_url: block.settings.review_star_rating_custom_half_svg_url,
+                                                               custom_empty_svg_url: block.settings.review_star_rating_custom_empty_svg_url,
+                                                               aria_label: id_aria_var,
+                                                               element_id: 'review_star_rating',
+                                                               block_type: 'review_blocks',
+                                                               block_index: forloop.index0
+                                                            -%}
+
+                                                            {% assign class_var = 'review_star_count_section_class review_star_count_review_blocks_block_class' %}
+                                                            {%- render 'main_text',
+                                                                text: block.settings.review_star_count_text_content,
+                                                                text_class: class_var,
+                                                                heading_level: block.settings.review_star_count_heading_level,
+                                                                element_id: 'review_star_count',
+                                                                block_type: 'review_blocks',
+                                                                block_index: forloop.index0
+                                                            -%}
+                                                        </div>
+                                                    </div>
+
+                                                    {% assign class_var = 'review_text_section_class review_text_review_blocks_block_class' %}
+                                                    {%- render 'main_text',
+                                                        text: block.settings.review_text_text_content,
+                                                        text_class: class_var,
+                                                        heading_level: block.settings.review_text_heading_level,
+                                                        element_id: 'review_text',
+                                                        block_type: 'review_blocks',
+                                                        block_index: forloop.index0
+                                                    -%}
+                                                </div>
+                                            </div>
+                                    {%- endcase -%}
+                                {%- endfor -%}
+                                <!-- duplicate added by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        document.querySelectorAll('.marquee').forEach(marquee => {
+            const content = marquee.querySelector('.marquee-content');
+            const clone = content.cloneNode(true);
+            marquee.querySelector('.marquee-inner').appendChild(clone);
+        });
+
+    });
+</script>
+
+
+{% schema %}
+{
+    "name": "Social Proof Review",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Section Outer Container"
+        },
+        {
+            "type": "header",
+            "content": "Outer Container Styles (Section Outer Container)"
+        },
+        {
+            "id": "section_outer_container_background_color",
+            "type": "color_background",
+            "label": "Background Color",
+            "default": "transparent"
+        },
+        {
+            "id": "section_outer_container_max_width_mobile",
+            "type": "text",
+            "label": "Max Width (Mobile)",
+            "default": "NA"
+        },
+        {
+            "id": "section_outer_container_max_width_desktop",
+            "type": "text",
+            "label": "Max Width (Desktop)",
+            "default": "NA"
+        },
+        {
+            "id": "section_outer_container_full_width_layout",
+            "type": "checkbox",
+            "label": "Full Width Layout",
+            "default": true
+        },
+        {
+            "type": "header",
+            "content": "Section Heading"
+        },
+        {
+            "type": "header",
+            "content": "Text Content (Section Heading)"
+        },
+        {
+            "id": "section_heading_text_content",
+            "type": "richtext",
+            "label": "Text Content",
+            "default": "<p></p>"
+        },
+        {
+            "type": "header",
+            "content": "Text Content Styles (Section Heading)"
+        },
+        {
+            "id": "section_heading_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+                {
+                    "value": "Roboto|400",
+                    "label": "Roboto 400"
+                },
+                {
+                    "value": "Roboto|700",
+                    "label": "Roboto 700"
+                },
+                {
+                    "value": "Arial|400",
+                    "label": "Arial 400"
+                },
+                {
+                    "value": "Georgia|400",
+                    "label": "Georgia 400"
+                },
+                {
+                    "value": "Georgia|700",
+                    "label": "Georgia 700"
+                }
+            ]
+        },
+        {
+            "id": "section_heading_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "section_heading_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Text Styles (Section Heading)"
+        },
+        {
+            "id": "section_heading_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "uppercase",
+                    "label": "Uppercase"
+                },
+                {
+                    "value": "lowercase",
+                    "label": "Lowercase"
+                },
+                {
+                    "value": "capitalize",
+                    "label": "Capitalize"
+                }
+            ]
+        },
+        {
+            "id": "section_heading_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+        },
+        {
+            "id": "section_heading_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "normal",
+                    "label": "Normal"
+                },
+                {
+                    "value": "italic",
+                    "label": "Italic"
+                },
+                {
+                    "value": "oblique",
+                    "label": "Oblique"
+                }
+            ]
+        },
+        {
+            "id": "section_heading_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+        },
+        {
+            "id": "section_heading_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+        },
+        {
+            "id": "section_heading_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "id": "section_heading_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Ada (Section Heading)"
+        },
+        {
+            "id": "section_heading_heading_level",
+            "type": "select",
+            "label": "Heading Level",
+            "default": "div",
+            "options": [
+                {
+                    "value": "div",
+                    "label": "Div"
+                },
+                {
+                    "value": "h1",
+                    "label": "H1"
+                },
+                {
+                    "value": "h2",
+                    "label": "H2"
+                },
+                {
+                    "value": "h3",
+                    "label": "H3"
+                },
+                {
+                    "value": "h4",
+                    "label": "H4"
+                },
+                {
+                    "value": "h5",
+                    "label": "H5"
+                },
+                {
+                    "value": "h6",
+                    "label": "H6"
+                },
+                {
+                    "value": "p",
+                    "label": "P"
+                },
+                {
+                    "value": "span",
+                    "label": "Span"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Review Card Container"
+        },
+        {
+            "type": "header",
+            "content": "Container Styles (Review Card Container)"
+        },
+        {
+            "id": "review_card_container_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 20.0,
+            "step": 1.0
+        },
+        {
+            "id": "review_card_container_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "solid",
+                    "label": "Solid"
+                },
+                {
+                    "value": "dashed",
+                    "label": "Dashed"
+                },
+                {
+                    "value": "dotted",
+                    "label": "Dotted"
+                },
+                {
+                    "value": "double",
+                    "label": "Double"
+                }
+            ]
+        },
+        {
+            "id": "review_card_container_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+        },
+        {
+            "id": "review_card_container_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 99.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Reviewer Name"
+        },
+        {
+            "type": "header",
+            "content": "Text Content Styles (Reviewer Name)"
+        },
+        {
+            "id": "reviewer_name_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+                {
+                    "value": "Roboto|400",
+                    "label": "Roboto 400"
+                },
+                {
+                    "value": "Roboto|700",
+                    "label": "Roboto 700"
+                },
+                {
+                    "value": "Arial|400",
+                    "label": "Arial 400"
+                },
+                {
+                    "value": "Georgia|400",
+                    "label": "Georgia 400"
+                },
+                {
+                    "value": "Georgia|700",
+                    "label": "Georgia 700"
+                }
+            ]
+        },
+        {
+            "id": "reviewer_name_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "reviewer_name_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Text Styles (Reviewer Name)"
+        },
+        {
+            "id": "reviewer_name_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "uppercase",
+                    "label": "Uppercase"
+                },
+                {
+                    "value": "lowercase",
+                    "label": "Lowercase"
+                },
+                {
+                    "value": "capitalize",
+                    "label": "Capitalize"
+                }
+            ]
+        },
+        {
+            "id": "reviewer_name_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "normal",
+                    "label": "Normal"
+                },
+                {
+                    "value": "italic",
+                    "label": "Italic"
+                },
+                {
+                    "value": "oblique",
+                    "label": "Oblique"
+                }
+            ]
+        },
+        {
+            "id": "reviewer_name_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+        },
+        {
+            "id": "reviewer_name_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+        },
+        {
+            "id": "reviewer_name_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "id": "reviewer_name_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Review Star Rating"
+        },
+        {
+            "type": "header",
+            "content": "Star Styles (Review Star Rating)"
+        },
+        {
+            "id": "review_star_rating_fill",
+            "type": "color",
+            "label": "Fill",
+            "default": "transparent"
+        },
+        {
+            "id": "review_star_rating_stroke",
+            "type": "color",
+            "label": "Stroke",
+            "default": "transparent"
+        },
+        {
+            "id": "review_star_rating_width_mobile",
+            "type": "range",
+            "label": "Width (Mobile)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 48.0,
+            "step": 1.0
+        },
+        {
+            "id": "review_star_rating_width_desktop",
+            "type": "range",
+            "label": "Width (Desktop)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 48.0,
+            "step": 1.0
+        },
+        {
+            "id": "review_star_rating_height_mobile",
+            "type": "range",
+            "label": "Height (Mobile)",
+            "default": 24.0,
+            "min": 8.0,
+            "max": 48.0,
+            "step": 1.0
+        },
+        {
+            "id": "review_star_rating_height_desktop",
+            "type": "range",
+            "label": "Height (Desktop)",
+            "default": 24.0,
+            "min": 8.0,
+            "max": 48.0,
+            "step": 1.0
+        },
+        {
+            "id": "review_star_rating_stop_fill",
+            "type": "color",
+            "label": "Stop Fill",
+            "default": "transparent"
+        },
+        {
+            "type": "header",
+            "content": "Review Star Count"
+        },
+        {
+            "type": "header",
+            "content": "Text Content Styles (Review Star Count)"
+        },
+        {
+            "id": "review_star_count_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+                {
+                    "value": "Roboto|400",
+                    "label": "Roboto 400"
+                },
+                {
+                    "value": "Roboto|700",
+                    "label": "Roboto 700"
+                },
+                {
+                    "value": "Arial|400",
+                    "label": "Arial 400"
+                },
+                {
+                    "value": "Georgia|400",
+                    "label": "Georgia 400"
+                },
+                {
+                    "value": "Georgia|700",
+                    "label": "Georgia 700"
+                }
+            ]
+        },
+        {
+            "id": "review_star_count_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "review_star_count_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Text Styles (Review Star Count)"
+        },
+        {
+            "id": "review_star_count_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "uppercase",
+                    "label": "Uppercase"
+                },
+                {
+                    "value": "lowercase",
+                    "label": "Lowercase"
+                },
+                {
+                    "value": "capitalize",
+                    "label": "Capitalize"
+                }
+            ]
+        },
+        {
+            "id": "review_star_count_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "normal",
+                    "label": "Normal"
+                },
+                {
+                    "value": "italic",
+                    "label": "Italic"
+                },
+                {
+                    "value": "oblique",
+                    "label": "Oblique"
+                }
+            ]
+        },
+        {
+            "id": "review_star_count_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+        },
+        {
+            "id": "review_star_count_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+        },
+        {
+            "id": "review_star_count_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "id": "review_star_count_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Review Text"
+        },
+        {
+            "type": "header",
+            "content": "Text Content Styles (Review Text)"
+        },
+        {
+            "id": "review_text_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+                {
+                    "value": "Roboto|400",
+                    "label": "Roboto 400"
+                },
+                {
+                    "value": "Roboto|700",
+                    "label": "Roboto 700"
+                },
+                {
+                    "value": "Arial|400",
+                    "label": "Arial 400"
+                },
+                {
+                    "value": "Georgia|400",
+                    "label": "Georgia 400"
+                },
+                {
+                    "value": "Georgia|700",
+                    "label": "Georgia 700"
+                }
+            ]
+        },
+        {
+            "id": "review_text_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "review_text_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Text Styles (Review Text)"
+        },
+        {
+            "id": "review_text_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "uppercase",
+                    "label": "Uppercase"
+                },
+                {
+                    "value": "lowercase",
+                    "label": "Lowercase"
+                },
+                {
+                    "value": "capitalize",
+                    "label": "Capitalize"
+                }
+            ]
+        },
+        {
+            "id": "review_text_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "normal",
+                    "label": "Normal"
+                },
+                {
+                    "value": "italic",
+                    "label": "Italic"
+                },
+                {
+                    "value": "oblique",
+                    "label": "Oblique"
+                }
+            ]
+        },
+        {
+            "id": "review_text_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+        },
+        {
+            "id": "review_text_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+        },
+        {
+            "id": "review_text_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "id": "review_text_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        }
+    ],
+    "blocks": [
+        {
+            "type": "review_blocks",
+            "name": "Review Blocks",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Review Card Container"
+                },
+                {
+                    "type": "header",
+                    "content": "Container Styles (Review Card Container)"
+                },
+                {
+                    "id": "review_card_container_background_color",
+                    "type": "color_background",
+                    "label": "Background Color",
+                    "default": "transparent"
+                },
+                {
+                    "type": "header",
+                    "content": "Reviewer Name"
+                },
+                {
+                    "type": "header",
+                    "content": "Text Content (Reviewer Name)"
+                },
+                {
+                    "id": "reviewer_name_text_content",
+                    "type": "richtext",
+                    "label": "Text Content",
+                    "default": "<p></p>"
+                },
+                {
+                    "type": "header",
+                    "content": "Text Styles (Reviewer Name)"
+                },
+                {
+                    "id": "reviewer_name_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#000000"
+                },
+                {
+                    "type": "header",
+                    "content": "Ada (Reviewer Name)"
+                },
+                {
+                    "id": "reviewer_name_heading_level",
+                    "type": "select",
+                    "label": "Heading Level",
+                    "default": "div",
+                    "options": [
+                        {
+                            "value": "div",
+                            "label": "Div"
+                        },
+                        {
+                            "value": "h1",
+                            "label": "H1"
+                        },
+                        {
+                            "value": "h2",
+                            "label": "H2"
+                        },
+                        {
+                            "value": "h3",
+                            "label": "H3"
+                        },
+                        {
+                            "value": "h4",
+                            "label": "H4"
+                        },
+                        {
+                            "value": "h5",
+                            "label": "H5"
+                        },
+                        {
+                            "value": "h6",
+                            "label": "H6"
+                        },
+                        {
+                            "value": "p",
+                            "label": "P"
+                        },
+                        {
+                            "value": "span",
+                            "label": "Span"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Review Star Rating"
+                },
+                {
+                    "type": "header",
+                    "content": "Icon Content (Review Star Rating)"
+                },
+                {
+                    "id": "review_star_rating_custom_svg",
+                    "type": "html",
+                    "label": "Custom Svg"
+                },
+                {
+                    "id": "review_star_rating_custom_svg_url",
+                    "type": "text",
+                    "label": "Custom Svg Url"
+                },
+                {
+                    "id": "review_star_rating_custom_half_svg",
+                    "type": "html",
+                    "label": "Custom Half Svg"
+                },
+                {
+                    "id": "review_star_rating_custom_half_svg_url",
+                    "type": "text",
+                    "label": "Custom Half Svg Url"
+                },
+                {
+                    "id": "review_star_rating_custom_empty_svg",
+                    "type": "html",
+                    "label": "Custom Empty Svg"
+                },
+                {
+                    "id": "review_star_rating_custom_empty_svg_url",
+                    "type": "text",
+                    "label": "Custom Empty Svg Url"
+                },
+                {
+                    "type": "header",
+                    "content": "Star Content (Review Star Rating)"
+                },
+                {
+                    "id": "review_star_rating_rating",
+                    "type": "range",
+                    "label": "Rating",
+                    "default": 5.0,
+                    "min": 0.0,
+                    "max": 5.0,
+                    "step": 0.1
+                },
+                {
+                    "type": "header",
+                    "content": "Review Star Count"
+                },
+                {
+                    "type": "header",
+                    "content": "Text Content (Review Star Count)"
+                },
+                {
+                    "id": "review_star_count_text_content",
+                    "type": "richtext",
+                    "label": "Text Content",
+                    "default": "<p></p>"
+                },
+                {
+                    "type": "header",
+                    "content": "Text Styles (Review Star Count)"
+                },
+                {
+                    "id": "review_star_count_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#000000"
+                },
+                {
+                    "type": "header",
+                    "content": "Ada (Review Star Count)"
+                },
+                {
+                    "id": "review_star_count_heading_level",
+                    "type": "select",
+                    "label": "Heading Level",
+                    "default": "div",
+                    "options": [
+                        {
+                            "value": "div",
+                            "label": "Div"
+                        },
+                        {
+                            "value": "h1",
+                            "label": "H1"
+                        },
+                        {
+                            "value": "h2",
+                            "label": "H2"
+                        },
+                        {
+                            "value": "h3",
+                            "label": "H3"
+                        },
+                        {
+                            "value": "h4",
+                            "label": "H4"
+                        },
+                        {
+                            "value": "h5",
+                            "label": "H5"
+                        },
+                        {
+                            "value": "h6",
+                            "label": "H6"
+                        },
+                        {
+                            "value": "p",
+                            "label": "P"
+                        },
+                        {
+                            "value": "span",
+                            "label": "Span"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Review Text"
+                },
+                {
+                    "type": "header",
+                    "content": "Text Content (Review Text)"
+                },
+                {
+                    "id": "review_text_text_content",
+                    "type": "richtext",
+                    "label": "Text Content",
+                    "default": "<p></p>"
+                },
+                {
+                    "type": "header",
+                    "content": "Text Styles (Review Text)"
+                },
+                {
+                    "id": "review_text_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#000000"
+                },
+                {
+                    "type": "header",
+                    "content": "Ada (Review Text)"
+                },
+                {
+                    "id": "review_text_heading_level",
+                    "type": "select",
+                    "label": "Heading Level",
+                    "default": "div",
+                    "options": [
+                        {
+                            "value": "div",
+                            "label": "Div"
+                        },
+                        {
+                            "value": "h1",
+                            "label": "H1"
+                        },
+                        {
+                            "value": "h2",
+                            "label": "H2"
+                        },
+                        {
+                            "value": "h3",
+                            "label": "H3"
+                        },
+                        {
+                            "value": "h4",
+                            "label": "H4"
+                        },
+                        {
+                            "value": "h5",
+                            "label": "H5"
+                        },
+                        {
+                            "value": "h6",
+                            "label": "H6"
+                        },
+                        {
+                            "value": "p",
+                            "label": "P"
+                        },
+                        {
+                            "value": "span",
+                            "label": "Span"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Social Proof Review"
+        }
+    ]
+}
+{% endschema %}

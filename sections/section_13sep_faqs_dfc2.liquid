@@ -1,0 +1,1443 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+{% style %}
+  {% render 'section_13sep_faqs_dfc2_css', section: section %}
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+  <section class="section-{{ section.id }}">
+    <div class="outer_container_section_class {% if section.settings.outer_container_full_width_layout %} wwai-w-full{% else %} wwai-page-width{% endif %} wwai-mx-auto">
+      <div class="py-[40px] px-[12px] md:px-[48px]">
+        <div class="pros_cons_container_section_class flex border-t border-b !border-[#12121266] border-dotted py-[20px]"
+          data-wwai-element-id="pros_cons_container"
+          data-wwai-block-type="wwai_base_settings"
+          data-wwai-block-index="-1"
+        >
+          <div class="w-[50%] px-[20px] border-r !border-[#12121266] border-dotted">
+            <div class="mb-[8px]">
+              {%- render 'main_text',
+                text: section.settings.pros_heading_text_text_content,
+                text_class: 'pros_heading_text_section_class',
+                heading_level: section.settings.pros_heading_text_heading_level,
+                element_id: 'pros_heading_text',
+                block_type: 'wwai_base_settings',
+                block_index: -1
+              -%}
+            </div>
+            <div>
+              {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {%- when 'pros_list_block' -%}
+                    <div class="pros_list_block-{{ block.id }} flex gap-[4px] mb-[8px]" {{ block.shopify_attributes }}>
+                      {% assign class_var = 'pros_list_icon_pros_list_block_block_class pros_list_icon_section_class h-fit mt-[10px]' %}
+                      {%- render 'main_icon',
+                          icon_svg_text: block.settings.pros_list_icon_svg_text,
+                          icon_url: block.settings.pros_list_icon_url,
+                          icon_width: section.settings.pros_list_icon_width_mobile,
+                          icon_height: section.settings.pros_list_icon_height_mobile,
+                          icon_class: class_var,
+                          aria_label: block.settings.pros_list_icon_alt,
+                          loading: 'lazy',
+                          element_id: 'pros_list_icon',
+                          block_type: 'pros_list_block',
+                          block_index: forloop.index0
+                      -%}
+
+                      {% assign text_class_var = 'pros_list_text_section_class pros_list_text_pros_list_block_block_class' %}
+                      {%- render 'main_text',
+                          text: block.settings.pros_list_text_text_content,
+                          text_class: text_class_var,
+                          heading_level: block.settings.pros_list_text_heading_level,
+                          element_id: 'pros_list_text',
+                          block_type: 'pros_list_block',
+                          block_index: forloop.index0
+                      -%}
+                    </div>
+                {%- endcase -%}
+              {%- endfor -%}
+            </div>
+          </div>
+
+          <div class="w-[50%] px-[20px]">
+            <div class="mb-[8px]">
+              {%- render 'main_text',
+                text: section.settings.cons_heading_text_text_content,
+                text_class: 'cons_heading_text_section_class',
+                heading_level: section.settings.cons_heading_text_heading_level,
+                element_id: 'cons_heading_text',
+                block_type: 'wwai_base_settings',
+                block_index: -1
+              -%}
+            </div>
+            <div>
+              {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {%- when 'cons_list_block' -%}
+                    <div class="cons_list_block-{{ block.id }} flex gap-[4px] mb-[8px]" {{ block.shopify_attributes }}>
+                      {% assign class_var = 'cons_list_icon_cons_list_block_block_class cons_list_icon_section_class h-fit mt-[10px]' %}
+                      {%- render 'main_icon',
+                          icon_svg_text: block.settings.cons_list_icon_svg_text,
+                          icon_url: block.settings.cons_list_icon_url,
+                          icon_width: section.settings.cons_list_icon_width_mobile,
+                          icon_height: section.settings.cons_list_icon_height_mobile,
+                          icon_class: class_var,
+                          aria_label: block.settings.cons_list_icon_alt,
+                          loading: 'lazy',
+                          element_id: 'cons_list_icon',
+                          block_type: 'cons_list_block',
+                          block_index: forloop.index0
+                      -%}
+                      {% assign text_class_var = 'cons_list_text_cons_list_block_block_class cons_list_text_section_class' %}
+                      {%- render 'main_text',
+                          text: block.settings.cons_list_text_text_content,
+                          text_class: text_class_var,
+                          heading_level: block.settings.cons_list_text_heading_level,
+                          element_id: 'cons_list_text',
+                          block_type: 'cons_list_block',
+                          block_index: forloop.index0
+                      -%}
+                    </div>
+                {%- endcase -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "OS Comparison_dfc2",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Outer Container"
+    },
+    {
+      "type": "header",
+      "content": "Outer Container Styles (Outer Container)"
+    },
+    {
+      "id": "outer_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "outer_container_max_width_mobile",
+      "type": "text",
+      "label": "Max Width (Mobile)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_container_max_width_desktop",
+      "type": "text",
+      "label": "Max Width (Desktop)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_container_full_width_layout",
+      "type": "checkbox",
+      "label": "Full Width Layout",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Pros Cons Container"
+    },
+    {
+      "type": "header",
+      "content": "Container Styles (Pros Cons Container)"
+    },
+    {
+      "id": "pros_cons_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "pros_cons_container_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "id": "pros_cons_container_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "dashed",
+          "label": "Dashed"
+        },
+        {
+          "value": "dotted",
+          "label": "Dotted"
+        },
+        {
+          "value": "double",
+          "label": "Double"
+        }
+      ]
+    },
+    {
+      "id": "pros_cons_container_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "pros_cons_container_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": -1,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Pros Heading Text"
+    },
+    {
+      "type": "header",
+      "content": "Text Content (Pros Heading Text)"
+    },
+    {
+      "id": "pros_heading_text_text_content",
+      "type": "richtext",
+      "label": "Text Content",
+      "default": "<p></p>"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Pros Heading Text)"
+    },
+    {
+      "id": "pros_heading_text_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "EB Garamond|400",
+      "options": [
+        {
+          "value": "EB Garamond|400",
+          "label": "EB Garamond 400"
+        },
+        {
+          "value": "EB Garamond|500",
+          "label": "EB Garamond 500"
+        },
+        {
+          "value": "EB Garamond|600",
+          "label": "EB Garamond 600"
+        },
+        {
+          "value": "EB Garamond|700",
+          "label": "EB Garamond 700"
+        },
+        {
+          "value": "EB Garamond|800",
+          "label": "EB Garamond 800"
+        },
+        {
+          "value": "Solitas Serif Norm|300",
+          "label": "Solitas Serif Norm 300"
+        },
+        {
+          "value": "Solitas Serif Norm|400",
+          "label": "Solitas Serif Norm 400"
+        },
+        {
+          "value": "Solitas Serif Norm|500",
+          "label": "Solitas Serif Norm 500"
+        },
+        {
+          "value": "Solitas Serif Norm|700",
+          "label": "Solitas Serif Norm 700"
+        },
+        {
+          "value": "Solitas Serif Norm|800",
+          "label": "Solitas Serif Norm 800"
+        }
+      ]
+    },
+    {
+      "id": "pros_heading_text_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "pros_heading_text_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Pros Heading Text)"
+    },
+    {
+      "id": "pros_heading_text_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "pros_heading_text_color",
+      "type": "color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "id": "pros_heading_text_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "pros_heading_text_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "pros_heading_text_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "pros_heading_text_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "pros_heading_text_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Ada (Pros Heading Text)"
+    },
+    {
+      "id": "pros_heading_text_heading_level",
+      "type": "select",
+      "label": "Heading Level",
+      "default": "div",
+      "options": [
+        {
+          "value": "div",
+          "label": "Div"
+        },
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "p",
+          "label": "P"
+        },
+        {
+          "value": "span",
+          "label": "Span"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Pros List Icon"
+    },
+    {
+      "type": "header",
+      "content": "Icon Styles (Pros List Icon)"
+    },
+    {
+      "id": "pros_list_icon_width_mobile",
+      "type": "range",
+      "label": "Width (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "pros_list_icon_width_desktop",
+      "type": "range",
+      "label": "Width (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "pros_list_icon_height_mobile",
+      "type": "range",
+      "label": "Height (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "pros_list_icon_height_desktop",
+      "type": "range",
+      "label": "Height (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Pros List Text"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Pros List Text)"
+    },
+    {
+      "id": "pros_list_text_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "EB Garamond|400",
+      "options": [
+        {
+          "value": "EB Garamond|400",
+          "label": "EB Garamond 400"
+        },
+        {
+          "value": "EB Garamond|500",
+          "label": "EB Garamond 500"
+        },
+        {
+          "value": "EB Garamond|600",
+          "label": "EB Garamond 600"
+        },
+        {
+          "value": "EB Garamond|700",
+          "label": "EB Garamond 700"
+        },
+        {
+          "value": "EB Garamond|800",
+          "label": "EB Garamond 800"
+        },
+        {
+          "value": "Solitas Serif Norm|300",
+          "label": "Solitas Serif Norm 300"
+        },
+        {
+          "value": "Solitas Serif Norm|400",
+          "label": "Solitas Serif Norm 400"
+        },
+        {
+          "value": "Solitas Serif Norm|500",
+          "label": "Solitas Serif Norm 500"
+        },
+        {
+          "value": "Solitas Serif Norm|700",
+          "label": "Solitas Serif Norm 700"
+        },
+        {
+          "value": "Solitas Serif Norm|800",
+          "label": "Solitas Serif Norm 800"
+        }
+      ]
+    },
+    {
+      "id": "pros_list_text_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "pros_list_text_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Pros List Text)"
+    },
+    {
+      "id": "pros_list_text_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "pros_list_text_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "pros_list_text_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "pros_list_text_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "pros_list_text_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "pros_list_text_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Cons Heading Text"
+    },
+    {
+      "type": "header",
+      "content": "Text Content (Cons Heading Text)"
+    },
+    {
+      "id": "cons_heading_text_text_content",
+      "type": "richtext",
+      "label": "Text Content",
+      "default": "<p></p>"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Cons Heading Text)"
+    },
+    {
+      "id": "cons_heading_text_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "EB Garamond|400",
+      "options": [
+        {
+          "value": "EB Garamond|400",
+          "label": "EB Garamond 400"
+        },
+        {
+          "value": "EB Garamond|500",
+          "label": "EB Garamond 500"
+        },
+        {
+          "value": "EB Garamond|600",
+          "label": "EB Garamond 600"
+        },
+        {
+          "value": "EB Garamond|700",
+          "label": "EB Garamond 700"
+        },
+        {
+          "value": "EB Garamond|800",
+          "label": "EB Garamond 800"
+        },
+        {
+          "value": "Solitas Serif Norm|300",
+          "label": "Solitas Serif Norm 300"
+        },
+        {
+          "value": "Solitas Serif Norm|400",
+          "label": "Solitas Serif Norm 400"
+        },
+        {
+          "value": "Solitas Serif Norm|500",
+          "label": "Solitas Serif Norm 500"
+        },
+        {
+          "value": "Solitas Serif Norm|700",
+          "label": "Solitas Serif Norm 700"
+        },
+        {
+          "value": "Solitas Serif Norm|800",
+          "label": "Solitas Serif Norm 800"
+        }
+      ]
+    },
+    {
+      "id": "cons_heading_text_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "cons_heading_text_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Cons Heading Text)"
+    },
+    {
+      "id": "cons_heading_text_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "cons_heading_text_color",
+      "type": "color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "id": "cons_heading_text_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "cons_heading_text_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "cons_heading_text_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "cons_heading_text_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "cons_heading_text_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Ada (Cons Heading Text)"
+    },
+    {
+      "id": "cons_heading_text_heading_level",
+      "type": "select",
+      "label": "Heading Level",
+      "default": "div",
+      "options": [
+        {
+          "value": "div",
+          "label": "Div"
+        },
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "p",
+          "label": "P"
+        },
+        {
+          "value": "span",
+          "label": "Span"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Cons List Icon"
+    },
+    {
+      "type": "header",
+      "content": "Icon Styles (Cons List Icon)"
+    },
+    {
+      "id": "cons_list_icon_width_mobile",
+      "type": "range",
+      "label": "Width (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "cons_list_icon_width_desktop",
+      "type": "range",
+      "label": "Width (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "cons_list_icon_height_mobile",
+      "type": "range",
+      "label": "Height (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "cons_list_icon_height_desktop",
+      "type": "range",
+      "label": "Height (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Cons List Text"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Cons List Text)"
+    },
+    {
+      "id": "cons_list_text_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "EB Garamond|400",
+      "options": [
+        {
+          "value": "EB Garamond|400",
+          "label": "EB Garamond 400"
+        },
+        {
+          "value": "EB Garamond|500",
+          "label": "EB Garamond 500"
+        },
+        {
+          "value": "EB Garamond|600",
+          "label": "EB Garamond 600"
+        },
+        {
+          "value": "EB Garamond|700",
+          "label": "EB Garamond 700"
+        },
+        {
+          "value": "EB Garamond|800",
+          "label": "EB Garamond 800"
+        },
+        {
+          "value": "Solitas Serif Norm|300",
+          "label": "Solitas Serif Norm 300"
+        },
+        {
+          "value": "Solitas Serif Norm|400",
+          "label": "Solitas Serif Norm 400"
+        },
+        {
+          "value": "Solitas Serif Norm|500",
+          "label": "Solitas Serif Norm 500"
+        },
+        {
+          "value": "Solitas Serif Norm|700",
+          "label": "Solitas Serif Norm 700"
+        },
+        {
+          "value": "Solitas Serif Norm|800",
+          "label": "Solitas Serif Norm 800"
+        }
+      ]
+    },
+    {
+      "id": "cons_list_text_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "cons_list_text_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Cons List Text)"
+    },
+    {
+      "id": "cons_list_text_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "cons_list_text_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "cons_list_text_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "cons_list_text_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "cons_list_text_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "cons_list_text_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pros_list_block",
+      "name": "Pros List Block",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Pros List Icon"
+        },
+        {
+          "type": "header",
+          "content": "Icon Content (Pros List Icon)"
+        },
+        {
+          "id": "pros_list_icon_svg_text",
+          "type": "html",
+          "label": "Svg Text"
+        },
+        {
+          "id": "pros_list_icon_url",
+          "type": "text",
+          "label": "Url"
+        },
+        {
+          "type": "header",
+          "content": "Icon Styles (Pros List Icon)"
+        },
+        {
+          "id": "pros_list_icon_fill",
+          "type": "color",
+          "label": "Fill",
+          "default": "transparent"
+        },
+        {
+          "id": "pros_list_icon_stroke",
+          "type": "color",
+          "label": "Stroke",
+          "default": "transparent"
+        },
+        {
+          "id": "pros_list_icon_stroke_width",
+          "type": "range",
+          "label": "Stroke Width",
+          "default": 0,
+          "min": 0,
+          "max": 10,
+          "step": 0.5
+        },
+        {
+          "type": "header",
+          "content": "Ada (Pros List Icon)"
+        },
+        {
+          "id": "pros_list_icon_alt",
+          "type": "text",
+          "label": "Alt",
+          "default": "icon"
+        },
+        {
+          "type": "header",
+          "content": "Pros List Text"
+        },
+        {
+          "type": "header",
+          "content": "Text Content (Pros List Text)"
+        },
+        {
+          "id": "pros_list_text_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p></p>"
+        },
+        {
+          "type": "header",
+          "content": "Text Styles (Pros List Text)"
+        },
+        {
+          "id": "pros_list_text_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Ada (Pros List Text)"
+        },
+        {
+          "id": "pros_list_text_heading_level",
+          "type": "select",
+          "label": "Heading Level",
+          "default": "div",
+          "options": [
+            {
+              "value": "div",
+              "label": "Div"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            },
+            {
+              "value": "p",
+              "label": "P"
+            },
+            {
+              "value": "span",
+              "label": "Span"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cons_list_block",
+      "name": "Cons List Block",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Cons List Icon"
+        },
+        {
+          "type": "header",
+          "content": "Icon Content (Cons List Icon)"
+        },
+        {
+          "id": "cons_list_icon_svg_text",
+          "type": "html",
+          "label": "Svg Text"
+        },
+        {
+          "id": "cons_list_icon_url",
+          "type": "text",
+          "label": "Url"
+        },
+        {
+          "type": "header",
+          "content": "Icon Styles (Cons List Icon)"
+        },
+        {
+          "id": "cons_list_icon_fill",
+          "type": "color",
+          "label": "Fill",
+          "default": "transparent"
+        },
+        {
+          "id": "cons_list_icon_stroke",
+          "type": "color",
+          "label": "Stroke",
+          "default": "transparent"
+        },
+        {
+          "id": "cons_list_icon_stroke_width",
+          "type": "range",
+          "label": "Stroke Width",
+          "default": 0,
+          "min": 0,
+          "max": 10,
+          "step": 0.5
+        },
+        {
+          "type": "header",
+          "content": "Ada (Cons List Icon)"
+        },
+        {
+          "id": "cons_list_icon_alt",
+          "type": "text",
+          "label": "Alt",
+          "default": "icon"
+        },
+        {
+          "type": "header",
+          "content": "Cons List Text"
+        },
+        {
+          "type": "header",
+          "content": "Text Content (Cons List Text)"
+        },
+        {
+          "id": "cons_list_text_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p></p>"
+        },
+        {
+          "type": "header",
+          "content": "Text Styles (Cons List Text)"
+        },
+        {
+          "id": "cons_list_text_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Ada (Cons List Text)"
+        },
+        {
+          "id": "cons_list_text_heading_level",
+          "type": "select",
+          "label": "Heading Level",
+          "default": "div",
+          "options": [
+            {
+              "value": "div",
+              "label": "Div"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            },
+            {
+              "value": "p",
+              "label": "P"
+            },
+            {
+              "value": "span",
+              "label": "Span"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "OS Comparison_dfc2"
+    }
+  ]
+}
+
+{% endschema %}

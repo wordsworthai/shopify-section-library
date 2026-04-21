@@ -1,0 +1,58 @@
+{% for block in section.blocks %}
+    {% if block.type == 'product_image' %}
+      .section-{{ section.id }} .product-image-{{ block.id }} .product_image_block_class {
+        {% if block.settings.product_image_aspect_ratio_mobile != "auto" %}
+          aspect-ratio: {{ block.settings.product_image_aspect_ratio_mobile }};
+        {% endif %}
+        
+        {% if block.settings.product_image_object_fit_mobile != "NA" %}
+          object-fit: {{ block.settings.product_image_object_fit_mobile }};
+        {% endif %}
+        
+        {% if block.settings.product_image_border_color != "transparent" %}
+          border-color: {{ block.settings.product_image_border_color }};
+        {% endif %}
+        
+        {% if block.settings.product_image_border_radius != 0.0 %}
+          border-radius: {{ block.settings.product_image_border_radius }}px;
+        {% endif %}
+        
+        {% if block.settings.product_image_border_width != -1.0 %}
+          border-width: {{ block.settings.product_image_border_width }}px;
+        {% endif %}
+        
+        {% if block.settings.product_image_border_style != "none" %}
+          border-style: {{ block.settings.product_image_border_style }};
+        {% endif %}
+        
+        {% if block.settings.product_image_margin_top != -1.0 %}
+          margin-top: {{ block.settings.product_image_margin_top }}px;
+        {% endif %}
+        
+        {% if block.settings.product_image_margin_bottom != -1.0 %}
+          margin-bottom: {{ block.settings.product_image_margin_bottom }}px;
+        {% endif %}
+        
+        {% if block.settings.product_image_margin_left != -1.0 %}
+          margin-left: {{ block.settings.product_image_margin_left }}px;
+        {% endif %}
+        
+        {% if block.settings.product_image_margin_right != -1.0 %}
+          margin-right: {{ block.settings.product_image_margin_right }}px;
+        {% endif %}
+      }
+  
+      @media (min-width: 769px) {
+        .section-{{ section.id }} .product-image-{{ block.id }} .product_image_block_class {
+          {% if block.settings.product_image_aspect_ratio_desktop != "auto" %}
+            aspect-ratio: {{ block.settings.product_image_aspect_ratio_desktop }};
+          {% endif %}
+  
+          {% if block.settings.product_image_object_fit_desktop != "NA" %}
+            object-fit: {{ block.settings.product_image_object_fit_desktop }};
+          {% endif %}
+        }
+      }
+    {% endif %}
+  {% endfor %}
+  

@@ -1,0 +1,52 @@
+<!-- WWAI_PRODUCT_CONNECTOR: Start -->
+{% if all_products != blank %}
+
+    {%- assign product_mapping_str = "
+      needle-less-growth-factor-serum:needle-less-growth-factor-serum:needle-less-growth-factor-serum,
+      spf-undereye-corrector-deep:spf-undereye-corrector-deep:spf-undereye-corrector-deep,
+      physical-tinted-moisturizer-spf44:physical-tinted-moisturizer-spf44:physical-tinted-moisturizer-spf44,
+      universal-tinted-moisturizer-spf-46:universal-tinted-moisturizer-spf-46:universal-tinted-moisturizer-spf-46,
+      needle-less-serum:needle-less-serum:needle-less-serum,
+      l-a-refining-serum-wwai:l-a-refining-serum-wwai:l-a-refining-serum-wwai,
+      gentle-acne-serum:gentle-acne-serum:gentle-acne-serum,
+      advanced-c-e-ferulic:advanced-c-e-ferulic:advanced-c-e-ferulic,
+      retinol-complex-5:retinol-complex-5:retinol-complex-5,
+      hydration-booster-10x:hydration-booster-10x:hydration-booster-10x,
+      24hr-acne-serum-serum:24hr-acne-serum-serum:24hr-acne-serum-serum,
+      neck-contouring-serum:neck-contouring-serum:neck-contouring-serum,
+      spf-undereye-corrector-fair:Fair:spf-undereye-corrector-fair,
+      spf-undereye-corrector-fair:Medium:spf-undereye-corrector-medium,
+      spf-undereye-corrector-fair:Tan:spf-undereye-corrector-tan,
+      spf-undereye-corrector-fair:Deep:spf-undereye-corrector-deep,
+      brightening-eye-masks:brightening-eye-masks:brightening-eye-masks,
+      hpr-eye-cream:hpr-eye-cream:hpr-eye-cream,
+      age-reversal-eye-cream:age-reversal-eye-cream:age-reversal-eye-cream,
+      matte-universal-tinted-moisturizer-spf-46-wwai:matte-universal-tinted-moisturizer-spf-46-wwai:matte-universal-tinted-moisturizer-spf-46-wwai
+    " -%}
+  
+  
+    {% render 'liquid_static_product_connection_json',
+      product_mapping_str: product_mapping_str,
+      use_mock_subscription: true
+    %}
+  
+    <script src="{{ 'pdp_connect_drmtlgy_grid.js' | asset_url }}" defer></script>  
+
+    <script src="{{ 'functionality-generator.js' | asset_url }}" defer></script>
+  {% endif %}
+  <!-- WWAI_PRODUCT_CONNECTOR: End -->
+  
+  {% schema %}
+  {
+    "name": "DRMTLGY BFCM PDP Connect",
+    "class": "empty-section",
+    "settings": [],
+    "blocks": [],
+    "presets": [
+      {
+        "name": "DRMTLGY BFCM PDP Connect",
+        "category": "Custom"
+      }
+    ]
+  }
+{% endschema %}

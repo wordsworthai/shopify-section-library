@@ -1,0 +1,25 @@
+{% style %}
+  {% render 'base_badge_2_css' %}
+{% endstyle %}
+
+<div class="wwai-isolated-block">
+    {%- for block in section.blocks -%}
+        {%- case block.type -%}
+            {%- when 'badge_text_2' -%}
+                {% if badge_text_content != blank %}
+                    <div class="badge_text_2-{{ block.id }}" {{ block.shopify_attributes }}>
+                        <div class="badge_container_block_class {% if block.settings.badge_trapezium %}badge_right_trapezium{% endif %}">
+                        {%- render 'main_text',
+                            text: badge_text_content,
+                            text_class: 'badge_text_text_block_class',
+                            heading_level: 'div',
+                            element_id: 'badge_text',
+                            block_type: 'badge_text',
+                            block_index: forloop.index0
+                        -%}
+                        </div>
+                    </div>
+                {% endif %}
+            {%- endcase -%}
+    {%- endfor -%}
+</div>

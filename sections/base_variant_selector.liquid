@@ -1,0 +1,543 @@
+{% render 'base_variant_selector', product: product, section: section, variant_image_url: true %}
+
+{% schema %}
+{
+    "name": "variant_selector",
+    "settings": [],
+    "blocks": [
+      {
+        "type": "variant_selector",
+        "name": "Variant selector",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Variant selector"
+          },
+          {
+            "type": "header",
+            "content": "Text Content (Product Color Label)"
+          },
+          {
+            "id": "product_color_label_text_content",
+            "type": "richtext",
+            "label": "Text Content",
+            "default": "<p></p>"
+          },
+          {
+            "type": "header",
+            "content": "Color Label Styles"
+          },
+          {
+            "id": "color_label_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default":"Albra|400",
+            "options":[
+              {
+                "value":"Albra|300",
+                "label":"Albra 300"
+              },
+              {
+                "value":"Albra|400",
+                "label":"Albra 400"
+              },
+              {
+                "value":"Proxima Nova|400",
+                "label":"Proxima Nova 400"
+              },
+              {
+                "value":"Proxima Nova|700",
+                "label":"Proxima Nova 700"
+              }
+            ]
+          },
+          {
+            "id": "color_label_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 14,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "color_label_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "color_label_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+              { "value": "none", "label": "None" },
+              { "value": "uppercase", "label": "Uppercase" },
+              { "value": "lowercase", "label": "Lowercase" },
+              { "value": "capitalize", "label": "Capitalize" }
+            ]
+          },
+          {
+            "id": "color_label_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+          },
+          {
+            "id": "color_label_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+              { "value": "none", "label": "None" },
+              { "value": "normal", "label": "Normal" },
+              { "value": "italic", "label": "Italic" },
+              { "value": "oblique", "label": "Oblique" }
+            ]
+          },
+          {
+            "id": "color_label_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "normal"
+          },
+          {
+            "id": "color_label_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+          },
+          {
+            "id": "color_label_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+              { "value": "left", "label": "Left" },
+              { "value": "center", "label": "Center" },
+              { "value": "right", "label": "Right" },
+              { "value": "justify", "label": "Justify" }
+            ]
+          },
+          {
+            "id": "color_label_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+              { "value": "left", "label": "Left" },
+              { "value": "center", "label": "Center" },
+              { "value": "right", "label": "Right" },
+              { "value": "justify", "label": "Justify" }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Select Variant Text"
+          },
+          {
+            "type": "header",
+            "content": "Text Style"
+          },
+          {
+            "id": "select_variant_text_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default":"Albra|400",
+            "options":[
+              {
+                "value":"Albra|300",
+                "label":"Albra 300"
+              },
+              {
+                "value":"Albra|400",
+                "label":"Albra 400"
+              },
+              {
+                "value":"Proxima Nova|400",
+                "label":"Proxima Nova 400"
+              },
+              {
+                "value":"Proxima Nova|700",
+                "label":"Proxima Nova 700"
+              }
+            ]
+          },
+          {
+            "id": "select_variant_text_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 14,
+            "min": 1,
+            "max": 50,
+            "step": 1
+          },
+          {
+            "id": "select_variant_text_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 1,
+            "max": 50,
+            "step": 1
+          },
+          {
+            "id": "select_variant_text_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+          },
+          {
+            "id": "select_variant_text_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "1.4"
+          },
+          {
+            "id": "select_variant_text_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+              { "value": "none", "label": "None" },
+              { "value": "capitalize", "label": "Capitalize" },
+              { "value": "uppercase", "label": "Uppercase" },
+              { "value": "lowercase", "label": "Lowercase" }
+            ]
+          },
+          {
+            "id": "select_variant_text_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+              { "value": "none", "label": "None" },
+              { "value": "normal", "label": "Normal" },
+              { "value": "italic", "label": "Italic" }
+            ]
+          },
+          {
+            "id": "select_variant_text_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "normal"
+          },
+          {
+            "id": "select_variant_text_text_align_mobile",
+            "type": "select",
+            "label": "Text Alignment (Mobile)",
+            "default": "left",
+            "options": [
+              { "value": "left", "label": "Left" },
+              { "value": "center", "label": "Center" },
+              { "value": "right", "label": "Right" }
+            ]
+          },
+          {
+            "id": "select_variant_text_text_align_desktop",
+            "type": "select",
+            "label": "Text Alignment (Desktop)",
+            "default": "left",
+            "options": [
+              { "value": "left", "label": "Left" },
+              { "value": "center", "label": "Center" },
+              { "value": "right", "label": "Right" }
+            ]
+          },        
+          {
+            "type": "header",
+            "content": "Variant Text Styles"
+          },
+          {
+            "id": "variant_text_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default":"Albra|400",
+            "options":[
+              {
+                "value":"Albra|300",
+                "label":"Albra 300"
+              },
+              {
+                "value":"Albra|400",
+                "label":"Albra 400"
+              },
+              {
+                "value":"Proxima Nova|400",
+                "label":"Proxima Nova 400"
+              },
+              {
+                "value":"Proxima Nova|700",
+                "label":"Proxima Nova 700"
+              }
+            ]
+          },
+          {
+            "id": "variant_text_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 14,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "variant_text_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "variant_text_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+              { "value": "none", "label": "None" },
+              { "value": "uppercase", "label": "Uppercase" },
+              { "value": "lowercase", "label": "Lowercase" },
+              { "value": "capitalize", "label": "Capitalize" }
+            ]
+          },
+          {
+            "id": "variant_text_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+          },
+          {
+            "id": "variant_text_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+              { "value": "none", "label": "None" },
+              { "value": "normal", "label": "Normal" },
+              { "value": "italic", "label": "Italic" },
+              { "value": "oblique", "label": "Oblique" }
+            ]
+          },
+          {
+            "id": "variant_text_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "normal"
+          },
+          {
+            "id": "variant_text_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+          },
+          {
+            "id": "variant_text_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+              { "value": "left", "label": "Left" },
+              { "value": "center", "label": "Center" },
+              { "value": "right", "label": "Right" },
+              { "value": "justify", "label": "Justify" }
+            ]
+          },
+          {
+            "id": "variant_text_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+              { "value": "left", "label": "Left" },
+              { "value": "center", "label": "Center" },
+              { "value": "right", "label": "Right" },
+              { "value": "justify", "label": "Justify" }
+            ]
+          },        
+          {
+            "type": "header",
+            "content": "Variant pill Container"
+          },
+          {
+            "type": "header",
+            "content": "Container Styles (Variant pill)"
+          },
+          {
+            "id": "variant_container_background_color",
+            "type": "color_background",
+            "label": "Background Color",
+            "default": "transparent"
+          },
+          {
+            "id": "variant_container_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+          },
+          {
+            "id": "variant_container_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 99.0,
+            "step": 1.0
+          },
+          {
+            "id": "variant_container_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 10.0,
+            "step": 0.5
+          },
+          {
+            "id": "variant_container_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+              { "value": "none", "label": "None" },
+              { "value": "solid", "label": "Solid" },
+              { "value": "dashed", "label": "Dashed" },
+              { "value": "dotted", "label": "Dotted" },
+              { "value": "double", "label": "Double" }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Variant Active Pill"
+          },
+          {
+            "id": "variant_active_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+          },
+          {
+            "id": "variant_container_active_background_color",
+            "type": "color_background",
+            "label": "Active Background Color",
+            "default": "transparent"
+          },
+          {
+            "id": "variant_container_active_border_color",
+            "type": "color",
+            "label": "Active Border Color",
+            "default": "transparent"
+          },
+          {
+            "type": "header",
+            "content": "Custom Color Block"
+          },
+          {
+            "type": "checkbox",
+            "id": "show_custom_color_block",
+            "label": "Show Custom Color Block",
+            "default": false
+          },
+          {
+            "id": "pdp_color_name_1",
+            "type": "inline_richtext",
+            "label": "Color 1 Name"
+          },
+          {
+            "id": "pdp_color_1",
+            "type": "color",
+            "label": "Color 1",
+            "default": "#000000"
+          },
+          {
+            "id": "pdp_color_name_2",
+            "type": "inline_richtext",
+            "label": "Color 2 Name"
+          },
+          {
+            "id": "pdp_color_2",
+            "type": "color",
+            "label": "Color 2",
+            "default": "#000000"
+          },
+          {
+            "id": "pdp_color_name_3",
+            "type": "inline_richtext",
+            "label": "Color 3 Name"
+          },
+          {
+            "id": "pdp_color_3",
+            "type": "color",
+            "label": "Color 3",
+            "default": "#000000"
+          },
+          {
+            "id": "pdp_color_name_4",
+            "type": "inline_richtext",
+            "label": "Color 4 Name"
+          },
+          {
+            "id": "pdp_color_4",
+            "type": "color",
+            "label": "Color 4",
+            "default": "#000000"
+          },
+          {
+            "type": "header",
+            "content": "Color Block"
+          },
+          {
+              "type": "header",
+              "content": "Color Block Size"
+          },
+          {
+            "id": "container_width_mobile",
+            "type": "range",
+            "label": "Width (Mobile)",
+            "default": 24,
+            "min": 5,
+            "max": 100,
+            "step": 1
+          },
+          {
+            "id": "container_width_desktop",
+            "type": "range",
+            "label": "Width (Desktop)",
+            "default": 24,
+            "min": 5,
+            "max": 100,
+            "step": 1
+          },
+          {
+            "id": "container_height_mobile",
+            "type": "range",
+            "label": "Height (Mobile)",
+            "default": 24,
+            "min": 5,
+            "max": 100,
+            "step": 1
+          },
+          {
+            "id": "container_height_desktop",
+            "type": "range",
+            "label": "Height (Desktop)",
+            "default": 24,
+            "min": 5,
+            "max": 100,
+            "step": 1
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "variant_selector"
+      }
+    ]
+}
+{% endschema %}

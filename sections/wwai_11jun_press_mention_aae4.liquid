@@ -1,0 +1,372 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+{% style %}
+  {% render 'wwai_11jun_press_mention_aae4_css', section: section %}
+{% endstyle %}
+
+{% style %}
+  .section-{{ section.id }}  * {
+    padding: 0;
+    margin: 0;
+  }
+  .section-{{ section.id }} {
+    --wwai-spacing-unit: 0;
+  }
+  /* Base styles for outer_container_section_class (Mobile first) */
+  .section-{{ section.id }} .wwai-isolated-section p,
+  .section-{{ section.id }} p {
+    margin: 0; 
+  }
+  /* Base styles for outer_container_section_class (Mobile first) */
+  .section-{{ section.id }} .outer_container_section_class {
+      padding: 21px 26px;
+      padding-right: 0;
+  }
+  
+  .section-{{ section.id }} .outer_container_section_class > div {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 34px;
+    justify-content: space-between;
+  }
+  .section-{{ section.id }} .outer_container_section_class > div::-webkit-scrollbar {
+    display: none;
+  }
+
+  .section-{{ section.id }} .outer_container_section_class > div {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  @media (min-width: 769px) {
+    .section-{{ section.id }} .outer_container_section_class {
+        padding: 50px 40px;
+    }
+    .section-{{ section.id }} .outer_container_section_class > div {
+      gap: 60px;
+    } 
+  }
+  .section-{{ section.id }} .outer_container_section_class > div > div {
+    display: flex;
+    min-width: max-content;
+  }
+  /* Responsive styles for larger screens (Desktop) */
+  @media (min-width: 769px) {
+    .section-{{ section.id }} .outer_container_section_class {
+        /* Add custom desktop styles here */
+    }
+  }
+  .section-{{ section.id }} .outer_container_section_class img {
+    width: 100%;
+    height: auto;
+    max-height: 20px;
+  }
+  @media (min-width: 769px) {
+    .section-{{ section.id }} .outer_container_section_class img {
+      max-height: 34px;
+    }
+  }
+  @media (max-width: 768px) {
+    .section-{{ section.id }} .wwai_logo_block:last-child {
+      margin-right: 26px;
+    }
+  }
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+  <section class="section-{{ section.id }}">
+    <div class="outer_container_section_class {% if section.settings.outer_container_full_width_layout %}w-full{% else %}page-width{% endif %} mx-auto">
+      <div class="">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'logo_block' -%}
+            <div class="wwai_logo_block logo_block-{{ block.id }}" {{ block.shopify_attributes }}>
+              {% assign class_var = 'logo_image_section_class logo_image_logo_block_block_class' %}
+              {%- render 'main_image',
+                desktop_src: block.settings.logo_image_src_desktop,
+                mobile_src: block.settings.logo_image_src_mobile,
+                class: class_var,
+                alt: block.settings.logo_image_alt,
+                loading: block.settings.logo_image_lazy_loading,
+                fetchpriority: block.settings.logo_image_fetch_priority,
+                desktopSize: '50vw',
+                mobileSize: '50vw',
+                decoding: 'async',
+                element_id: 'logo_image',
+                block_type: 'logo_block',
+                block_index: forloop.index0
+              -%}
+            </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" defer></script>
+
+{% schema %}
+{
+  "name": "SP PM_aae4",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Outer Container"
+    },
+    {
+      "type": "header",
+      "content": "Outer Container Styles (Outer Container)"
+    },
+    {
+      "id": "outer_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "outer_container_max_width_mobile",
+      "type": "text",
+      "label": "Max Width (Mobile)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_container_max_width_desktop",
+      "type": "text",
+      "label": "Max Width (Desktop)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_container_full_width_layout",
+      "type": "checkbox",
+      "label": "Full Width Layout",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Logo Image"
+    },
+    {
+      "type": "header",
+      "content": "Image Styles (Logo Image)"
+    },
+    {
+      "id": "logo_image_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": 0,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "id": "logo_image_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "id": "logo_image_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Padding And Margin (Logo Image)"
+    },
+    {
+      "id": "logo_image_margin_top",
+      "type": "range",
+      "label": "Margin Top",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "logo_image_margin_bottom",
+      "type": "range",
+      "label": "Margin Bottom",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "logo_image_margin_left",
+      "type": "range",
+      "label": "Margin Left",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "logo_image_margin_right",
+      "type": "range",
+      "label": "Margin Right",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo_block",
+      "name": "Logo Block",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Logo Image"
+        },
+        {
+          "type": "header",
+          "content": "Image Content (Logo Image)"
+        },
+        {
+          "id": "logo_image_src_mobile",
+          "type": "image_picker",
+          "label": "Src (Mobile)"
+        },
+        {
+          "id": "logo_image_src_desktop",
+          "type": "image_picker",
+          "label": "Src (Desktop)"
+        },
+        {
+          "id": "logo_image_lazy_loading",
+          "type": "select",
+          "label": "Lazy Loading",
+          "default": "lazy",
+          "options": [
+            {
+              "value": "lazy",
+              "label": "Lazy"
+            },
+            {
+              "value": "eager",
+              "label": "Eager"
+            }
+          ]
+        },
+        {
+          "id": "logo_image_fetch_priority",
+          "type": "select",
+          "label": "Fetch Priority",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Image Size (Logo Image)"
+        },
+        {
+          "id": "logo_image_aspect_ratio_mobile",
+          "type": "text",
+          "label": "Aspect Ratio (Mobile)",
+          "default": "auto"
+        },
+        {
+          "id": "logo_image_aspect_ratio_desktop",
+          "type": "text",
+          "label": "Aspect Ratio (Desktop)",
+          "default": "auto"
+        },
+        {
+          "id": "logo_image_object_fit_mobile",
+          "type": "select",
+          "label": "Object Fit (Mobile)",
+          "default": "NA",
+          "options": [
+            {
+              "value": "cover",
+              "label": "Cover"
+            },
+            {
+              "value": "contain",
+              "label": "Contain"
+            },
+            {
+              "value": "NA",
+              "label": "Na"
+            }
+          ]
+        },
+        {
+          "id": "logo_image_object_fit_desktop",
+          "type": "select",
+          "label": "Object Fit (Desktop)",
+          "default": "NA",
+          "options": [
+            {
+              "value": "cover",
+              "label": "Cover"
+            },
+            {
+              "value": "contain",
+              "label": "Contain"
+            },
+            {
+              "value": "NA",
+              "label": "Na"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Image Styles (Logo Image)"
+        },
+        {
+          "id": "logo_image_border_color",
+          "type": "color",
+          "label": "Border Color",
+          "default": "transparent"
+        },
+        {
+          "type": "header",
+          "content": "Ada (Logo Image)"
+        },
+        {
+          "id": "logo_image_alt",
+          "type": "text",
+          "label": "Alt",
+          "default": "brand image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SP PM_aae4"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,546 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+{% style %}
+  {% render 'section_01oct_ribbon_e4f1_css', section: section %}
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+  <section class="section-{{ section.id }}">
+    <div class="footer_outer_container_section_class {% if section.settings.footer_outer_container_full_width_layout %} wwai-w-full{% else %} wwai-page-width{% endif %} wwai-mx-auto">
+      <div class="md:pt-[40px] p-[20px] pb-[10px] md:pb-[30px] md:max-w-[1200px] mx-auto flex flex-col md:flex-row items-center justify-center gap-[6px]">
+        {%- render 'main_link',
+          text: section.settings.terms_link_text_content,
+          url: section.settings.terms_link_href,
+          underline: section.settings.terms_link_underline,
+          link_class: 'terms_link_section_class',
+          aria_label: section.settings.terms_link_aria_label,
+          element_id: 'terms_link',
+          block_type: 'wwai_base_settings',
+          block_index: -1
+        -%}
+        <span class="hidden md:inline color-[#000] h-[25px] text-[14px]"> | </span>
+        {%- render 'main_link',
+          text: section.settings.policy_link_text_content,
+          url: section.settings.policy_link_href,
+          underline: section.settings.policy_link_underline,
+          link_class: 'policy_link_section_class',
+          aria_label: section.settings.policy_link_aria_label,
+          element_id: 'policy_link',
+          block_type: 'wwai_base_settings',
+          block_index: -1
+        -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Ribbon_e4f1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Footer Outer Container"
+    },
+    {
+      "type": "header",
+      "content": "Outer Container Styles (Footer Outer Container)"
+    },
+    {
+      "id": "footer_outer_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "footer_outer_container_max_width_mobile",
+      "type": "text",
+      "label": "Max Width (Mobile)",
+      "default": "NA"
+    },
+    {
+      "id": "footer_outer_container_max_width_desktop",
+      "type": "text",
+      "label": "Max Width (Desktop)",
+      "default": "NA"
+    },
+    {
+      "id": "footer_outer_container_full_width_layout",
+      "type": "checkbox",
+      "label": "Full Width Layout",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Terms Link"
+    },
+    {
+      "type": "header",
+      "content": "Link Content (Terms Link)"
+    },
+    {
+      "id": "terms_link_href",
+      "type": "url",
+      "label": "Href"
+    },
+    {
+      "id": "terms_link_text_content",
+      "type": "richtext",
+      "label": "Text Content",
+      "default": "<p>Click Here</p>"
+    },
+    {
+      "type": "header",
+      "content": "Link Styles (Terms Link)"
+    },
+    {
+      "id": "terms_link_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "terms_link_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "terms_link_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "terms_link_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "terms_link_color",
+      "type": "color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "id": "terms_link_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "terms_link_underline",
+      "type": "select",
+      "label": "Underline",
+      "default": "hover",
+      "options": [
+        {
+          "value": "false",
+          "label": "False"
+        },
+        {
+          "value": "true",
+          "label": "True"
+        },
+        {
+          "value": "hover",
+          "label": "Hover"
+        }
+      ]
+    },
+    {
+      "id": "terms_link_underline_color",
+      "type": "color",
+      "label": "Underline Color",
+      "default": "#000000"
+    },
+    {
+      "id": "terms_link_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Link Content Styles (Terms Link)"
+    },
+    {
+      "id": "terms_link_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "terms_link_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "terms_link_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "Arial|400",
+      "options": [
+        {
+          "value": "Roboto|400",
+          "label": "Roboto 400"
+        },
+        {
+          "value": "Roboto|700",
+          "label": "Roboto 700"
+        },
+        {
+          "value": "Arial|400",
+          "label": "Arial 400"
+        },
+        {
+          "value": "Georgia|400",
+          "label": "Georgia 400"
+        },
+        {
+          "value": "Georgia|700",
+          "label": "Georgia 700"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Link Styles Hover (Terms Link)"
+    },
+    {
+      "id": "terms_link_color_hover",
+      "type": "color",
+      "label": "Color:Hover",
+      "default": "transparent"
+    },
+    {
+      "type": "header",
+      "content": "Ada (Terms Link)"
+    },
+    {
+      "id": "terms_link_aria_label",
+      "type": "text",
+      "label": "Aria Label",
+      "default": "link"
+    },
+    {
+      "type": "header",
+      "content": "Policy Link"
+    },
+    {
+      "type": "header",
+      "content": "Link Content (Policy Link)"
+    },
+    {
+      "id": "policy_link_href",
+      "type": "url",
+      "label": "Href"
+    },
+    {
+      "id": "policy_link_text_content",
+      "type": "richtext",
+      "label": "Text Content",
+      "default": "<p>Click Here</p>"
+    },
+    {
+      "type": "header",
+      "content": "Link Styles (Policy Link)"
+    },
+    {
+      "id": "policy_link_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "policy_link_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "policy_link_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "policy_link_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "policy_link_color",
+      "type": "color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "id": "policy_link_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "policy_link_underline",
+      "type": "select",
+      "label": "Underline",
+      "default": "hover",
+      "options": [
+        {
+          "value": "false",
+          "label": "False"
+        },
+        {
+          "value": "true",
+          "label": "True"
+        },
+        {
+          "value": "hover",
+          "label": "Hover"
+        }
+      ]
+    },
+    {
+      "id": "policy_link_underline_color",
+      "type": "color",
+      "label": "Underline Color",
+      "default": "#000000"
+    },
+    {
+      "id": "policy_link_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Link Content Styles (Policy Link)"
+    },
+    {
+      "id": "policy_link_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "policy_link_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "policy_link_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "Arial|400",
+      "options": [
+        {
+          "value": "Roboto|400",
+          "label": "Roboto 400"
+        },
+        {
+          "value": "Roboto|700",
+          "label": "Roboto 700"
+        },
+        {
+          "value": "Arial|400",
+          "label": "Arial 400"
+        },
+        {
+          "value": "Georgia|400",
+          "label": "Georgia 400"
+        },
+        {
+          "value": "Georgia|700",
+          "label": "Georgia 700"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Link Styles Hover (Policy Link)"
+    },
+    {
+      "id": "policy_link_color_hover",
+      "type": "color",
+      "label": "Color:Hover",
+      "default": "transparent"
+    },
+    {
+      "type": "header",
+      "content": "Ada (Policy Link)"
+    },
+    {
+      "id": "policy_link_aria_label",
+      "type": "text",
+      "label": "Aria Label",
+      "default": "link"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Ribbon_e4f1"
+    }
+  ]
+}
+{% endschema %}

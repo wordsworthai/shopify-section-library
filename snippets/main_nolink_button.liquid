@@ -1,0 +1,44 @@
+{% doc %}
+  Main Button Component
+
+  Renders an accessible button using an anchor tag with proper accessibility attributes.
+  Supports ARIA attributes and provides enhanced accessibility for screen readers.
+
+  @param {string} text - The button text content (required)
+  @param {string} class - CSS classes to apply to the button
+  @param {string} aria_label - Custom accessibility label. Used when button text alone isn't descriptive enough
+  @param {string} element_id - Unique identifier for this button element, used for tracking and annotation (adds data-wwai-element-id)
+  @param {string} block_type - The block type in which this button appears (adds data-wwai-block-type)
+  @param {number} block_index - The index of the block for repeatable structures (adds data-wwai-block-index)
+  @param {string} underline - Whether to underline the button text (adds wwai-underline-always, wwai-underline-hover, or wwai-underline-none)
+
+  @example
+  Standard button:
+  {%- render 'main_button',
+    text: 'Shop Now',
+    class: 'primary-button'
+  -%}
+  @example
+  Button with enhanced context for screen readers:
+  {%- render 'main_button',
+    text: 'Add',
+    class: 'add-to-cart',
+    aria_label: 'Add ' | append: product.title | append: ' to your cart'
+  -%}
+{% enddoc %}
+
+{%- if text != blank -%}
+  <button  class="{% if underline == 'true' %} wwai-underline-always {% elsif underline == 'hover' %} wwai-underline-hover {% else %} wwai-underline-none {% endif %} {{ class }}"
+    {% if aria_label %}aria-label="{{ aria_label }}"{% endif %}
+    {% if element_id != blank %}
+     data-wwai-element-id="{{ element_id }}"
+    {% endif %}
+    {% if block_type != blank %}
+     data-wwai-block-type="{{ block_type }}"
+    {% endif %}
+    {% if block_index != blank %}
+     data-wwai-block-index="{{ block_index }}"
+    {% endif %}>
+   {{ text }}
+  </button>
+{%- endif -%}

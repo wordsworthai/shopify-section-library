@@ -1,0 +1,35 @@
+{% style %}
+  {% render 'base_icon_link_css' %}
+{% endstyle %}
+
+<div class="wwai-isolated-block" {{ block.shopify_attributes }}>
+    {%- for block in section.blocks -%}
+        {%- case block.type -%}
+            {%- when 'icon_link' -%}
+            <div class="icon_link-{{ block.id }}" {{ block.shopify_attributes }}>
+                {%- render 'main_icon',
+                    icon_svg_text: block.settings.icon_block_svg_text,
+                    icon_url: block.settings.icon_block_url,
+                    icon_width: block.settings.icon_block_width_mobile,
+                    icon_height: block.settings.icon_block_height_mobile,
+                    icon_class: 'icon_block_icon_block_class',
+                    aria_label: 'icon_aria_label',
+                    loading: 'lazy',
+                    element_id: 'icon_block',
+                    block_type: 'icon',
+                    block_index: forloop.index0
+                 -%}
+                {%- render 'main_link',
+                    text: block.settings.link_text_content,
+                    url: block.settings.link_href,
+                    underline: block.settings.link_underline,
+                    link_class: 'link_block_class',
+                    aria_label: 'link_aria_label',
+                    element_id: 'link',
+                    block_type: 'link',
+                -%}
+
+            </div>
+        {%- endcase -%}
+    {%- endfor -%}
+</div>

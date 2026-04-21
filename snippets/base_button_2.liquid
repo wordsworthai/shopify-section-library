@@ -1,0 +1,22 @@
+{% style %}
+  {% render 'base_button_2_css' %} 
+{% endstyle %}
+
+<div class="wwai-isolated-block">
+    {%- for block in section.blocks -%}
+        {%- case block.type -%}
+            {%- when 'button_2' -%}
+                <div class="button_2-{{ block.id }} base_button_2" {{ block.shopify_attributes }}>
+                    {%- render 'main_nolink_button',
+                        text: block.settings.button_block_text_content,
+                        underline: block.settings.button_block_underline,
+                        class: 'button_block_class',
+                        aria_label: 'button_aria_label',
+                        element_id: 'button_block',
+                        block_type: 'button',
+                        block_index: forloop.index0
+                    -%}
+                </div>
+        {%- endcase -%}
+    {%- endfor -%}
+</div>

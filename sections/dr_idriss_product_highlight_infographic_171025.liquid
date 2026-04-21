@@ -1,0 +1,1389 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+{% style %}
+  {% render 'dr_idriss_product_highlight_infographic_171025_css', section: section %}
+{% endstyle %}
+{{ 'wwai-video-player.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wwai-fast-video-player.js' | asset_url }}" defer></script>
+
+{%  style  %} 
+.section-{{ section.id }} wwai-video-player button:not(.custom_play_icon) {
+    left: 0;
+    bottom: 0;
+    display: none !important;
+  }
+  .section-{{ section.id }} .wwai_video_player {
+    aspect-ratio: 157/157 !important;
+    max-height: 157px;
+    max-width: 157px;
+  }
+  @media (min-width: 769px) {
+    .section-{{ section.id }} .wwai_video_player {
+      aspect-ratio: 480/480 !important;
+      max-height: 100%;
+    max-width: 100%;
+    }
+  }
+
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+  <section class="section-{{ section.id }}" id="{{ section.settings.section_heading_text_content | strip_html | downcase | handleize }}">
+    <div class="match_section_outer_container_section_class {% if section.settings.match_section_outer_container_full_width_layout %} wwai-w-full{% else %} wwai-page-width{% endif %} wwai-mx-auto p-[24px] md:py-[64px] md:px-[40px]">
+      {% assign text_class_var = 'section_heading_section_class !mb-[24px] md:!mb-[40px]' %}
+      {%- render 'main_text',
+        text: section.settings.section_heading_text_content,
+        text_class: text_class_var,
+        heading_level: section.settings.section_heading_heading_level,
+        element_id: 'section_heading',
+        block_type: 'wwai_base_settings',
+        block_index: -1
+      -%}
+
+      <div class="grid grid-cols-2 gap-x-[16px] gap-y-[28px] md:gap-y-[24px] auto-rows-fr md:max-w-[994px] mx-auto">
+        {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'product_cards' -%}
+            <div class="product_cards-{{ block.id }} md:max-w-[480px]" {{ block.shopify_attributes }}>
+              <div class="product_card_container_product_cards_block_class product_card_container_section_class flex flex-col items-center h-full justify-between gap-[6px] md:gap-[16px]"
+                data-wwai-element-id="product_card_container"
+                data-wwai-block-type="product_cards"
+                data-wwai-block-index={{ forloop.index0 }}
+              >
+                {% assign id_var = 'product_video' | append: '-' | append: block.id %}
+                {% assign video_class = 'product_video_section_class product_video_product_cards_block_class object-cover rounded-[6px] md:rounded-[18px] overflow-hidden' %}
+                {% assign custom_play_icon = section.settings.play_icon_svg_text | prepend: '<span class="play_icon_section_class">' | append: '</span>' %}
+                {% assign play_icon_container_section_class = 'play_icon_container_section_class' %}
+                {%- render 'fast_main_video',
+                  video: block.settings.product_video_src_desktop,
+                  mobile_video: block.settings.product_video_src_mobile,
+                  poster: block.settings.product_video_poster_desktop,
+                  mobile_poster: block.settings.product_video_poster_mobile,
+                  custom_play_icon: custom_play_icon,
+                  custom_play_icon_container_class: play_icon_container_section_class,
+                  click: block.settings.product_video_default_click,
+                  autoplay: block.settings.product_video_autoplay,
+                  loop: block.settings.product_video_default_loop,
+                  mute: block.settings.product_video_default_mute,
+                  controls: block.settings.product_video_show_controls,
+                  vid_class: video_class,
+                  aria_label: block.settings.product_video_aria_label,
+                  preload: 'metadata',
+                  id: id_var,
+                  element_id: 'product_video',
+                  block_type: 'product_cards',
+                  block_index: forloop.index0
+                -%}
+
+                <div class="flex flex-col items-center gap-[4px] md:gap-[12px]">
+                  {% assign text_class_var = 'product_title_section_class product_title_product_cards_block_class' %}
+                  {%- render 'main_text',
+                    text: block.settings.product_title_text_content,
+                    text_class: text_class_var,
+                    heading_level: block.settings.product_title_heading_level,
+                    element_id: 'product_title',
+                    block_type: 'product_cards',
+                    block_index: forloop.index0
+                  -%}
+                  
+                  {% if block.settings.show_cta_button %}
+                    {% assign text_class_var = 'cta_button_product_cards_block_class cta_button_section_class w-fit' %}
+                    {%- render 'main_button',
+                      text: block.settings.cta_button_text_content,
+                      link: block.settings.cta_button_href,
+                      class: text_class_var,
+                      aria_label: block.settings.cta_button_aria_label,
+                      element_id: 'cta_button',
+                      block_type: 'product_cards',
+                      block_index: forloop.index0
+                    -%}
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+        {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="{{ 'wwai-video-player.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Dr-Idriss PH_Infographic",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Match Section Outer Container"
+    },
+    {
+      "type": "header",
+      "content": "Outer Container Styles (Match Section Outer Con..."
+    },
+    {
+      "id": "match_section_outer_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "match_section_outer_container_max_width_mobile",
+      "type": "text",
+      "label": "Max Width (Mobile)",
+      "default": "NA"
+    },
+    {
+      "id": "match_section_outer_container_max_width_desktop",
+      "type": "text",
+      "label": "Max Width (Desktop)",
+      "default": "NA"
+    },
+    {
+      "id": "match_section_outer_container_full_width_layout",
+      "type": "checkbox",
+      "label": "Full Width Layout",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section Heading"
+    },
+    {
+      "type": "header",
+      "content": "Text Content (Section Heading)"
+    },
+    {
+      "id": "section_heading_text_content",
+      "type": "richtext",
+      "label": "Text Content",
+      "default": "<p></p>"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Section Heading)"
+    },
+    {
+      "id": "section_heading_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "GT America mono|400",
+      "options": [
+        {
+          "value": "GT America mono|400",
+          "label": "GT America mono 400"
+        },
+        {
+          "value": "GT America mono|500",
+          "label": "GT America mono 500"
+        },
+        {
+          "value": "GT Super Text|400",
+          "label": "GT Super Text 400"
+        },
+        {
+          "value": "GT Super Text|500",
+          "label": "GT Super Text 500"
+        },
+        {
+          "value": "GT America|400",
+          "label": "GT America 400"
+        },
+        {
+          "value": "GT Super Display|400",
+          "label": "GT Super Display 400"
+        },
+        {
+          "value": "GT Super Display|500",
+          "label": "GT Super Display 500"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "section_heading_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Section Heading)"
+    },
+    {
+      "id": "section_heading_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_color",
+      "type": "color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "id": "section_heading_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "section_heading_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "section_heading_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Ada (Section Heading)"
+    },
+    {
+      "id": "section_heading_heading_level",
+      "type": "select",
+      "label": "Heading Level",
+      "default": "div",
+      "options": [
+        {
+          "value": "div",
+          "label": "Div"
+        },
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "p",
+          "label": "P"
+        },
+        {
+          "value": "span",
+          "label": "Span"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Product Card Container"
+    },
+    {
+      "type": "header",
+      "content": "Container Styles (Product Card Container)"
+    },
+    {
+      "id": "product_card_container_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "id": "product_card_container_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "dashed",
+          "label": "Dashed"
+        },
+        {
+          "value": "dotted",
+          "label": "Dotted"
+        },
+        {
+          "value": "double",
+          "label": "Double"
+        }
+      ]
+    },
+    {
+      "id": "product_card_container_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "product_card_container_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": -1,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Product Video"
+    },
+    {
+      "type": "header",
+      "content": "Video Styles (Product Video)"
+    },
+    {
+      "id": "product_video_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        }
+      ]
+    },
+    {
+      "id": "product_video_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "product_video_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": 0,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "id": "product_video_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Padding And Margin (Product Video)"
+    },
+    {
+      "id": "product_video_margin_top",
+      "type": "range",
+      "label": "Margin Top",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "product_video_margin_bottom",
+      "type": "range",
+      "label": "Margin Bottom",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "product_video_margin_left",
+      "type": "range",
+      "label": "Margin Left",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "product_video_margin_right",
+      "type": "range",
+      "label": "Margin Right",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Play Icon"
+    },
+    {
+      "type": "header",
+      "content": "Icon Content (Play Icon)"
+    },
+    {
+      "id": "play_icon_svg_text",
+      "type": "html",
+      "label": "Svg Text"
+    },
+    {
+      "id": "play_icon_url",
+      "type": "text",
+      "label": "Url"
+    },
+    {
+      "type": "header",
+      "content": "Icon Styles (Play Icon)"
+    },
+    {
+      "id": "play_icon_fill",
+      "type": "color",
+      "label": "Fill",
+      "default": "transparent"
+    },
+    {
+      "id": "play_icon_stroke",
+      "type": "color",
+      "label": "Stroke",
+      "default": "transparent"
+    },
+    {
+      "id": "play_icon_stroke_width",
+      "type": "range",
+      "label": "Stroke Width",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "step": 0.5
+    },
+    {
+      "id": "play_icon_width_mobile",
+      "type": "range",
+      "label": "Width (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "play_icon_width_desktop",
+      "type": "range",
+      "label": "Width (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "play_icon_height_mobile",
+      "type": "range",
+      "label": "Height (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "play_icon_height_desktop",
+      "type": "range",
+      "label": "Height (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Ada (Play Icon)"
+    },
+    {
+      "id": "play_icon_alt",
+      "type": "text",
+      "label": "Alt",
+      "default": "icon"
+    },
+    {
+      "type": "header",
+      "content": "Product Title"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Product Title)"
+    },
+    {
+      "id": "product_title_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "GT America mono|400",
+      "options": [
+        {
+          "value": "GT America mono|400",
+          "label": "GT America mono 400"
+        },
+        {
+          "value": "GT America mono|500",
+          "label": "GT America mono 500"
+        },
+        {
+          "value": "GT Super Text|400",
+          "label": "GT Super Text 400"
+        },
+        {
+          "value": "GT Super Text|500",
+          "label": "GT Super Text 500"
+        },
+        {
+          "value": "GT America|400",
+          "label": "GT America 400"
+        },
+        {
+          "value": "GT Super Display|400",
+          "label": "GT Super Display 400"
+        },
+        {
+          "value": "GT Super Display|500",
+          "label": "GT Super Display 500"
+        }
+      ]
+    },
+    {
+      "id": "product_title_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "product_title_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Product Title)"
+    },
+    {
+      "id": "product_title_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "product_title_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "product_title_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "product_title_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "product_title_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "product_title_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Cta Button"
+    },
+    {
+      "type": "header",
+      "content": "Button Text Styles (Cta Button)"
+    },
+    {
+      "id": "cta_button_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "cta_button_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "none"
+    },
+    {
+      "id": "cta_button_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_cards",
+      "name": "Product Cards",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Product Card Container"
+        },
+        {
+          "type": "header",
+          "content": "Container Styles (Product Card Container)"
+        },
+        {
+          "id": "product_card_container_background_color",
+          "type": "color_background",
+          "label": "Background Color",
+          "default": "transparent"
+        },
+        {
+          "type": "header",
+          "content": "Product Video"
+        },
+        {
+          "type": "header",
+          "content": "Video Content (Product Video)"
+        },
+        {
+          "id": "product_video_src_desktop",
+          "type": "video",
+          "label": "Src Desktop"
+        },
+        {
+          "id": "product_video_src_mobile",
+          "type": "video",
+          "label": "Src Mobile"
+        },
+        {
+          "id": "product_video_poster_desktop",
+          "type": "image_picker",
+          "label": "Poster Desktop"
+        },
+        {
+          "id": "product_video_poster_mobile",
+          "type": "image_picker",
+          "label": "Poster Mobile"
+        },
+        {
+          "type": "header",
+          "content": "Video Size (Product Video)"
+        },
+        {
+          "id": "product_video_aspect_ratio_mobile",
+          "type": "text",
+          "label": "Aspect Ratio (Mobile)",
+          "default": "auto"
+        },
+        {
+          "id": "product_video_aspect_ratio_desktop",
+          "type": "text",
+          "label": "Aspect Ratio (Desktop)",
+          "default": "auto"
+        },
+        {
+          "type": "header",
+          "content": "Video Controls (Product Video)"
+        },
+        {
+          "id": "product_video_autoplay",
+          "type": "checkbox",
+          "label": "Autoplay",
+          "default": true
+        },
+        {
+          "id": "product_video_show_controls",
+          "type": "checkbox",
+          "label": "Show Controls",
+          "default": true
+        },
+        {
+          "id": "product_video_default_mute",
+          "type": "checkbox",
+          "label": "Default Mute",
+          "default": true
+        },
+        {
+          "id": "product_video_default_loop",
+          "type": "checkbox",
+          "label": "Default Loop",
+          "default": true
+        },
+        {
+          "id": "product_video_default_click",
+          "type": "checkbox",
+          "label": "Default Click",
+          "default": true
+        },
+        {
+          "type": "header",
+          "content": "Ada (Product Video)"
+        },
+        {
+          "id": "product_video_aria_label",
+          "type": "text",
+          "label": "Aria Label",
+          "default": "video"
+        },
+        {
+          "type": "header",
+          "content": "Product Title"
+        },
+        {
+          "type": "header",
+          "content": "Text Content (Product Title)"
+        },
+        {
+          "id": "product_title_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p></p>"
+        },
+        {
+          "type": "header",
+          "content": "Text Styles (Product Title)"
+        },
+        {
+          "id": "product_title_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Ada (Product Title)"
+        },
+        {
+          "id": "product_title_heading_level",
+          "type": "select",
+          "label": "Heading Level",
+          "default": "div",
+          "options": [
+            {
+              "value": "div",
+              "label": "Div"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            },
+            {
+              "value": "p",
+              "label": "P"
+            },
+            {
+              "value": "span",
+              "label": "Span"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Show Cta Button"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_cta_button",
+          "label": "show_hide_elements",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Cta Button"
+        },
+        {
+          "type": "header",
+          "content": "Button Text Content (Cta Button)"
+        },
+        {
+          "id": "cta_button_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p>Click Me</p>"
+        },
+        {
+          "id": "cta_button_href",
+          "type": "url",
+          "label": "Href"
+        },
+        {
+          "type": "header",
+          "content": "Button Text Styles (Cta Button)"
+        },
+        {
+          "id": "cta_button_text_decoration",
+          "type": "select",
+          "label": "Text Decoration",
+          "default": "NA",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "underline",
+              "label": "Underline"
+            },
+            {
+              "value": "overline",
+              "label": "Overline"
+            },
+            {
+              "value": "line-through",
+              "label": "Line-Through"
+            },
+            {
+              "value": "NA",
+              "label": "Na"
+            }
+          ]
+        },
+        {
+          "id": "cta_button_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#ffffff"
+        },
+        {
+          "id": "cta_button_font_family_font_weight",
+          "type": "select",
+          "label": "Font Family|Font Weight",
+          "default": "GT America mono|400",
+          "options": [
+            {
+              "value": "GT America mono|400",
+              "label": "GT America mono 400"
+            },
+            {
+              "value": "GT America mono|500",
+              "label": "GT America mono 500"
+            },
+            {
+              "value": "GT Super Text|400",
+              "label": "GT Super Text 400"
+            },
+            {
+              "value": "GT Super Text|500",
+              "label": "GT Super Text 500"
+            },
+            {
+              "value": "GT America|400",
+              "label": "GT America 400"
+            },
+            {
+              "value": "GT Super Display|400",
+              "label": "GT Super Display 400"
+            },
+            {
+              "value": "GT Super Display|500",
+              "label": "GT Super Display 500"
+            }
+          ]
+        },
+        {
+          "id": "cta_button_text_transform",
+          "type": "select",
+          "label": "Text Transform",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "uppercase",
+              "label": "Uppercase"
+            },
+            {
+              "value": "lowercase",
+              "label": "Lowercase"
+            },
+            {
+              "value": "capitalize",
+              "label": "Capitalize"
+            }
+          ]
+        },
+        {
+          "id": "cta_button_font_size_mobile",
+          "type": "range",
+          "label": "Font Size (Mobile)",
+          "default": 16,
+          "min": 8,
+          "max": 80,
+          "step": 1
+        },
+        {
+          "id": "cta_button_font_size_desktop",
+          "type": "range",
+          "label": "Font Size (Desktop)",
+          "default": 16,
+          "min": 8,
+          "max": 80,
+          "step": 1
+        },
+        {
+          "type": "header",
+          "content": "Button Styles (Cta Button)"
+        },
+        {
+          "id": "cta_button_background_color",
+          "type": "color",
+          "label": "Background Color",
+          "default": "#007bff"
+        },
+        {
+          "id": "cta_button_border_radius",
+          "type": "range",
+          "label": "Border Radius",
+          "default": -1,
+          "min": -1,
+          "max": 99,
+          "step": 1
+        },
+        {
+          "id": "cta_button_border_color",
+          "type": "color",
+          "label": "Border Color",
+          "default": "transparent"
+        },
+        {
+          "id": "cta_button_border_style",
+          "type": "select",
+          "label": "Border Style",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "solid",
+              "label": "Solid"
+            },
+            {
+              "value": "dotted",
+              "label": "Dotted"
+            },
+            {
+              "value": "dashed",
+              "label": "Dashed"
+            }
+          ]
+        },
+        {
+          "id": "cta_button_border_width",
+          "type": "range",
+          "label": "Border Width",
+          "default": -1,
+          "min": -1,
+          "max": 10,
+          "step": 1
+        },
+        {
+          "id": "cta_button_min_width_mobile",
+          "type": "text",
+          "label": "Min Width (Mobile)",
+          "default": "none"
+        },
+        {
+          "id": "cta_button_min_width_desktop",
+          "type": "text",
+          "label": "Min Width (Desktop)",
+          "default": "none"
+        },
+        {
+          "type": "header",
+          "content": "Padding And Margin (Cta Button)"
+        },
+        {
+          "id": "cta_button_padding_top_mobile",
+          "type": "range",
+          "label": "Padding Top (Mobile)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "cta_button_padding_top_desktop",
+          "type": "range",
+          "label": "Padding Top (Desktop)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "cta_button_padding_bottom_mobile",
+          "type": "range",
+          "label": "Padding Bottom (Mobile)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "cta_button_padding_bottom_desktop",
+          "type": "range",
+          "label": "Padding Bottom (Desktop)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "cta_button_padding_right_mobile",
+          "type": "range",
+          "label": "Padding Right (Mobile)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "cta_button_padding_right_desktop",
+          "type": "range",
+          "label": "Padding Right (Desktop)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "cta_button_padding_left_mobile",
+          "type": "range",
+          "label": "Padding Left (Mobile)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "cta_button_padding_left_desktop",
+          "type": "range",
+          "label": "Padding Left (Desktop)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "cta_button_margin_top_mobile",
+          "type": "range",
+          "label": "Margin Top (Mobile)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "cta_button_margin_top_desktop",
+          "type": "range",
+          "label": "Margin Top (Desktop)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "cta_button_margin_bottom_mobile",
+          "type": "range",
+          "label": "Margin Bottom (Mobile)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "id": "cta_button_margin_bottom_desktop",
+          "type": "range",
+          "label": "Margin Bottom (Desktop)",
+          "default": -1,
+          "min": -1,
+          "max": 98,
+          "step": 1
+        },
+        {
+          "type": "header",
+          "content": "Button Styles Hover (Cta Button)"
+        },
+        {
+          "id": "cta_button_background_color_hover",
+          "type": "color",
+          "label": "Background Color:Hover",
+          "default": "transparent"
+        },
+        {
+          "id": "cta_button_color_hover",
+          "type": "color",
+          "label": "Color:Hover",
+          "default": "transparent"
+        },
+        {
+          "id": "cta_button_border_color_hover",
+          "type": "color",
+          "label": "Border Color:Hover",
+          "default": "transparent"
+        },
+        {
+          "type": "header",
+          "content": "Ada (Cta Button)"
+        },
+        {
+          "id": "cta_button_aria_label",
+          "type": "text",
+          "label": "Aria Label",
+          "default": "button"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dr-Idriss PH_Infographic"
+    }
+  ]
+}
+{% endschema %}

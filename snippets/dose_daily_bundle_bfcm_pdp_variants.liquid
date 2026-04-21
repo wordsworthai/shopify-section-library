@@ -1,0 +1,48 @@
+<product-variant-selector
+    section_id="shopify-section-{{ section.id }}"
+    product_group="{{ product_group | default: product.handle }}"
+    product-helper-handle="{{ product.handle }}"
+    wwai-scope="pdp"
+    style="display: contents"
+>
+<div style="display: none">
+    <!-- Base product selector (hidden) -->
+  <fieldset>
+    <legend style="display:none;">Select a Size</legend>
+    <input 
+        type="radio"
+        name="product_{{ section.id }}_{{ block.id }}_name"
+        id="product_{{product.handle}}_{{ section.index }}_1"
+        aria-labelledby="product_{{product.handle}}_{{ section.index }}_1"
+        checked
+        value="{{ product.handle }}"
+        data-wwai-product-variant-option-type="product"
+        data-wwai-product-label="{{ product.handle }}"
+        data-wwai-product-variant-label=""
+        style="display: none"
+    />
+  </fieldset>
+    <!-- Loop over each option set (option1, option2, ...) -->
+    {%- for product_option in product.options_with_values -%}
+    {%- assign parent_index = forloop.index -%}
+    {%- for value in product_option.values -%}
+      <fieldset>
+        <legend style="display:none;">Select a Size</legend>
+        <input 
+        type="radio" 
+        name="variant-{{ section.id }}_{{ block.id }}_{{ product_option.name | handleize }}" 
+        id="variant-{{ product_option.name | handleize }}-{{ forloop.index }}-{{ block_index }}" 
+        value="{{ value | escape }}"
+        aria-labelledby="variant-{{ product_option.name | handleize }}-{{ forloop.index }}-{{ block_index }}"
+        {% if product_option.selected_value == value %}checked{% endif %}
+        data-wwai-product-variant-option-type="product_variant"
+        data-wwai-product-label="{{ product.handle }}"
+        data-wwai-product-variant-label-key="{{ product_option.name }}"
+        data-wwai-product-variant-label="{{ value }}"
+        data-wwai-product-variant-label-level="option{{ parent_index }}"
+        >
+      </fieldset>
+    {%- endfor -%}
+    {%- endfor -%}
+</div>
+</product-variant-selector>

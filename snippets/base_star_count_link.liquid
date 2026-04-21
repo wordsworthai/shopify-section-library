@@ -1,0 +1,43 @@
+{% style %}
+  {% render 'base_star_count_link_css' %}
+{% endstyle %}
+
+<div class="wwai-isolated-block">
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- when 'product_star_count_link' -%}
+        <div class="product_star_count_link-{{ block.id }}" {{ block.shopify_attributes }}>
+          {%- render 'main_star',
+            star_rating: block.settings.product_star_rating,
+            star_id: 'star_block',
+            star_class: 'product_star_block_class',
+            star_color: block.settings.product_star_fill,
+            star_stroke: block.settings.product_star_stroke,
+            star_stop_color: block.settings.product_star_stop_fill,
+            star_width: block.settings.product_star_width,
+            star_height: block.settings.product_star_height,
+            custom_svg: block.settings.product_star_custom_svg,
+            custom_half_svg: block.settings.product_star_custom_half_svg,
+            custom_empty_svg: block.settings.product_star_custom_empty_svg,
+            custom_svg_url: block.settings.product_star_custom_svg_url,
+            custom_half_svg_url: block.settings.product_star_custom_half_svg_url,
+            custom_empty_svg_url: block.settings.product_star_custom_empty_svg_url,
+            aria_label: 'star aria label',
+            element_id: 'star_block',
+            block_type: 'star',
+            block_index: forloop.index0
+          -%}
+          {%- render 'main_link',
+            text: block.settings.star_count_link_text_content,
+            url: block.settings.star_count_link_href,
+            underline: block.settings.star_count_link_underline,
+            link_class: 'star_count_link_link_block_class',
+            aria_label: 'link_aria_label',
+            element_id: 'star_count_link',
+            block_type: 'link',
+            block_index: forloop.index0
+          -%}
+        </div>
+    {%- endcase -%}
+  {%- endfor -%}
+</div>

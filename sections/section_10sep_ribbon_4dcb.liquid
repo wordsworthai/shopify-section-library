@@ -1,0 +1,3544 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+{% style %}
+  {% render 'section_10sep_ribbon_4dcb_css', section: section %}
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+<section class="section-{{ section.id }}">
+{%- render 'main_button',
+   text: section.settings.light_text_content,
+   link: section.settings.light_href,
+   class: 'light_section_class',
+   aria_label: section.settings.light_aria_label,
+   element_id: 'light',
+   block_type: 'wwai_base_settings',
+   block_index: -1
+-%}
+{%- render 'main_button',
+   text: section.settings.dark_text_content,
+   link: section.settings.dark_href,
+   class: 'dark_section_class',
+   aria_label: section.settings.dark_aria_label,
+   element_id: 'dark',
+   block_type: 'wwai_base_settings',
+   block_index: -1
+-%}
+{%- render 'main_button',
+   text: section.settings.add_to_cart_text_content,
+   link: section.settings.add_to_cart_href,
+   class: 'add_to_cart_section_class',
+   aria_label: section.settings.add_to_cart_aria_label,
+   element_id: 'add_to_cart',
+   block_type: 'wwai_base_settings',
+   block_index: -1
+-%}
+
+{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when 'default_block' -%}
+      <div class="default_block-{{ block.id }}" {{ block.shopify_attributes }}>
+        {%- render 'main_button',
+           text: block.settings.light_text_content,
+           link: block.settings.light_href,
+           class: 'light_default_block_block_class',
+           aria_label: block.settings.light_aria_label,
+           element_id: 'light',
+           block_type: 'default_block',
+           block_index: forloop.index0
+        -%}
+        {%- render 'main_button',
+           text: block.settings.dark_text_content,
+           link: block.settings.dark_href,
+           class: 'dark_default_block_block_class',
+           aria_label: block.settings.dark_aria_label,
+           element_id: 'dark',
+           block_type: 'default_block',
+           block_index: forloop.index0
+        -%}
+        {%- render 'main_button',
+           text: block.settings.add_to_cart_text_content,
+           link: block.settings.add_to_cart_href,
+           class: 'add_to_cart_default_block_block_class',
+           aria_label: block.settings.add_to_cart_aria_label,
+           element_id: 'add_to_cart',
+           block_type: 'default_block',
+           block_index: forloop.index0
+        -%}
+      </div>
+    {%- when 'default_block_section_css' -%}
+      <div class="default_block_section_css-{{ block.id }}" {{ block.shopify_attributes }}>
+        {%- render 'main_button',
+           text: block.settings.block_light_text_content,
+           link: block.settings.block_light_href,
+           class: 'block__light_section_class block__light_default_block_section_css_block_class',
+           aria_label: block.settings.block_light_aria_label,
+           element_id: 'block__light',
+           block_type: 'default_block_section_css',
+           block_index: forloop.index0
+        -%}
+        {%- render 'main_button',
+           text: block.settings.block_dark_text_content,
+           link: block.settings.block_dark_href,
+           class: 'block__dark_section_class block__dark_default_block_section_css_block_class',
+           aria_label: block.settings.block_dark_aria_label,
+           element_id: 'block__dark',
+           block_type: 'default_block_section_css',
+           block_index: forloop.index0
+        -%}
+        {%- render 'main_button',
+           text: block.settings.block_add_to_cart_text_content,
+           link: block.settings.block_add_to_cart_href,
+           class: 'block__add_to_cart_default_block_section_css_block_class block__add_to_cart_section_class',
+           aria_label: block.settings.block_add_to_cart_aria_label,
+           element_id: 'block__add_to_cart',
+           block_type: 'default_block_section_css',
+           block_index: forloop.index0
+        -%}
+      </div>
+  {%- endcase -%}
+{%- endfor -%}
+</section>
+</div>
+{% schema %}
+{
+    "name": "Ribbon Ribbon",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Light"
+        },
+        {
+            "type": "header",
+            "content": "Button Text Content (Light)"
+        },
+        {
+            "id": "light_text_content",
+            "type": "richtext",
+            "label": "Text Content",
+            "default": "<p>Click Me</p>"
+        },
+        {
+            "id": "light_href",
+            "type": "url",
+            "label": "Href"
+        },
+        {
+            "type": "header",
+            "content": "Button Text Styles (Light)"
+        },
+        {
+            "id": "light_text_decoration",
+            "type": "select",
+            "label": "Text Decoration",
+            "default": "NA",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "underline",
+                    "label": "Underline"
+                },
+                {
+                    "value": "overline",
+                    "label": "Overline"
+                },
+                {
+                    "value": "line-through",
+                    "label": "Line-Through"
+                },
+                {
+                    "value": "NA",
+                    "label": "Na"
+                }
+            ]
+        },
+        {
+            "id": "light_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#ffffff"
+        },
+        {
+            "id": "light_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+                {
+                    "value": "Roboto|400",
+                    "label": "Roboto 400"
+                },
+                {
+                    "value": "Roboto|700",
+                    "label": "Roboto 700"
+                },
+                {
+                    "value": "Arial|400",
+                    "label": "Arial 400"
+                },
+                {
+                    "value": "Georgia|400",
+                    "label": "Georgia 400"
+                },
+                {
+                    "value": "Georgia|700",
+                    "label": "Georgia 700"
+                }
+            ]
+        },
+        {
+            "id": "light_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "uppercase",
+                    "label": "Uppercase"
+                },
+                {
+                    "value": "lowercase",
+                    "label": "Lowercase"
+                },
+                {
+                    "value": "capitalize",
+                    "label": "Capitalize"
+                }
+            ]
+        },
+        {
+            "id": "light_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "light_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "light_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "normal",
+                    "label": "Normal"
+                },
+                {
+                    "value": "italic",
+                    "label": "Italic"
+                },
+                {
+                    "value": "oblique",
+                    "label": "Oblique"
+                }
+            ]
+        },
+        {
+            "id": "light_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "none"
+        },
+        {
+            "id": "light_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+        },
+        {
+            "type": "header",
+            "content": "Button Styles (Light)"
+        },
+        {
+            "id": "light_background_color",
+            "type": "color",
+            "label": "Background Color",
+            "default": "#007bff"
+        },
+        {
+            "id": "light_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 99.0,
+            "step": 1.0
+        },
+        {
+            "id": "light_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+        },
+        {
+            "id": "light_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "solid",
+                    "label": "Solid"
+                },
+                {
+                    "value": "dotted",
+                    "label": "Dotted"
+                },
+                {
+                    "value": "dashed",
+                    "label": "Dashed"
+                }
+            ]
+        },
+        {
+            "id": "light_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 10.0,
+            "step": 1.0
+        },
+        {
+            "id": "light_min_width_mobile",
+            "type": "text",
+            "label": "Min Width (Mobile)",
+            "default": "none"
+        },
+        {
+            "id": "light_min_width_desktop",
+            "type": "text",
+            "label": "Min Width (Desktop)",
+            "default": "none"
+        },
+        {
+            "type": "header",
+            "content": "Padding And Margin (Light)"
+        },
+        {
+            "id": "light_padding_top_mobile",
+            "type": "range",
+            "label": "Padding Top (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "light_padding_top_desktop",
+            "type": "range",
+            "label": "Padding Top (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "light_padding_bottom_mobile",
+            "type": "range",
+            "label": "Padding Bottom (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "light_padding_bottom_desktop",
+            "type": "range",
+            "label": "Padding Bottom (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "light_padding_right_mobile",
+            "type": "range",
+            "label": "Padding Right (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "light_padding_right_desktop",
+            "type": "range",
+            "label": "Padding Right (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "light_padding_left_mobile",
+            "type": "range",
+            "label": "Padding Left (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "light_padding_left_desktop",
+            "type": "range",
+            "label": "Padding Left (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "light_margin_top_mobile",
+            "type": "range",
+            "label": "Margin Top (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "light_margin_top_desktop",
+            "type": "range",
+            "label": "Margin Top (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "light_margin_bottom_mobile",
+            "type": "range",
+            "label": "Margin Bottom (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "light_margin_bottom_desktop",
+            "type": "range",
+            "label": "Margin Bottom (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Button Styles Hover (Light)"
+        },
+        {
+            "id": "light_background_color_hover",
+            "type": "color",
+            "label": "Background Color:Hover",
+            "default": "transparent"
+        },
+        {
+            "id": "light_color_hover",
+            "type": "color",
+            "label": "Color:Hover",
+            "default": "transparent"
+        },
+        {
+            "id": "light_border_color_hover",
+            "type": "color",
+            "label": "Border Color:Hover",
+            "default": "transparent"
+        },
+        {
+            "type": "header",
+            "content": "Ada (Light)"
+        },
+        {
+            "id": "light_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "button"
+        },
+        {
+            "type": "header",
+            "content": "Dark"
+        },
+        {
+            "type": "header",
+            "content": "Button Text Content (Dark)"
+        },
+        {
+            "id": "dark_text_content",
+            "type": "richtext",
+            "label": "Text Content",
+            "default": "<p>Click Me</p>"
+        },
+        {
+            "id": "dark_href",
+            "type": "url",
+            "label": "Href"
+        },
+        {
+            "type": "header",
+            "content": "Button Text Styles (Dark)"
+        },
+        {
+            "id": "dark_text_decoration",
+            "type": "select",
+            "label": "Text Decoration",
+            "default": "NA",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "underline",
+                    "label": "Underline"
+                },
+                {
+                    "value": "overline",
+                    "label": "Overline"
+                },
+                {
+                    "value": "line-through",
+                    "label": "Line-Through"
+                },
+                {
+                    "value": "NA",
+                    "label": "Na"
+                }
+            ]
+        },
+        {
+            "id": "dark_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#ffffff"
+        },
+        {
+            "id": "dark_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+                {
+                    "value": "Roboto|400",
+                    "label": "Roboto 400"
+                },
+                {
+                    "value": "Roboto|700",
+                    "label": "Roboto 700"
+                },
+                {
+                    "value": "Arial|400",
+                    "label": "Arial 400"
+                },
+                {
+                    "value": "Georgia|400",
+                    "label": "Georgia 400"
+                },
+                {
+                    "value": "Georgia|700",
+                    "label": "Georgia 700"
+                }
+            ]
+        },
+        {
+            "id": "dark_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "uppercase",
+                    "label": "Uppercase"
+                },
+                {
+                    "value": "lowercase",
+                    "label": "Lowercase"
+                },
+                {
+                    "value": "capitalize",
+                    "label": "Capitalize"
+                }
+            ]
+        },
+        {
+            "id": "dark_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "dark_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "dark_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "normal",
+                    "label": "Normal"
+                },
+                {
+                    "value": "italic",
+                    "label": "Italic"
+                },
+                {
+                    "value": "oblique",
+                    "label": "Oblique"
+                }
+            ]
+        },
+        {
+            "id": "dark_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "none"
+        },
+        {
+            "id": "dark_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+        },
+        {
+            "type": "header",
+            "content": "Button Styles (Dark)"
+        },
+        {
+            "id": "dark_background_color",
+            "type": "color",
+            "label": "Background Color",
+            "default": "#007bff"
+        },
+        {
+            "id": "dark_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 99.0,
+            "step": 1.0
+        },
+        {
+            "id": "dark_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+        },
+        {
+            "id": "dark_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "solid",
+                    "label": "Solid"
+                },
+                {
+                    "value": "dotted",
+                    "label": "Dotted"
+                },
+                {
+                    "value": "dashed",
+                    "label": "Dashed"
+                }
+            ]
+        },
+        {
+            "id": "dark_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 10.0,
+            "step": 1.0
+        },
+        {
+            "id": "dark_min_width_mobile",
+            "type": "text",
+            "label": "Min Width (Mobile)",
+            "default": "none"
+        },
+        {
+            "id": "dark_min_width_desktop",
+            "type": "text",
+            "label": "Min Width (Desktop)",
+            "default": "none"
+        },
+        {
+            "type": "header",
+            "content": "Padding And Margin (Dark)"
+        },
+        {
+            "id": "dark_padding_top_mobile",
+            "type": "range",
+            "label": "Padding Top (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "dark_padding_top_desktop",
+            "type": "range",
+            "label": "Padding Top (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "dark_padding_bottom_mobile",
+            "type": "range",
+            "label": "Padding Bottom (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "dark_padding_bottom_desktop",
+            "type": "range",
+            "label": "Padding Bottom (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "dark_padding_right_mobile",
+            "type": "range",
+            "label": "Padding Right (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "dark_padding_right_desktop",
+            "type": "range",
+            "label": "Padding Right (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "dark_padding_left_mobile",
+            "type": "range",
+            "label": "Padding Left (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "dark_padding_left_desktop",
+            "type": "range",
+            "label": "Padding Left (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "dark_margin_top_mobile",
+            "type": "range",
+            "label": "Margin Top (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "dark_margin_top_desktop",
+            "type": "range",
+            "label": "Margin Top (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "dark_margin_bottom_mobile",
+            "type": "range",
+            "label": "Margin Bottom (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "dark_margin_bottom_desktop",
+            "type": "range",
+            "label": "Margin Bottom (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Button Styles Hover (Dark)"
+        },
+        {
+            "id": "dark_background_color_hover",
+            "type": "color",
+            "label": "Background Color:Hover",
+            "default": "transparent"
+        },
+        {
+            "id": "dark_color_hover",
+            "type": "color",
+            "label": "Color:Hover",
+            "default": "transparent"
+        },
+        {
+            "id": "dark_border_color_hover",
+            "type": "color",
+            "label": "Border Color:Hover",
+            "default": "transparent"
+        },
+        {
+            "type": "header",
+            "content": "Ada (Dark)"
+        },
+        {
+            "id": "dark_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "button"
+        },
+        {
+            "type": "header",
+            "content": "Add To Cart"
+        },
+        {
+            "type": "header",
+            "content": "Button Text Content (Add To Cart)"
+        },
+        {
+            "id": "add_to_cart_text_content",
+            "type": "richtext",
+            "label": "Text Content",
+            "default": "<p>Click Me</p>"
+        },
+        {
+            "id": "add_to_cart_href",
+            "type": "url",
+            "label": "Href"
+        },
+        {
+            "type": "header",
+            "content": "Button Text Styles (Add To Cart)"
+        },
+        {
+            "id": "add_to_cart_text_decoration",
+            "type": "select",
+            "label": "Text Decoration",
+            "default": "NA",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "underline",
+                    "label": "Underline"
+                },
+                {
+                    "value": "overline",
+                    "label": "Overline"
+                },
+                {
+                    "value": "line-through",
+                    "label": "Line-Through"
+                },
+                {
+                    "value": "NA",
+                    "label": "Na"
+                }
+            ]
+        },
+        {
+            "id": "add_to_cart_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#ffffff"
+        },
+        {
+            "id": "add_to_cart_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+                {
+                    "value": "Roboto|400",
+                    "label": "Roboto 400"
+                },
+                {
+                    "value": "Roboto|700",
+                    "label": "Roboto 700"
+                },
+                {
+                    "value": "Arial|400",
+                    "label": "Arial 400"
+                },
+                {
+                    "value": "Georgia|400",
+                    "label": "Georgia 400"
+                },
+                {
+                    "value": "Georgia|700",
+                    "label": "Georgia 700"
+                }
+            ]
+        },
+        {
+            "id": "add_to_cart_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "uppercase",
+                    "label": "Uppercase"
+                },
+                {
+                    "value": "lowercase",
+                    "label": "Lowercase"
+                },
+                {
+                    "value": "capitalize",
+                    "label": "Capitalize"
+                }
+            ]
+        },
+        {
+            "id": "add_to_cart_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "add_to_cart_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "add_to_cart_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "normal",
+                    "label": "Normal"
+                },
+                {
+                    "value": "italic",
+                    "label": "Italic"
+                },
+                {
+                    "value": "oblique",
+                    "label": "Oblique"
+                }
+            ]
+        },
+        {
+            "id": "add_to_cart_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "none"
+        },
+        {
+            "id": "add_to_cart_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+        },
+        {
+            "type": "header",
+            "content": "Button Styles (Add To Cart)"
+        },
+        {
+            "id": "add_to_cart_background_color",
+            "type": "color",
+            "label": "Background Color",
+            "default": "#007bff"
+        },
+        {
+            "id": "add_to_cart_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 99.0,
+            "step": 1.0
+        },
+        {
+            "id": "add_to_cart_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+        },
+        {
+            "id": "add_to_cart_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "solid",
+                    "label": "Solid"
+                },
+                {
+                    "value": "dotted",
+                    "label": "Dotted"
+                },
+                {
+                    "value": "dashed",
+                    "label": "Dashed"
+                }
+            ]
+        },
+        {
+            "id": "add_to_cart_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 10.0,
+            "step": 1.0
+        },
+        {
+            "id": "add_to_cart_min_width_mobile",
+            "type": "text",
+            "label": "Min Width (Mobile)",
+            "default": "none"
+        },
+        {
+            "id": "add_to_cart_min_width_desktop",
+            "type": "text",
+            "label": "Min Width (Desktop)",
+            "default": "none"
+        },
+        {
+            "type": "header",
+            "content": "Padding And Margin (Add To Cart)"
+        },
+        {
+            "id": "add_to_cart_padding_top_mobile",
+            "type": "range",
+            "label": "Padding Top (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "add_to_cart_padding_top_desktop",
+            "type": "range",
+            "label": "Padding Top (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "add_to_cart_padding_bottom_mobile",
+            "type": "range",
+            "label": "Padding Bottom (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "add_to_cart_padding_bottom_desktop",
+            "type": "range",
+            "label": "Padding Bottom (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "add_to_cart_padding_right_mobile",
+            "type": "range",
+            "label": "Padding Right (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "add_to_cart_padding_right_desktop",
+            "type": "range",
+            "label": "Padding Right (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "add_to_cart_padding_left_mobile",
+            "type": "range",
+            "label": "Padding Left (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "add_to_cart_padding_left_desktop",
+            "type": "range",
+            "label": "Padding Left (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "add_to_cart_margin_top_mobile",
+            "type": "range",
+            "label": "Margin Top (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "add_to_cart_margin_top_desktop",
+            "type": "range",
+            "label": "Margin Top (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "add_to_cart_margin_bottom_mobile",
+            "type": "range",
+            "label": "Margin Bottom (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "add_to_cart_margin_bottom_desktop",
+            "type": "range",
+            "label": "Margin Bottom (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Button Styles Hover (Add To Cart)"
+        },
+        {
+            "id": "add_to_cart_background_color_hover",
+            "type": "color",
+            "label": "Background Color:Hover",
+            "default": "transparent"
+        },
+        {
+            "id": "add_to_cart_color_hover",
+            "type": "color",
+            "label": "Color:Hover",
+            "default": "transparent"
+        },
+        {
+            "id": "add_to_cart_border_color_hover",
+            "type": "color",
+            "label": "Border Color:Hover",
+            "default": "transparent"
+        },
+        {
+            "type": "header",
+            "content": "Ada (Add To Cart)"
+        },
+        {
+            "id": "add_to_cart_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "button"
+        },
+        {
+            "type": "header",
+            "content": "Block  Light"
+        },
+        {
+            "type": "header",
+            "content": "Button Text Styles (Block  Light)"
+        },
+        {
+            "id": "block_light_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "normal",
+                    "label": "Normal"
+                },
+                {
+                    "value": "italic",
+                    "label": "Italic"
+                },
+                {
+                    "value": "oblique",
+                    "label": "Oblique"
+                }
+            ]
+        },
+        {
+            "id": "block_light_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "none"
+        },
+        {
+            "id": "block_light_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+        },
+        {
+            "type": "header",
+            "content": "Block  Dark"
+        },
+        {
+            "type": "header",
+            "content": "Button Text Styles (Block  Dark)"
+        },
+        {
+            "id": "block_dark_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "normal",
+                    "label": "Normal"
+                },
+                {
+                    "value": "italic",
+                    "label": "Italic"
+                },
+                {
+                    "value": "oblique",
+                    "label": "Oblique"
+                }
+            ]
+        },
+        {
+            "id": "block_dark_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "none"
+        },
+        {
+            "id": "block_dark_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+        },
+        {
+            "type": "header",
+            "content": "Block  Add To Cart"
+        },
+        {
+            "type": "header",
+            "content": "Button Text Styles (Block  Add To Cart)"
+        },
+        {
+            "id": "block_add_to_cart_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "normal",
+                    "label": "Normal"
+                },
+                {
+                    "value": "italic",
+                    "label": "Italic"
+                },
+                {
+                    "value": "oblique",
+                    "label": "Oblique"
+                }
+            ]
+        },
+        {
+            "id": "block_add_to_cart_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "none"
+        },
+        {
+            "id": "block_add_to_cart_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "default_block",
+            "name": "Default Block",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Light"
+                },
+                {
+                    "type": "header",
+                    "content": "Button Text Content (Light)"
+                },
+                {
+                    "id": "light_text_content",
+                    "type": "richtext",
+                    "label": "Text Content",
+                    "default": "<p>Click Me</p>"
+                },
+                {
+                    "id": "light_href",
+                    "type": "url",
+                    "label": "Href"
+                },
+                {
+                    "type": "header",
+                    "content": "Button Text Styles (Light)"
+                },
+                {
+                    "id": "light_text_decoration",
+                    "type": "select",
+                    "label": "Text Decoration",
+                    "default": "NA",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "underline",
+                            "label": "Underline"
+                        },
+                        {
+                            "value": "overline",
+                            "label": "Overline"
+                        },
+                        {
+                            "value": "line-through",
+                            "label": "Line-Through"
+                        },
+                        {
+                            "value": "NA",
+                            "label": "Na"
+                        }
+                    ]
+                },
+                {
+                    "id": "light_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#ffffff"
+                },
+                {
+                    "id": "light_font_family_font_weight",
+                    "type": "select",
+                    "label": "Font Family|Font Weight",
+                    "default": "Arial|400",
+                    "options": [
+                        {
+                            "value": "Roboto|400",
+                            "label": "Roboto 400"
+                        },
+                        {
+                            "value": "Roboto|700",
+                            "label": "Roboto 700"
+                        },
+                        {
+                            "value": "Arial|400",
+                            "label": "Arial 400"
+                        },
+                        {
+                            "value": "Georgia|400",
+                            "label": "Georgia 400"
+                        },
+                        {
+                            "value": "Georgia|700",
+                            "label": "Georgia 700"
+                        }
+                    ]
+                },
+                {
+                    "id": "light_text_transform",
+                    "type": "select",
+                    "label": "Text Transform",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "uppercase",
+                            "label": "Uppercase"
+                        },
+                        {
+                            "value": "lowercase",
+                            "label": "Lowercase"
+                        },
+                        {
+                            "value": "capitalize",
+                            "label": "Capitalize"
+                        }
+                    ]
+                },
+                {
+                    "id": "light_font_size_mobile",
+                    "type": "range",
+                    "label": "Font Size (Mobile)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "light_font_size_desktop",
+                    "type": "range",
+                    "label": "Font Size (Desktop)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "light_font_style",
+                    "type": "select",
+                    "label": "Font Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "normal",
+                            "label": "Normal"
+                        },
+                        {
+                            "value": "italic",
+                            "label": "Italic"
+                        },
+                        {
+                            "value": "oblique",
+                            "label": "Oblique"
+                        }
+                    ]
+                },
+                {
+                    "id": "light_line_height",
+                    "type": "text",
+                    "label": "Line Height",
+                    "default": "none"
+                },
+                {
+                    "id": "light_letter_spacing",
+                    "type": "text",
+                    "label": "Letter Spacing",
+                    "default": "none"
+                },
+                {
+                    "type": "header",
+                    "content": "Button Styles (Light)"
+                },
+                {
+                    "id": "light_background_color",
+                    "type": "color",
+                    "label": "Background Color",
+                    "default": "#007bff"
+                },
+                {
+                    "id": "light_border_radius",
+                    "type": "range",
+                    "label": "Border Radius",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 99.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "light_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "transparent"
+                },
+                {
+                    "id": "light_border_style",
+                    "type": "select",
+                    "label": "Border Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "solid",
+                            "label": "Solid"
+                        },
+                        {
+                            "value": "dotted",
+                            "label": "Dotted"
+                        },
+                        {
+                            "value": "dashed",
+                            "label": "Dashed"
+                        }
+                    ]
+                },
+                {
+                    "id": "light_border_width",
+                    "type": "range",
+                    "label": "Border Width",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 10.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "light_min_width_mobile",
+                    "type": "text",
+                    "label": "Min Width (Mobile)",
+                    "default": "none"
+                },
+                {
+                    "id": "light_min_width_desktop",
+                    "type": "text",
+                    "label": "Min Width (Desktop)",
+                    "default": "none"
+                },
+                {
+                    "type": "header",
+                    "content": "Padding And Margin (Light)"
+                },
+                {
+                    "id": "light_padding_top_mobile",
+                    "type": "range",
+                    "label": "Padding Top (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "light_padding_top_desktop",
+                    "type": "range",
+                    "label": "Padding Top (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "light_padding_bottom_mobile",
+                    "type": "range",
+                    "label": "Padding Bottom (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "light_padding_bottom_desktop",
+                    "type": "range",
+                    "label": "Padding Bottom (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "light_padding_right_mobile",
+                    "type": "range",
+                    "label": "Padding Right (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "light_padding_right_desktop",
+                    "type": "range",
+                    "label": "Padding Right (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "light_padding_left_mobile",
+                    "type": "range",
+                    "label": "Padding Left (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "light_padding_left_desktop",
+                    "type": "range",
+                    "label": "Padding Left (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "light_margin_top_mobile",
+                    "type": "range",
+                    "label": "Margin Top (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "light_margin_top_desktop",
+                    "type": "range",
+                    "label": "Margin Top (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "light_margin_bottom_mobile",
+                    "type": "range",
+                    "label": "Margin Bottom (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "light_margin_bottom_desktop",
+                    "type": "range",
+                    "label": "Margin Bottom (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Button Styles Hover (Light)"
+                },
+                {
+                    "id": "light_background_color_hover",
+                    "type": "color",
+                    "label": "Background Color:Hover",
+                    "default": "transparent"
+                },
+                {
+                    "id": "light_color_hover",
+                    "type": "color",
+                    "label": "Color:Hover",
+                    "default": "transparent"
+                },
+                {
+                    "id": "light_border_color_hover",
+                    "type": "color",
+                    "label": "Border Color:Hover",
+                    "default": "transparent"
+                },
+                {
+                    "type": "header",
+                    "content": "Ada (Light)"
+                },
+                {
+                    "id": "light_aria_label",
+                    "type": "text",
+                    "label": "Aria Label",
+                    "default": "button"
+                },
+                {
+                    "type": "header",
+                    "content": "Dark"
+                },
+                {
+                    "type": "header",
+                    "content": "Button Text Content (Dark)"
+                },
+                {
+                    "id": "dark_text_content",
+                    "type": "richtext",
+                    "label": "Text Content",
+                    "default": "<p>Click Me</p>"
+                },
+                {
+                    "id": "dark_href",
+                    "type": "url",
+                    "label": "Href"
+                },
+                {
+                    "type": "header",
+                    "content": "Button Text Styles (Dark)"
+                },
+                {
+                    "id": "dark_text_decoration",
+                    "type": "select",
+                    "label": "Text Decoration",
+                    "default": "NA",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "underline",
+                            "label": "Underline"
+                        },
+                        {
+                            "value": "overline",
+                            "label": "Overline"
+                        },
+                        {
+                            "value": "line-through",
+                            "label": "Line-Through"
+                        },
+                        {
+                            "value": "NA",
+                            "label": "Na"
+                        }
+                    ]
+                },
+                {
+                    "id": "dark_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#ffffff"
+                },
+                {
+                    "id": "dark_font_family_font_weight",
+                    "type": "select",
+                    "label": "Font Family|Font Weight",
+                    "default": "Arial|400",
+                    "options": [
+                        {
+                            "value": "Roboto|400",
+                            "label": "Roboto 400"
+                        },
+                        {
+                            "value": "Roboto|700",
+                            "label": "Roboto 700"
+                        },
+                        {
+                            "value": "Arial|400",
+                            "label": "Arial 400"
+                        },
+                        {
+                            "value": "Georgia|400",
+                            "label": "Georgia 400"
+                        },
+                        {
+                            "value": "Georgia|700",
+                            "label": "Georgia 700"
+                        }
+                    ]
+                },
+                {
+                    "id": "dark_text_transform",
+                    "type": "select",
+                    "label": "Text Transform",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "uppercase",
+                            "label": "Uppercase"
+                        },
+                        {
+                            "value": "lowercase",
+                            "label": "Lowercase"
+                        },
+                        {
+                            "value": "capitalize",
+                            "label": "Capitalize"
+                        }
+                    ]
+                },
+                {
+                    "id": "dark_font_size_mobile",
+                    "type": "range",
+                    "label": "Font Size (Mobile)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dark_font_size_desktop",
+                    "type": "range",
+                    "label": "Font Size (Desktop)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dark_font_style",
+                    "type": "select",
+                    "label": "Font Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "normal",
+                            "label": "Normal"
+                        },
+                        {
+                            "value": "italic",
+                            "label": "Italic"
+                        },
+                        {
+                            "value": "oblique",
+                            "label": "Oblique"
+                        }
+                    ]
+                },
+                {
+                    "id": "dark_line_height",
+                    "type": "text",
+                    "label": "Line Height",
+                    "default": "none"
+                },
+                {
+                    "id": "dark_letter_spacing",
+                    "type": "text",
+                    "label": "Letter Spacing",
+                    "default": "none"
+                },
+                {
+                    "type": "header",
+                    "content": "Button Styles (Dark)"
+                },
+                {
+                    "id": "dark_background_color",
+                    "type": "color",
+                    "label": "Background Color",
+                    "default": "#007bff"
+                },
+                {
+                    "id": "dark_border_radius",
+                    "type": "range",
+                    "label": "Border Radius",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 99.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dark_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "transparent"
+                },
+                {
+                    "id": "dark_border_style",
+                    "type": "select",
+                    "label": "Border Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "solid",
+                            "label": "Solid"
+                        },
+                        {
+                            "value": "dotted",
+                            "label": "Dotted"
+                        },
+                        {
+                            "value": "dashed",
+                            "label": "Dashed"
+                        }
+                    ]
+                },
+                {
+                    "id": "dark_border_width",
+                    "type": "range",
+                    "label": "Border Width",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 10.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dark_min_width_mobile",
+                    "type": "text",
+                    "label": "Min Width (Mobile)",
+                    "default": "none"
+                },
+                {
+                    "id": "dark_min_width_desktop",
+                    "type": "text",
+                    "label": "Min Width (Desktop)",
+                    "default": "none"
+                },
+                {
+                    "type": "header",
+                    "content": "Padding And Margin (Dark)"
+                },
+                {
+                    "id": "dark_padding_top_mobile",
+                    "type": "range",
+                    "label": "Padding Top (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dark_padding_top_desktop",
+                    "type": "range",
+                    "label": "Padding Top (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dark_padding_bottom_mobile",
+                    "type": "range",
+                    "label": "Padding Bottom (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dark_padding_bottom_desktop",
+                    "type": "range",
+                    "label": "Padding Bottom (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dark_padding_right_mobile",
+                    "type": "range",
+                    "label": "Padding Right (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dark_padding_right_desktop",
+                    "type": "range",
+                    "label": "Padding Right (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dark_padding_left_mobile",
+                    "type": "range",
+                    "label": "Padding Left (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dark_padding_left_desktop",
+                    "type": "range",
+                    "label": "Padding Left (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dark_margin_top_mobile",
+                    "type": "range",
+                    "label": "Margin Top (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dark_margin_top_desktop",
+                    "type": "range",
+                    "label": "Margin Top (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dark_margin_bottom_mobile",
+                    "type": "range",
+                    "label": "Margin Bottom (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dark_margin_bottom_desktop",
+                    "type": "range",
+                    "label": "Margin Bottom (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Button Styles Hover (Dark)"
+                },
+                {
+                    "id": "dark_background_color_hover",
+                    "type": "color",
+                    "label": "Background Color:Hover",
+                    "default": "transparent"
+                },
+                {
+                    "id": "dark_color_hover",
+                    "type": "color",
+                    "label": "Color:Hover",
+                    "default": "transparent"
+                },
+                {
+                    "id": "dark_border_color_hover",
+                    "type": "color",
+                    "label": "Border Color:Hover",
+                    "default": "transparent"
+                },
+                {
+                    "type": "header",
+                    "content": "Ada (Dark)"
+                },
+                {
+                    "id": "dark_aria_label",
+                    "type": "text",
+                    "label": "Aria Label",
+                    "default": "button"
+                },
+                {
+                    "type": "header",
+                    "content": "Add To Cart"
+                },
+                {
+                    "type": "header",
+                    "content": "Button Text Content (Add To Cart)"
+                },
+                {
+                    "id": "add_to_cart_text_content",
+                    "type": "richtext",
+                    "label": "Text Content",
+                    "default": "<p>Click Me</p>"
+                },
+                {
+                    "id": "add_to_cart_href",
+                    "type": "url",
+                    "label": "Href"
+                },
+                {
+                    "type": "header",
+                    "content": "Button Text Styles (Add To Cart)"
+                },
+                {
+                    "id": "add_to_cart_text_decoration",
+                    "type": "select",
+                    "label": "Text Decoration",
+                    "default": "NA",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "underline",
+                            "label": "Underline"
+                        },
+                        {
+                            "value": "overline",
+                            "label": "Overline"
+                        },
+                        {
+                            "value": "line-through",
+                            "label": "Line-Through"
+                        },
+                        {
+                            "value": "NA",
+                            "label": "Na"
+                        }
+                    ]
+                },
+                {
+                    "id": "add_to_cart_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#ffffff"
+                },
+                {
+                    "id": "add_to_cart_font_family_font_weight",
+                    "type": "select",
+                    "label": "Font Family|Font Weight",
+                    "default": "Arial|400",
+                    "options": [
+                        {
+                            "value": "Roboto|400",
+                            "label": "Roboto 400"
+                        },
+                        {
+                            "value": "Roboto|700",
+                            "label": "Roboto 700"
+                        },
+                        {
+                            "value": "Arial|400",
+                            "label": "Arial 400"
+                        },
+                        {
+                            "value": "Georgia|400",
+                            "label": "Georgia 400"
+                        },
+                        {
+                            "value": "Georgia|700",
+                            "label": "Georgia 700"
+                        }
+                    ]
+                },
+                {
+                    "id": "add_to_cart_text_transform",
+                    "type": "select",
+                    "label": "Text Transform",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "uppercase",
+                            "label": "Uppercase"
+                        },
+                        {
+                            "value": "lowercase",
+                            "label": "Lowercase"
+                        },
+                        {
+                            "value": "capitalize",
+                            "label": "Capitalize"
+                        }
+                    ]
+                },
+                {
+                    "id": "add_to_cart_font_size_mobile",
+                    "type": "range",
+                    "label": "Font Size (Mobile)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "add_to_cart_font_size_desktop",
+                    "type": "range",
+                    "label": "Font Size (Desktop)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "add_to_cart_font_style",
+                    "type": "select",
+                    "label": "Font Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "normal",
+                            "label": "Normal"
+                        },
+                        {
+                            "value": "italic",
+                            "label": "Italic"
+                        },
+                        {
+                            "value": "oblique",
+                            "label": "Oblique"
+                        }
+                    ]
+                },
+                {
+                    "id": "add_to_cart_line_height",
+                    "type": "text",
+                    "label": "Line Height",
+                    "default": "none"
+                },
+                {
+                    "id": "add_to_cart_letter_spacing",
+                    "type": "text",
+                    "label": "Letter Spacing",
+                    "default": "none"
+                },
+                {
+                    "type": "header",
+                    "content": "Button Styles (Add To Cart)"
+                },
+                {
+                    "id": "add_to_cart_background_color",
+                    "type": "color",
+                    "label": "Background Color",
+                    "default": "#007bff"
+                },
+                {
+                    "id": "add_to_cart_border_radius",
+                    "type": "range",
+                    "label": "Border Radius",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 99.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "add_to_cart_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "transparent"
+                },
+                {
+                    "id": "add_to_cart_border_style",
+                    "type": "select",
+                    "label": "Border Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "solid",
+                            "label": "Solid"
+                        },
+                        {
+                            "value": "dotted",
+                            "label": "Dotted"
+                        },
+                        {
+                            "value": "dashed",
+                            "label": "Dashed"
+                        }
+                    ]
+                },
+                {
+                    "id": "add_to_cart_border_width",
+                    "type": "range",
+                    "label": "Border Width",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 10.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "add_to_cart_min_width_mobile",
+                    "type": "text",
+                    "label": "Min Width (Mobile)",
+                    "default": "none"
+                },
+                {
+                    "id": "add_to_cart_min_width_desktop",
+                    "type": "text",
+                    "label": "Min Width (Desktop)",
+                    "default": "none"
+                },
+                {
+                    "type": "header",
+                    "content": "Padding And Margin (Add To Cart)"
+                },
+                {
+                    "id": "add_to_cart_padding_top_mobile",
+                    "type": "range",
+                    "label": "Padding Top (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "add_to_cart_padding_top_desktop",
+                    "type": "range",
+                    "label": "Padding Top (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "add_to_cart_padding_bottom_mobile",
+                    "type": "range",
+                    "label": "Padding Bottom (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "add_to_cart_padding_bottom_desktop",
+                    "type": "range",
+                    "label": "Padding Bottom (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "add_to_cart_padding_right_mobile",
+                    "type": "range",
+                    "label": "Padding Right (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "add_to_cart_padding_right_desktop",
+                    "type": "range",
+                    "label": "Padding Right (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "add_to_cart_padding_left_mobile",
+                    "type": "range",
+                    "label": "Padding Left (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "add_to_cart_padding_left_desktop",
+                    "type": "range",
+                    "label": "Padding Left (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "add_to_cart_margin_top_mobile",
+                    "type": "range",
+                    "label": "Margin Top (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "add_to_cart_margin_top_desktop",
+                    "type": "range",
+                    "label": "Margin Top (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "add_to_cart_margin_bottom_mobile",
+                    "type": "range",
+                    "label": "Margin Bottom (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "add_to_cart_margin_bottom_desktop",
+                    "type": "range",
+                    "label": "Margin Bottom (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Button Styles Hover (Add To Cart)"
+                },
+                {
+                    "id": "add_to_cart_background_color_hover",
+                    "type": "color",
+                    "label": "Background Color:Hover",
+                    "default": "transparent"
+                },
+                {
+                    "id": "add_to_cart_color_hover",
+                    "type": "color",
+                    "label": "Color:Hover",
+                    "default": "transparent"
+                },
+                {
+                    "id": "add_to_cart_border_color_hover",
+                    "type": "color",
+                    "label": "Border Color:Hover",
+                    "default": "transparent"
+                },
+                {
+                    "type": "header",
+                    "content": "Ada (Add To Cart)"
+                },
+                {
+                    "id": "add_to_cart_aria_label",
+                    "type": "text",
+                    "label": "Aria Label",
+                    "default": "button"
+                }
+            ]
+        },
+        {
+            "type": "default_block_section_css",
+            "name": "Default Block Section Css",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Block  Light"
+                },
+                {
+                    "type": "header",
+                    "content": "Button Text Content (Block  Light)"
+                },
+                {
+                    "id": "block_light_text_content",
+                    "type": "richtext",
+                    "label": "Text Content",
+                    "default": "<p>Click Me</p>"
+                },
+                {
+                    "id": "block_light_href",
+                    "type": "url",
+                    "label": "Href"
+                },
+                {
+                    "type": "header",
+                    "content": "Button Text Styles (Block  Light)"
+                },
+                {
+                    "id": "block_light_text_decoration",
+                    "type": "select",
+                    "label": "Text Decoration",
+                    "default": "NA",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "underline",
+                            "label": "Underline"
+                        },
+                        {
+                            "value": "overline",
+                            "label": "Overline"
+                        },
+                        {
+                            "value": "line-through",
+                            "label": "Line-Through"
+                        },
+                        {
+                            "value": "NA",
+                            "label": "Na"
+                        }
+                    ]
+                },
+                {
+                    "id": "block_light_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#ffffff"
+                },
+                {
+                    "id": "block_light_font_family_font_weight",
+                    "type": "select",
+                    "label": "Font Family|Font Weight",
+                    "default": "Arial|400",
+                    "options": [
+                        {
+                            "value": "Roboto|400",
+                            "label": "Roboto 400"
+                        },
+                        {
+                            "value": "Roboto|700",
+                            "label": "Roboto 700"
+                        },
+                        {
+                            "value": "Arial|400",
+                            "label": "Arial 400"
+                        },
+                        {
+                            "value": "Georgia|400",
+                            "label": "Georgia 400"
+                        },
+                        {
+                            "value": "Georgia|700",
+                            "label": "Georgia 700"
+                        }
+                    ]
+                },
+                {
+                    "id": "block_light_text_transform",
+                    "type": "select",
+                    "label": "Text Transform",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "uppercase",
+                            "label": "Uppercase"
+                        },
+                        {
+                            "value": "lowercase",
+                            "label": "Lowercase"
+                        },
+                        {
+                            "value": "capitalize",
+                            "label": "Capitalize"
+                        }
+                    ]
+                },
+                {
+                    "id": "block_light_font_size_mobile",
+                    "type": "range",
+                    "label": "Font Size (Mobile)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_light_font_size_desktop",
+                    "type": "range",
+                    "label": "Font Size (Desktop)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Button Styles (Block  Light)"
+                },
+                {
+                    "id": "block_light_background_color",
+                    "type": "color",
+                    "label": "Background Color",
+                    "default": "#007bff"
+                },
+                {
+                    "id": "block_light_border_radius",
+                    "type": "range",
+                    "label": "Border Radius",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 99.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_light_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "transparent"
+                },
+                {
+                    "id": "block_light_border_style",
+                    "type": "select",
+                    "label": "Border Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "solid",
+                            "label": "Solid"
+                        },
+                        {
+                            "value": "dotted",
+                            "label": "Dotted"
+                        },
+                        {
+                            "value": "dashed",
+                            "label": "Dashed"
+                        }
+                    ]
+                },
+                {
+                    "id": "block_light_border_width",
+                    "type": "range",
+                    "label": "Border Width",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 10.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_light_min_width_mobile",
+                    "type": "text",
+                    "label": "Min Width (Mobile)",
+                    "default": "none"
+                },
+                {
+                    "id": "block_light_min_width_desktop",
+                    "type": "text",
+                    "label": "Min Width (Desktop)",
+                    "default": "none"
+                },
+                {
+                    "type": "header",
+                    "content": "Padding And Margin (Block  Light)"
+                },
+                {
+                    "id": "block_light_padding_top_mobile",
+                    "type": "range",
+                    "label": "Padding Top (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_light_padding_top_desktop",
+                    "type": "range",
+                    "label": "Padding Top (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_light_padding_bottom_mobile",
+                    "type": "range",
+                    "label": "Padding Bottom (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_light_padding_bottom_desktop",
+                    "type": "range",
+                    "label": "Padding Bottom (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_light_padding_right_mobile",
+                    "type": "range",
+                    "label": "Padding Right (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_light_padding_right_desktop",
+                    "type": "range",
+                    "label": "Padding Right (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_light_padding_left_mobile",
+                    "type": "range",
+                    "label": "Padding Left (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_light_padding_left_desktop",
+                    "type": "range",
+                    "label": "Padding Left (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_light_margin_top_mobile",
+                    "type": "range",
+                    "label": "Margin Top (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_light_margin_top_desktop",
+                    "type": "range",
+                    "label": "Margin Top (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_light_margin_bottom_mobile",
+                    "type": "range",
+                    "label": "Margin Bottom (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_light_margin_bottom_desktop",
+                    "type": "range",
+                    "label": "Margin Bottom (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Button Styles Hover (Block  Light)"
+                },
+                {
+                    "id": "block_light_background_color_hover",
+                    "type": "color",
+                    "label": "Background Color:Hover",
+                    "default": "transparent"
+                },
+                {
+                    "id": "block_light_color_hover",
+                    "type": "color",
+                    "label": "Color:Hover",
+                    "default": "transparent"
+                },
+                {
+                    "id": "block_light_border_color_hover",
+                    "type": "color",
+                    "label": "Border Color:Hover",
+                    "default": "transparent"
+                },
+                {
+                    "type": "header",
+                    "content": "Ada (Block  Light)"
+                },
+                {
+                    "id": "block_light_aria_label",
+                    "type": "text",
+                    "label": "Aria Label",
+                    "default": "button"
+                },
+                {
+                    "type": "header",
+                    "content": "Block  Dark"
+                },
+                {
+                    "type": "header",
+                    "content": "Button Text Content (Block  Dark)"
+                },
+                {
+                    "id": "block_dark_text_content",
+                    "type": "richtext",
+                    "label": "Text Content",
+                    "default": "<p>Click Me</p>"
+                },
+                {
+                    "id": "block_dark_href",
+                    "type": "url",
+                    "label": "Href"
+                },
+                {
+                    "type": "header",
+                    "content": "Button Text Styles (Block  Dark)"
+                },
+                {
+                    "id": "block_dark_text_decoration",
+                    "type": "select",
+                    "label": "Text Decoration",
+                    "default": "NA",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "underline",
+                            "label": "Underline"
+                        },
+                        {
+                            "value": "overline",
+                            "label": "Overline"
+                        },
+                        {
+                            "value": "line-through",
+                            "label": "Line-Through"
+                        },
+                        {
+                            "value": "NA",
+                            "label": "Na"
+                        }
+                    ]
+                },
+                {
+                    "id": "block_dark_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#ffffff"
+                },
+                {
+                    "id": "block_dark_font_family_font_weight",
+                    "type": "select",
+                    "label": "Font Family|Font Weight",
+                    "default": "Arial|400",
+                    "options": [
+                        {
+                            "value": "Roboto|400",
+                            "label": "Roboto 400"
+                        },
+                        {
+                            "value": "Roboto|700",
+                            "label": "Roboto 700"
+                        },
+                        {
+                            "value": "Arial|400",
+                            "label": "Arial 400"
+                        },
+                        {
+                            "value": "Georgia|400",
+                            "label": "Georgia 400"
+                        },
+                        {
+                            "value": "Georgia|700",
+                            "label": "Georgia 700"
+                        }
+                    ]
+                },
+                {
+                    "id": "block_dark_text_transform",
+                    "type": "select",
+                    "label": "Text Transform",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "uppercase",
+                            "label": "Uppercase"
+                        },
+                        {
+                            "value": "lowercase",
+                            "label": "Lowercase"
+                        },
+                        {
+                            "value": "capitalize",
+                            "label": "Capitalize"
+                        }
+                    ]
+                },
+                {
+                    "id": "block_dark_font_size_mobile",
+                    "type": "range",
+                    "label": "Font Size (Mobile)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_dark_font_size_desktop",
+                    "type": "range",
+                    "label": "Font Size (Desktop)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Button Styles (Block  Dark)"
+                },
+                {
+                    "id": "block_dark_background_color",
+                    "type": "color",
+                    "label": "Background Color",
+                    "default": "#007bff"
+                },
+                {
+                    "id": "block_dark_border_radius",
+                    "type": "range",
+                    "label": "Border Radius",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 99.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_dark_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "transparent"
+                },
+                {
+                    "id": "block_dark_border_style",
+                    "type": "select",
+                    "label": "Border Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "solid",
+                            "label": "Solid"
+                        },
+                        {
+                            "value": "dotted",
+                            "label": "Dotted"
+                        },
+                        {
+                            "value": "dashed",
+                            "label": "Dashed"
+                        }
+                    ]
+                },
+                {
+                    "id": "block_dark_border_width",
+                    "type": "range",
+                    "label": "Border Width",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 10.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_dark_min_width_mobile",
+                    "type": "text",
+                    "label": "Min Width (Mobile)",
+                    "default": "none"
+                },
+                {
+                    "id": "block_dark_min_width_desktop",
+                    "type": "text",
+                    "label": "Min Width (Desktop)",
+                    "default": "none"
+                },
+                {
+                    "type": "header",
+                    "content": "Padding And Margin (Block  Dark)"
+                },
+                {
+                    "id": "block_dark_padding_top_mobile",
+                    "type": "range",
+                    "label": "Padding Top (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_dark_padding_top_desktop",
+                    "type": "range",
+                    "label": "Padding Top (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_dark_padding_bottom_mobile",
+                    "type": "range",
+                    "label": "Padding Bottom (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_dark_padding_bottom_desktop",
+                    "type": "range",
+                    "label": "Padding Bottom (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_dark_padding_right_mobile",
+                    "type": "range",
+                    "label": "Padding Right (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_dark_padding_right_desktop",
+                    "type": "range",
+                    "label": "Padding Right (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_dark_padding_left_mobile",
+                    "type": "range",
+                    "label": "Padding Left (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_dark_padding_left_desktop",
+                    "type": "range",
+                    "label": "Padding Left (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_dark_margin_top_mobile",
+                    "type": "range",
+                    "label": "Margin Top (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_dark_margin_top_desktop",
+                    "type": "range",
+                    "label": "Margin Top (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_dark_margin_bottom_mobile",
+                    "type": "range",
+                    "label": "Margin Bottom (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_dark_margin_bottom_desktop",
+                    "type": "range",
+                    "label": "Margin Bottom (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Button Styles Hover (Block  Dark)"
+                },
+                {
+                    "id": "block_dark_background_color_hover",
+                    "type": "color",
+                    "label": "Background Color:Hover",
+                    "default": "transparent"
+                },
+                {
+                    "id": "block_dark_color_hover",
+                    "type": "color",
+                    "label": "Color:Hover",
+                    "default": "transparent"
+                },
+                {
+                    "id": "block_dark_border_color_hover",
+                    "type": "color",
+                    "label": "Border Color:Hover",
+                    "default": "transparent"
+                },
+                {
+                    "type": "header",
+                    "content": "Ada (Block  Dark)"
+                },
+                {
+                    "id": "block_dark_aria_label",
+                    "type": "text",
+                    "label": "Aria Label",
+                    "default": "button"
+                },
+                {
+                    "type": "header",
+                    "content": "Block  Add To Cart"
+                },
+                {
+                    "type": "header",
+                    "content": "Button Text Content (Block  Add To Cart)"
+                },
+                {
+                    "id": "block_add_to_cart_text_content",
+                    "type": "richtext",
+                    "label": "Text Content",
+                    "default": "<p>Click Me</p>"
+                },
+                {
+                    "id": "block_add_to_cart_href",
+                    "type": "url",
+                    "label": "Href"
+                },
+                {
+                    "type": "header",
+                    "content": "Button Text Styles (Block  Add To Cart)"
+                },
+                {
+                    "id": "block_add_to_cart_text_decoration",
+                    "type": "select",
+                    "label": "Text Decoration",
+                    "default": "NA",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "underline",
+                            "label": "Underline"
+                        },
+                        {
+                            "value": "overline",
+                            "label": "Overline"
+                        },
+                        {
+                            "value": "line-through",
+                            "label": "Line-Through"
+                        },
+                        {
+                            "value": "NA",
+                            "label": "Na"
+                        }
+                    ]
+                },
+                {
+                    "id": "block_add_to_cart_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#ffffff"
+                },
+                {
+                    "id": "block_add_to_cart_font_family_font_weight",
+                    "type": "select",
+                    "label": "Font Family|Font Weight",
+                    "default": "Arial|400",
+                    "options": [
+                        {
+                            "value": "Roboto|400",
+                            "label": "Roboto 400"
+                        },
+                        {
+                            "value": "Roboto|700",
+                            "label": "Roboto 700"
+                        },
+                        {
+                            "value": "Arial|400",
+                            "label": "Arial 400"
+                        },
+                        {
+                            "value": "Georgia|400",
+                            "label": "Georgia 400"
+                        },
+                        {
+                            "value": "Georgia|700",
+                            "label": "Georgia 700"
+                        }
+                    ]
+                },
+                {
+                    "id": "block_add_to_cart_text_transform",
+                    "type": "select",
+                    "label": "Text Transform",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "uppercase",
+                            "label": "Uppercase"
+                        },
+                        {
+                            "value": "lowercase",
+                            "label": "Lowercase"
+                        },
+                        {
+                            "value": "capitalize",
+                            "label": "Capitalize"
+                        }
+                    ]
+                },
+                {
+                    "id": "block_add_to_cart_font_size_mobile",
+                    "type": "range",
+                    "label": "Font Size (Mobile)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_add_to_cart_font_size_desktop",
+                    "type": "range",
+                    "label": "Font Size (Desktop)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Button Styles (Block  Add To Cart)"
+                },
+                {
+                    "id": "block_add_to_cart_background_color",
+                    "type": "color",
+                    "label": "Background Color",
+                    "default": "#007bff"
+                },
+                {
+                    "id": "block_add_to_cart_border_radius",
+                    "type": "range",
+                    "label": "Border Radius",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 99.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_add_to_cart_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "transparent"
+                },
+                {
+                    "id": "block_add_to_cart_border_style",
+                    "type": "select",
+                    "label": "Border Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "solid",
+                            "label": "Solid"
+                        },
+                        {
+                            "value": "dotted",
+                            "label": "Dotted"
+                        },
+                        {
+                            "value": "dashed",
+                            "label": "Dashed"
+                        }
+                    ]
+                },
+                {
+                    "id": "block_add_to_cart_border_width",
+                    "type": "range",
+                    "label": "Border Width",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 10.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_add_to_cart_min_width_mobile",
+                    "type": "text",
+                    "label": "Min Width (Mobile)",
+                    "default": "none"
+                },
+                {
+                    "id": "block_add_to_cart_min_width_desktop",
+                    "type": "text",
+                    "label": "Min Width (Desktop)",
+                    "default": "none"
+                },
+                {
+                    "type": "header",
+                    "content": "Padding And Margin (Block  Add To Cart)"
+                },
+                {
+                    "id": "block_add_to_cart_padding_top_mobile",
+                    "type": "range",
+                    "label": "Padding Top (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_add_to_cart_padding_top_desktop",
+                    "type": "range",
+                    "label": "Padding Top (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_add_to_cart_padding_bottom_mobile",
+                    "type": "range",
+                    "label": "Padding Bottom (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_add_to_cart_padding_bottom_desktop",
+                    "type": "range",
+                    "label": "Padding Bottom (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_add_to_cart_padding_right_mobile",
+                    "type": "range",
+                    "label": "Padding Right (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_add_to_cart_padding_right_desktop",
+                    "type": "range",
+                    "label": "Padding Right (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_add_to_cart_padding_left_mobile",
+                    "type": "range",
+                    "label": "Padding Left (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_add_to_cart_padding_left_desktop",
+                    "type": "range",
+                    "label": "Padding Left (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_add_to_cart_margin_top_mobile",
+                    "type": "range",
+                    "label": "Margin Top (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_add_to_cart_margin_top_desktop",
+                    "type": "range",
+                    "label": "Margin Top (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_add_to_cart_margin_bottom_mobile",
+                    "type": "range",
+                    "label": "Margin Bottom (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "block_add_to_cart_margin_bottom_desktop",
+                    "type": "range",
+                    "label": "Margin Bottom (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Button Styles Hover (Block  Add To Cart)"
+                },
+                {
+                    "id": "block_add_to_cart_background_color_hover",
+                    "type": "color",
+                    "label": "Background Color:Hover",
+                    "default": "transparent"
+                },
+                {
+                    "id": "block_add_to_cart_color_hover",
+                    "type": "color",
+                    "label": "Color:Hover",
+                    "default": "transparent"
+                },
+                {
+                    "id": "block_add_to_cart_border_color_hover",
+                    "type": "color",
+                    "label": "Border Color:Hover",
+                    "default": "transparent"
+                },
+                {
+                    "type": "header",
+                    "content": "Ada (Block  Add To Cart)"
+                },
+                {
+                    "id": "block_add_to_cart_aria_label",
+                    "type": "text",
+                    "label": "Aria Label",
+                    "default": "button"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Ribbon Ribbon"
+        }
+    ]
+}
+{% endschema %}

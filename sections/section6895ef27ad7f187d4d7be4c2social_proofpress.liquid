@@ -1,0 +1,677 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" defer></script>
+
+{% style %}
+  {% render 'section6895ef27ad7f187d4d7be4c2social_proofpress_css', section: section %}
+{% endstyle %}
+
+{% style %}
+  .section-{{ section.id }} .media_logo_image_media_logo_block_block_class {
+    height: 24px;
+    width: auto;
+  }
+  @media (min-width: 769px) {
+    .section-{{ section.id }} .media_logo_image_media_logo_block_block_class {
+        height: 32px;
+    }
+  }
+
+  .section-{{ section.id }} .marquee {
+    flex: 0 0 auto;
+    min-width: 100%;
+    z-index: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    animation: scroll 60s linear 0s infinite;
+    animation-play-state: running;
+    animation-delay: 0s;
+    animation-direction: normal;
+  }
+
+  @keyframes scroll {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+  }
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+    <section class="section-{{ section.id }}">
+        <div class="section_container_section_class" data-wwai-element-id="section_container" data-wwai-block-type="wwai_base_settings" data-wwai-block-index="-1">
+            <div class="outer_container_section_class {% if section.settings.outer_container_full_width_layout %} wwai-w-full{% else %} wwai-page-width{% endif %} wwai-mx-auto py-[24px] md:px-[68px] md:py-[34px]">
+                <div class="pb-[24px] md:pb-[34px]">
+                    {%- render 'main_text',
+                        text: section.settings.section_heading_text_content,
+                        text_class: 'section_heading_section_class',
+                        heading_level: section.settings.section_heading_heading_level,
+                        element_id: 'section_heading',
+                        block_type: 'wwai_base_settings',
+                        block_index: -1
+                    -%}
+                </div>
+                <div class="marquee_outer_container overflow-hidden">
+                    <div class="marquee-container flex justify-start flex-row align-center gap-[20px]">
+                        <div class="marquee flex justify-start flex-row align-center md:gap-[80px] gap-[40px]" id="marquee">
+                            {%- for block in section.blocks -%}
+                                {%- case block.type -%}
+                                    {%- when 'media_logo_block' -%}
+                                        <div class="media_logo_block-{{ block.id }}" {{ block.shopify_attributes }}>
+                                            {%- render 'main_image',
+                                                desktop_src: block.settings.media_logo_image_src_desktop,
+                                                mobile_src: block.settings.media_logo_image_src_mobile,
+                                                class: 'media_logo_image_media_logo_block_block_class media_logo_image_section_class',
+                                                alt: block.settings.media_logo_image_alt,
+                                                loading: block.settings.media_logo_image_lazy_loading,
+                                                fetchpriority: block.settings.media_logo_image_fetch_priority,
+                                                desktopSize: '50vw',
+                                                mobileSize: '50vw',
+                                                decoding: 'async',
+                                                element_id: 'media_logo_image',
+                                                block_type: 'media_logo_block',
+                                                block_index: forloop.index0
+                                            -%}
+                                        </div>
+                                {%- endcase -%}
+                            {%- endfor -%}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script type="text/javascript" defer>
+    document.addEventListener('DOMContentLoaded', function() {
+      let ele = document.querySelector('.section-{{ section.id }} #marquee');
+      let subject = ele.innerHTML;
+      for (var i = 0; i <= 4; i++) {
+        ele.insertAdjacentHTML('beforeend', subject);
+      }
+      let perentEle = document.querySelector('.section-{{ section.id }} .marquee-container');
+      let perentSubject = perentEle.innerHTML;
+      perentEle.insertAdjacentHTML('beforeend', perentSubject);
+    });
+</script>
+
+{% schema %}
+{
+  "name": "Boka Social Proof Press",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Outer Container"
+    },
+    {
+      "type": "header",
+      "content": "Outer Container Styles (Outer Container)"
+    },
+    {
+      "id": "outer_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "outer_container_max_width_mobile",
+      "type": "text",
+      "label": "Max Width (Mobile)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_container_max_width_desktop",
+      "type": "text",
+      "label": "Max Width (Desktop)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_container_full_width_layout",
+      "type": "checkbox",
+      "label": "Full Width Layout",
+      "default": true
+    },
+    {
+        "type": "header",
+        "content": "Section Container"
+      },
+      {
+        "type": "header",
+        "content": "Container Styles (Section Container)"
+      },
+      {
+        "id": "section_container_background_color",
+        "type": "color_background",
+        "label": "Background Color",
+        "default": "transparent"
+      },
+      {
+        "id": "section_container_border_width",
+        "type": "range",
+        "label": "Border Width",
+        "default": -1,
+        "min": -1,
+        "max": 20,
+        "step": 1
+      },
+      {
+        "id": "section_container_border_style",
+        "type": "select",
+        "label": "Border Style",
+        "default": "none",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "dashed",
+            "label": "Dashed"
+          },
+          {
+            "value": "dotted",
+            "label": "Dotted"
+          },
+          {
+            "value": "double",
+            "label": "Double"
+          }
+        ]
+      },
+      {
+        "id": "section_container_border_color",
+        "type": "color",
+        "label": "Border Color",
+        "default": "transparent"
+      },
+      {
+        "id": "section_container_border_radius",
+        "type": "range",
+        "label": "Border Radius",
+        "default": -1,
+        "min": -1,
+        "max": 99,
+        "step": 1
+      },
+    {
+      "type": "header",
+      "content": "Section Heading"
+    },
+    {
+      "type": "header",
+      "content": "Text Content (Section Heading)"
+    },
+    {
+      "id": "section_heading_text_content",
+      "type": "richtext",
+      "label": "Text Content",
+      "default": "<p></p>"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Section Heading)"
+    },
+    {
+      "id": "section_heading_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "Arial|400",
+      "options": [
+        {
+          "value": "Roboto|400",
+          "label": "Roboto 400"
+        },
+        {
+          "value": "Roboto|700",
+          "label": "Roboto 700"
+        },
+        {
+          "value": "Arial|400",
+          "label": "Arial 400"
+        },
+        {
+          "value": "Georgia|400",
+          "label": "Georgia 400"
+        },
+        {
+          "value": "Georgia|700",
+          "label": "Georgia 700"
+        },
+        {
+          "value":"Neue Haas Unica Pro|300",
+          "label":"Neue Haas Unica Pro 300"
+        },
+        {
+          "value":"Neue Haas Unica Pro|400",
+          "label":"Neue Haas Unica Pro 400"
+        },
+        {
+          "value":"Neue Haas Unica Pro|500",
+          "label":"Neue Haas Unica Pro 500"
+        },
+        {
+          "value":"Neue Haas Unica Pro|700",
+          "label":"Neue Haas Unica Pro 700"
+        }
+          
+      ]
+    },
+    {
+      "id": "section_heading_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "section_heading_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Section Heading)"
+    },
+    {
+      "id": "section_heading_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_color",
+      "type": "color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "id": "section_heading_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "section_heading_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "section_heading_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Ada (Section Heading)"
+    },
+    {
+      "id": "section_heading_heading_level",
+      "type": "select",
+      "label": "Heading Level",
+      "default": "div",
+      "options": [
+        {
+          "value": "div",
+          "label": "Div"
+        },
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "p",
+          "label": "P"
+        },
+        {
+          "value": "span",
+          "label": "Span"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Media Logo Image"
+    },
+    {
+      "type": "header",
+      "content": "Image Styles (Media Logo Image)"
+    },
+    {
+      "id": "media_logo_image_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": 0,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "id": "media_logo_image_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "id": "media_logo_image_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Padding And Margin (Media Logo Image)"
+    },
+    {
+      "id": "media_logo_image_margin_top",
+      "type": "range",
+      "label": "Margin Top",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "media_logo_image_margin_bottom",
+      "type": "range",
+      "label": "Margin Bottom",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "media_logo_image_margin_left",
+      "type": "range",
+      "label": "Margin Left",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "media_logo_image_margin_right",
+      "type": "range",
+      "label": "Margin Right",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    }
+  ],
+  "blocks": [
+    {
+      "type": "media_logo_block",
+      "name": "Media Logo Block",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Media Logo Image"
+        },
+        {
+          "type": "header",
+          "content": "Image Content (Media Logo Image)"
+        },
+        {
+          "id": "media_logo_image_src_mobile",
+          "type": "image_picker",
+          "label": "Src (Mobile)"
+        },
+        {
+          "id": "media_logo_image_src_desktop",
+          "type": "image_picker",
+          "label": "Src (Desktop)"
+        },
+        {
+          "id": "media_logo_image_lazy_loading",
+          "type": "select",
+          "label": "Lazy Loading",
+          "default": "lazy",
+          "options": [
+            {
+              "value": "lazy",
+              "label": "Lazy"
+            },
+            {
+              "value": "eager",
+              "label": "Eager"
+            }
+          ]
+        },
+        {
+          "id": "media_logo_image_fetch_priority",
+          "type": "select",
+          "label": "Fetch Priority",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Image Size (Media Logo Image)"
+        },
+        {
+          "id": "media_logo_image_aspect_ratio_mobile",
+          "type": "text",
+          "label": "Aspect Ratio (Mobile)",
+          "default": "auto"
+        },
+        {
+          "id": "media_logo_image_aspect_ratio_desktop",
+          "type": "text",
+          "label": "Aspect Ratio (Desktop)",
+          "default": "auto"
+        },
+        {
+          "id": "media_logo_image_object_fit_mobile",
+          "type": "select",
+          "label": "Object Fit (Mobile)",
+          "default": "NA",
+          "options": [
+            {
+              "value": "cover",
+              "label": "Cover"
+            },
+            {
+              "value": "contain",
+              "label": "Contain"
+            },
+            {
+              "value": "NA",
+              "label": "Na"
+            }
+          ]
+        },
+        {
+          "id": "media_logo_image_object_fit_desktop",
+          "type": "select",
+          "label": "Object Fit (Desktop)",
+          "default": "NA",
+          "options": [
+            {
+              "value": "cover",
+              "label": "Cover"
+            },
+            {
+              "value": "contain",
+              "label": "Contain"
+            },
+            {
+              "value": "NA",
+              "label": "Na"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Image Styles (Media Logo Image)"
+        },
+        {
+          "id": "media_logo_image_border_color",
+          "type": "color",
+          "label": "Border Color",
+          "default": "transparent"
+        },
+        {
+          "type": "header",
+          "content": "Ada (Media Logo Image)"
+        },
+        {
+          "id": "media_logo_image_alt",
+          "type": "text",
+          "label": "Alt",
+          "default": "brand image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Boka Social Proof Press"
+    }
+  ]
+}
+{% endschema %}

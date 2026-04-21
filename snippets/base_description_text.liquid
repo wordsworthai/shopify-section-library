@@ -1,0 +1,21 @@
+{% style %}
+  {% render 'base_description_text_css' %}
+{% endstyle %}
+
+<div class="wwai-isolated-block">
+    {%- for block in section.blocks -%}
+        {%- case block.type -%}
+            {%- when 'des_text' -%}
+            <div class="des_text-{{ block.id }}" {{ block.shopify_attributes }}>
+                {%- render 'main_text',
+                    text: des_text_content,
+                    text_class: 'des_text_block_class',
+                    heading_level: 'div',
+                    element_id: 'des_text',
+                    block_type: 'des_text',
+                    block_index: forloop.index0
+                -%}
+                </div>
+        {%- endcase -%}
+    {%- endfor -%}
+</div>

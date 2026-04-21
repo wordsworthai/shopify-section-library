@@ -1,0 +1,1183 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'section_07nov_review_carousel_babb_css', section: section %}
+{% endstyle %}
+
+
+<div class="wwai-isolated-section">
+    <section class="section-{{ section.id }}">
+        <div class="outer_container_section_class {% if section.settings.outer_container_full_width_layout %} wwai-w-full{% else %} wwai-page-width{% endif %} wwai-mx-auto p-[24px] md:py-[64px] md:px-[156px] flex flex-col md:flex-col-reverse gap-[24px] md:gap-[48px]">
+            <div class="flex flex-col gap-[8px]">
+                {%- render 'main_text',
+                    text: section.settings.section_heading_text_content,
+                    text_class: 'section_heading_section_class',
+                    heading_level: section.settings.section_heading_heading_level,
+                    element_id: 'section_heading',
+                    block_type: 'wwai_base_settings',
+                    block_index: -1
+                -%}
+                {%- render 'main_text',
+                    text: section.settings.section_subheading_text_content,
+                    text_class: 'section_subheading_section_class',
+                    heading_level: section.settings.section_subheading_heading_level,
+                    element_id: 'section_subheading',
+                    block_type: 'wwai_base_settings',
+                    block_index: -1
+                -%}
+            </div>
+            <div class=" flex flex-row flex-wrap gap-[12px] md:gap-[24px] justify-center items-center">
+                {%- for block in section.blocks -%}
+                    {%- case block.type -%}
+                        {%- when 'testimonial_block' -%}
+                        <div class="testimonial_block-{{ block.id }} w-full md:w-[30%] p-[10px] md:p-[12px]" {{ block.shopify_attributes }}>
+                            <div 
+                                class="testimonial_videos_block_container_section_class testimonial_videos_block_container_testimonial_block_block_class flex flex-col gap-[14px] md:gap-[16px] justify-center items-center"
+                                data-wwai-element-id="testimonial_videos_block_container"
+                                data-wwai-block-type="testimonial_block"
+                                data-wwai-block-index={{ forloop.index0 }}
+                            >
+                                <div class="flex testimonial_button_section_class testimonial_button_testimonial_block_block_class flex gap-[10px] justify-center items-center w-full md:w-fit" >
+                                  {%- if block.settings.testimonial_button_href != blank and block.settings.testimonial_button_text_content != blank -%}
+                                      <a
+                                          href="{{- block.settings.testimonial_button_href -}}"
+                                          data-wwai-btn
+                                          class="wwai_main_button"
+                                          role="button"
+                                          data-wwai-element-id="testimonial_button"
+                                          data-wwai-block-type="testimonial_block"
+                                          data-wwai-block-index="{{ forloop.index0 }}"
+                                          aria-label="{{ block.settings.testimonial_button_aria_label }}"
+                                      >
+                                          {{- block.settings.testimonial_button_text_content -}}
+                                      </a>
+                                  {%- endif -%}
+
+                                  <span
+                                      class="ww-custom-icon-wrapper testimonial_button_icon_section_class testimonial_button_icon_testimonial_block_block_class flex"
+                                      aria-label="{{ block.settings.testimonial_button_icon_alt }}"
+                                      data-wwai-element-id="testimonial_button_icon"
+                                      data-wwai-block-type="testimonial_block"
+                                      data-wwai-block-index="{{ forloop.index0 }}"
+                                      role="{% if block.settings.testimonial_button_icon_svg_text != blank %}presentation{% else %}img{% endif %}"
+                                  >
+                                      {% if  block.settings.testimonial_button_icon_svg_text != blank %}
+                                          {{-  block.settings.testimonial_button_icon_svg_text -}}
+                                      {% elsif block.settings.testimonial_button_icon_url != blank %}
+                                          <img
+                                              src="{{ block.settings.testimonial_button_icon_url | file_url }}"
+                                              alt="{% if block.settings.testimonial_button_icon_alt %}{{ block.settings.testimonial_button_icon_alt }}{% else %}Icon{% endif %}"
+                                              width="{{ section.settings.testimonial_button_icon_width_mobile }}"
+                                              height="{{ section.settings.testimonial_button_icon_height_mobile }}"
+                                              loading="lazy"
+                                              decoding="async"
+                                              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                          >
+                                      {% endif %}
+                                  </span>
+                                </div>
+                                
+                                 {% render 'main_html',
+                                  embed_html: block.settings.testimonial_video_link,
+                                  class: 'aspect-[16/9]',
+                                  aria_label: 'block.settings.testimonial_video_aria_label',
+                                  element_id: 'map-01',
+                                  block_type: 'contact_section',
+                                  block_index: 2
+                                %}
+                            </div>
+                        </div>
+                    {%- endcase -%}
+                {%- endfor -%}
+            </div>
+        </div>
+    </section>
+</div>
+
+{% schema %}
+  {
+    "name": "Social Proof Review",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Outer Container"
+      },
+      {
+        "type": "header",
+        "content": "Outer Container Styles (Outer Container)"
+      },
+      {
+        "id": "outer_container_background_color",
+        "type": "color_background",
+        "label": "Background Color",
+        "default": "transparent"
+      },
+      {
+        "id": "outer_container_max_width_mobile",
+        "type": "text",
+        "label": "Max Width (Mobile)",
+        "default": "NA"
+      },
+      {
+        "id": "outer_container_max_width_desktop",
+        "type": "text",
+        "label": "Max Width (Desktop)",
+        "default": "NA"
+      },
+      {
+        "id": "outer_container_full_width_layout",
+        "type": "checkbox",
+        "label": "Full Width Layout",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Testimonial Videos Block Container"
+      },
+      {
+        "type": "header",
+        "content": "Container Styles (Testimonial Videos Block Cont..."
+      },
+      {
+        "id": "testimonial_videos_block_container_border_width",
+        "type": "range",
+        "label": "Border Width",
+        "default": -1,
+        "min": -1,
+        "max": 20,
+        "step": 1
+      },
+      {
+        "id": "testimonial_videos_block_container_border_style",
+        "type": "select",
+        "label": "Border Style",
+        "default": "none",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "dashed",
+            "label": "Dashed"
+          },
+          {
+            "value": "dotted",
+            "label": "Dotted"
+          },
+          {
+            "value": "double",
+            "label": "Double"
+          }
+        ]
+      },
+      {
+        "id": "testimonial_videos_block_container_border_color",
+        "type": "color",
+        "label": "Border Color",
+        "default": "transparent"
+      },
+      {
+        "id": "testimonial_videos_block_container_border_radius",
+        "type": "range",
+        "label": "Border Radius",
+        "default": -1,
+        "min": -1,
+        "max": 99,
+        "step": 1
+      },
+      {
+        "type": "header",
+        "content": "Testimonial Button"
+      },
+      {
+        "type": "header",
+        "content": "Button Text Styles (Testimonial Button)"
+      },
+      {
+        "id": "testimonial_button_font_style",
+        "type": "select",
+        "label": "Font Style",
+        "default": "none",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "normal",
+            "label": "Normal"
+          },
+          {
+            "value": "italic",
+            "label": "Italic"
+          },
+          {
+            "value": "oblique",
+            "label": "Oblique"
+          }
+        ]
+      },
+      {
+        "id": "testimonial_button_line_height",
+        "type": "text",
+        "label": "Line Height",
+        "default": "none"
+      },
+      {
+        "id": "testimonial_button_letter_spacing",
+        "type": "text",
+        "label": "Letter Spacing",
+        "default": "none"
+      },
+      {
+        "type": "header",
+        "content": "Testimonial Button Icon"
+      },
+      {
+        "type": "header",
+        "content": "Icon Styles (Testimonial Button Icon)"
+      },
+      {
+        "id": "testimonial_button_icon_width_mobile",
+        "type": "range",
+        "label": "Width (Mobile)",
+        "default": 24,
+        "min": 5,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "id": "testimonial_button_icon_width_desktop",
+        "type": "range",
+        "label": "Width (Desktop)",
+        "default": 24,
+        "min": 5,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "id": "testimonial_button_icon_height_mobile",
+        "type": "range",
+        "label": "Height (Mobile)",
+        "default": 24,
+        "min": 5,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "id": "testimonial_button_icon_height_desktop",
+        "type": "range",
+        "label": "Height (Desktop)",
+        "default": 24,
+        "min": 5,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "type": "header",
+        "content": "Section Heading"
+      },
+      {
+        "type": "header",
+        "content": "Text Content (Section Heading)"
+      },
+      {
+        "id": "section_heading_text_content",
+        "type": "richtext",
+        "label": "Text Content",
+        "default": "<p></p>"
+      },
+      {
+        "type": "header",
+        "content": "Text Content Styles (Section Heading)"
+      },
+      {
+        "id": "section_heading_font_family_font_weight",
+        "type": "select",
+        "label": "Font Family|Font Weight",
+        "default": "Arial|400",
+        "options": [
+          {
+            "value": "Roboto|400",
+            "label": "Roboto 400"
+          },
+          {
+            "value": "Roboto|700",
+            "label": "Roboto 700"
+          },
+          {
+            "value": "Arial|400",
+            "label": "Arial 400"
+          },
+          {
+            "value": "Georgia|400",
+            "label": "Georgia 400"
+          },
+          {
+            "value": "Georgia|700",
+            "label": "Georgia 700"
+          }
+        ]
+      },
+      {
+        "id": "section_heading_font_size_mobile",
+        "type": "range",
+        "label": "Font Size (Mobile)",
+        "default": 16,
+        "min": 8,
+        "max": 80,
+        "step": 1
+      },
+      {
+        "id": "section_heading_font_size_desktop",
+        "type": "range",
+        "label": "Font Size (Desktop)",
+        "default": 16,
+        "min": 8,
+        "max": 80,
+        "step": 1
+      },
+      {
+        "type": "header",
+        "content": "Text Styles (Section Heading)"
+      },
+      {
+        "id": "section_heading_text_transform",
+        "type": "select",
+        "label": "Text Transform",
+        "default": "none",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "uppercase",
+            "label": "Uppercase"
+          },
+          {
+            "value": "lowercase",
+            "label": "Lowercase"
+          },
+          {
+            "value": "capitalize",
+            "label": "Capitalize"
+          }
+        ]
+      },
+      {
+        "id": "section_heading_color",
+        "type": "color",
+        "label": "Color",
+        "default": "#000000"
+      },
+      {
+        "id": "section_heading_font_style",
+        "type": "select",
+        "label": "Font Style",
+        "default": "none",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "normal",
+            "label": "Normal"
+          },
+          {
+            "value": "italic",
+            "label": "Italic"
+          },
+          {
+            "value": "oblique",
+            "label": "Oblique"
+          }
+        ]
+      },
+      {
+        "id": "section_heading_letter_spacing",
+        "type": "text",
+        "label": "Letter Spacing",
+        "default": "none"
+      },
+      {
+        "id": "section_heading_line_height",
+        "type": "text",
+        "label": "Line Height",
+        "default": "normal"
+      },
+      {
+        "id": "section_heading_text_align_mobile",
+        "type": "select",
+        "label": "Text Align (Mobile)",
+        "default": "left",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          },
+          {
+            "value": "justify",
+            "label": "Justify"
+          }
+        ]
+      },
+      {
+        "id": "section_heading_text_align_desktop",
+        "type": "select",
+        "label": "Text Align (Desktop)",
+        "default": "left",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          },
+          {
+            "value": "justify",
+            "label": "Justify"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "Ada (Section Heading)"
+      },
+      {
+        "id": "section_heading_heading_level",
+        "type": "select",
+        "label": "Heading Level",
+        "default": "div",
+        "options": [
+          {
+            "value": "div",
+            "label": "Div"
+          },
+          {
+            "value": "h1",
+            "label": "H1"
+          },
+          {
+            "value": "h2",
+            "label": "H2"
+          },
+          {
+            "value": "h3",
+            "label": "H3"
+          },
+          {
+            "value": "h4",
+            "label": "H4"
+          },
+          {
+            "value": "h5",
+            "label": "H5"
+          },
+          {
+            "value": "h6",
+            "label": "H6"
+          },
+          {
+            "value": "p",
+            "label": "P"
+          },
+          {
+            "value": "span",
+            "label": "Span"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "Section Subheading"
+      },
+      {
+        "type": "header",
+        "content": "Text Content (Section Subheading)"
+      },
+      {
+        "id": "section_subheading_text_content",
+        "type": "richtext",
+        "label": "Text Content",
+        "default": "<p></p>"
+      },
+      {
+        "type": "header",
+        "content": "Text Content Styles (Section Subheading)"
+      },
+      {
+        "id": "section_subheading_font_family_font_weight",
+        "type": "select",
+        "label": "Font Family|Font Weight",
+        "default": "Arial|400",
+        "options": [
+          {
+            "value": "Roboto|400",
+            "label": "Roboto 400"
+          },
+          {
+            "value": "Roboto|700",
+            "label": "Roboto 700"
+          },
+          {
+            "value": "Arial|400",
+            "label": "Arial 400"
+          },
+          {
+            "value": "Georgia|400",
+            "label": "Georgia 400"
+          },
+          {
+            "value": "Georgia|700",
+            "label": "Georgia 700"
+          }
+        ]
+      },
+      {
+        "id": "section_subheading_font_size_mobile",
+        "type": "range",
+        "label": "Font Size (Mobile)",
+        "default": 16,
+        "min": 8,
+        "max": 80,
+        "step": 1
+      },
+      {
+        "id": "section_subheading_font_size_desktop",
+        "type": "range",
+        "label": "Font Size (Desktop)",
+        "default": 16,
+        "min": 8,
+        "max": 80,
+        "step": 1
+      },
+      {
+        "type": "header",
+        "content": "Text Styles (Section Subheading)"
+      },
+      {
+        "id": "section_subheading_text_transform",
+        "type": "select",
+        "label": "Text Transform",
+        "default": "none",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "uppercase",
+            "label": "Uppercase"
+          },
+          {
+            "value": "lowercase",
+            "label": "Lowercase"
+          },
+          {
+            "value": "capitalize",
+            "label": "Capitalize"
+          }
+        ]
+      },
+      {
+        "id": "section_subheading_color",
+        "type": "color",
+        "label": "Color",
+        "default": "#000000"
+      },
+      {
+        "id": "section_subheading_font_style",
+        "type": "select",
+        "label": "Font Style",
+        "default": "none",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "normal",
+            "label": "Normal"
+          },
+          {
+            "value": "italic",
+            "label": "Italic"
+          },
+          {
+            "value": "oblique",
+            "label": "Oblique"
+          }
+        ]
+      },
+      {
+        "id": "section_subheading_letter_spacing",
+        "type": "text",
+        "label": "Letter Spacing",
+        "default": "none"
+      },
+      {
+        "id": "section_subheading_line_height",
+        "type": "text",
+        "label": "Line Height",
+        "default": "normal"
+      },
+      {
+        "id": "section_subheading_text_align_mobile",
+        "type": "select",
+        "label": "Text Align (Mobile)",
+        "default": "left",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          },
+          {
+            "value": "justify",
+            "label": "Justify"
+          }
+        ]
+      },
+      {
+        "id": "section_subheading_text_align_desktop",
+        "type": "select",
+        "label": "Text Align (Desktop)",
+        "default": "left",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          },
+          {
+            "value": "justify",
+            "label": "Justify"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "Ada (Section Subheading)"
+      },
+      {
+        "id": "section_subheading_heading_level",
+        "type": "select",
+        "label": "Heading Level",
+        "default": "div",
+        "options": [
+          {
+            "value": "div",
+            "label": "Div"
+          },
+          {
+            "value": "h1",
+            "label": "H1"
+          },
+          {
+            "value": "h2",
+            "label": "H2"
+          },
+          {
+            "value": "h3",
+            "label": "H3"
+          },
+          {
+            "value": "h4",
+            "label": "H4"
+          },
+          {
+            "value": "h5",
+            "label": "H5"
+          },
+          {
+            "value": "h6",
+            "label": "H6"
+          },
+          {
+            "value": "p",
+            "label": "P"
+          },
+          {
+            "value": "span",
+            "label": "Span"
+          }
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "type": "testimonial_block",
+        "name": "Testimonial Block",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Testimonial Videos Block Container"
+          },
+          {
+            "type": "header",
+            "content": "Container Styles (Testimonial Videos Block Cont..."
+          },
+          {
+            "id": "testimonial_videos_block_container_background_color",
+            "type": "color_background",
+            "label": "Background Color",
+            "default": "transparent"
+          },
+          {
+            "type": "header",
+            "content": "Testimonial Video"
+          },
+          {
+            "type": "header",
+            "content": "Html Content (Testimonial Video)"
+          },
+          {
+            "id": "testimonial_video_link",
+            "type": "html",
+            "label": "Link"
+          },
+          {
+            "id": "testimonial_video_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "Select an option"
+          },
+          {
+            "type": "header",
+            "content": "Testimonial Button"
+          },
+          {
+            "type": "header",
+            "content": "Button Text Content (Testimonial Button)"
+          },
+          {
+            "id": "testimonial_button_text_content",
+            "type": "richtext",
+            "label": "Text Content",
+            "default": "<p>Click Me</p>"
+          },
+          {
+            "id": "testimonial_button_href",
+            "type": "url",
+            "label": "Href"
+          },
+          {
+            "type": "header",
+            "content": "Button Text Styles (Testimonial Button)"
+          },
+          {
+            "id": "testimonial_button_text_decoration",
+            "type": "select",
+            "label": "Text Decoration",
+            "default": "NA",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "underline",
+                "label": "Underline"
+              },
+              {
+                "value": "overline",
+                "label": "Overline"
+              },
+              {
+                "value": "line-through",
+                "label": "Line-Through"
+              },
+              {
+                "value": "NA",
+                "label": "Na"
+              }
+            ]
+          },
+          {
+            "id": "testimonial_button_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#ffffff"
+          },
+          {
+            "id": "testimonial_button_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+              {
+                "value": "Roboto|400",
+                "label": "Roboto 400"
+              },
+              {
+                "value": "Roboto|700",
+                "label": "Roboto 700"
+              },
+              {
+                "value": "Arial|400",
+                "label": "Arial 400"
+              },
+              {
+                "value": "Georgia|400",
+                "label": "Georgia 400"
+              },
+              {
+                "value": "Georgia|700",
+                "label": "Georgia 700"
+              }
+            ]
+          },
+          {
+            "id": "testimonial_button_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "uppercase",
+                "label": "Uppercase"
+              },
+              {
+                "value": "lowercase",
+                "label": "Lowercase"
+              },
+              {
+                "value": "capitalize",
+                "label": "Capitalize"
+              }
+            ]
+          },
+          {
+            "id": "testimonial_button_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "testimonial_button_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Button Styles (Testimonial Button)"
+          },
+          {
+            "id": "testimonial_button_background_color",
+            "type": "color",
+            "label": "Background Color",
+            "default": "#007bff"
+          },
+          {
+            "id": "testimonial_button_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": -1,
+            "min": -1,
+            "max": 99,
+            "step": 1
+          },
+          {
+            "id": "testimonial_button_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+          },
+          {
+            "id": "testimonial_button_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "solid",
+                "label": "Solid"
+              },
+              {
+                "value": "dotted",
+                "label": "Dotted"
+              },
+              {
+                "value": "dashed",
+                "label": "Dashed"
+              }
+            ]
+          },
+          {
+            "id": "testimonial_button_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1,
+            "min": -1,
+            "max": 10,
+            "step": 1
+          },
+          {
+            "id": "testimonial_button_min_width_mobile",
+            "type": "text",
+            "label": "Min Width (Mobile)",
+            "default": "none"
+          },
+          {
+            "id": "testimonial_button_min_width_desktop",
+            "type": "text",
+            "label": "Min Width (Desktop)",
+            "default": "none"
+          },
+          {
+            "type": "header",
+            "content": "Padding And Margin (Testimonial Button)"
+          },
+          {
+            "id": "testimonial_button_padding_top_mobile",
+            "type": "range",
+            "label": "Padding Top (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "testimonial_button_padding_top_desktop",
+            "type": "range",
+            "label": "Padding Top (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "testimonial_button_padding_bottom_mobile",
+            "type": "range",
+            "label": "Padding Bottom (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "testimonial_button_padding_bottom_desktop",
+            "type": "range",
+            "label": "Padding Bottom (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "testimonial_button_padding_right_mobile",
+            "type": "range",
+            "label": "Padding Right (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "testimonial_button_padding_right_desktop",
+            "type": "range",
+            "label": "Padding Right (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "testimonial_button_padding_left_mobile",
+            "type": "range",
+            "label": "Padding Left (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "testimonial_button_padding_left_desktop",
+            "type": "range",
+            "label": "Padding Left (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "testimonial_button_margin_top_mobile",
+            "type": "range",
+            "label": "Margin Top (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "testimonial_button_margin_top_desktop",
+            "type": "range",
+            "label": "Margin Top (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "testimonial_button_margin_bottom_mobile",
+            "type": "range",
+            "label": "Margin Bottom (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "testimonial_button_margin_bottom_desktop",
+            "type": "range",
+            "label": "Margin Bottom (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Button Styles Hover (Testimonial Button)"
+          },
+          {
+            "id": "testimonial_button_background_color_hover",
+            "type": "color",
+            "label": "Background Color:Hover",
+            "default": "transparent"
+          },
+          {
+            "id": "testimonial_button_color_hover",
+            "type": "color",
+            "label": "Color:Hover",
+            "default": "transparent"
+          },
+          {
+            "id": "testimonial_button_border_color_hover",
+            "type": "color",
+            "label": "Border Color:Hover",
+            "default": "transparent"
+          },
+          {
+            "type": "header",
+            "content": "Ada (Testimonial Button)"
+          },
+          {
+            "id": "testimonial_button_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "button"
+          },
+          {
+            "type": "header",
+            "content": "Testimonial Button Icon"
+          },
+          {
+            "type": "header",
+            "content": "Icon Content (Testimonial Button Icon)"
+          },
+          {
+            "id": "testimonial_button_icon_svg_text",
+            "type": "html",
+            "label": "Svg Text"
+          },
+          {
+            "id": "testimonial_button_icon_url",
+            "type": "text",
+            "label": "Url"
+          },
+          {
+            "type": "header",
+            "content": "Icon Styles (Testimonial Button Icon)"
+          },
+          {
+            "id": "testimonial_button_icon_fill",
+            "type": "color",
+            "label": "Fill",
+            "default": "transparent"
+          },
+          {
+            "id": "testimonial_button_icon_stroke",
+            "type": "color",
+            "label": "Stroke",
+            "default": "transparent"
+          },
+          {
+            "id": "testimonial_button_icon_stroke_width",
+            "type": "range",
+            "label": "Stroke Width",
+            "default": 0,
+            "min": 0,
+            "max": 10,
+            "step": 0.5
+          },
+          {
+            "type": "header",
+            "content": "Ada (Testimonial Button Icon)"
+          },
+          {
+            "id": "testimonial_button_icon_alt",
+            "type": "text",
+            "label": "Alt",
+            "default": "icon"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Social Proof Review"
+      }
+    ]
+  }
+{% endschema %}

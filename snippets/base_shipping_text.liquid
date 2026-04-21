@@ -1,0 +1,21 @@
+{% style %}
+  {% render 'base_shipping_text_css' %}
+{% endstyle %}
+
+<div class="wwai-isolated-block" {{ block.shopify_attributes }}>
+    {%- for block in section.blocks -%}
+        {%- case block.type -%}
+            {%- when 'shipping_text' -%}
+            <div class="shipping_text-{{ block.id }}" {{ block.shopify_attributes }}>
+                {%- render 'main_text',
+                    text: block.settings.shipping_text_content,
+                    text_class: 'shipping_text_block_class',
+                    heading_level: 'div',
+                    element_id: 'shipping_text',
+                    block_type: 'shipping_text',
+                    block_index: forloop.index0
+                -%}
+            </div>
+        {%- endcase -%}
+    {%- endfor -%}
+</div>

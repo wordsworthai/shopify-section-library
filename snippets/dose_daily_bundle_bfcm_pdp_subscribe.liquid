@@ -1,0 +1,131 @@
+<product-purchase-type-selector
+  section_id="shopify-section-{{ section.id }}"
+  product_group="{{ product.handle }}"
+  style="display: contents"
+>
+<product-subscription-frequency-selector 
+  section_id="shopify-section-{{ section.id }}"
+  product_group="{{ product.handle }}"
+  style="display: contents"
+>
+<product-variant-custom-labeled-text-selector
+  section_id="shopify-section-{{ section.id }}"
+  product_group="{{ product.handle }}"
+  style="display: contents;"
+>
+<product-custom-price-selector
+  section_id="shopify-section-{{ section.id }}"
+  product_group="{{ product.handle }}"
+  style="display: contents"
+>
+{% assign subscription_discount = section.settings.subscription_discount  %}
+{% assign one_time_discount = section.settings.one_time_discount %}
+
+{% assign subscription_amount = product.price | times: subscription_discount | divided_by: 100 %}
+
+{% assign discount_amount = product.price | times: one_time_discount | divided_by: 100 %}
+
+{%- if subscription_discount > 0 -%}
+  {% assign final_subscription_price = product.price | minus: subscription_amount %}
+{%- else -%}
+  {% assign final_subscription_price = product.price %}
+{%- endif -%}
+
+{%- if one_time_discount > 0 -%}
+  {% assign final_price = product.price | minus: discount_amount %}
+{%- else -%}
+  {% assign final_price = product.price %}
+{%- endif -%}
+
+<div class="main_pdp_subscription" {{ block.shopify_attributes }}>
+  <div class="main_pdp_subscription_item">
+    <input 
+      type="radio" id="multi_value-{{ section.id }}" name="purchaseType-{{ section.id }}" 
+      checked
+      data-wwai-purchase-type-option="subscription"
+    >
+    <label for="multi_value-{{ section.id }}" class="label_text_text_class_custom multi_times">
+      <div class="subscribe_title_wrapper">
+        <div class="subscribe_heading_wrapper">
+          <span class="subscribe_heading_text_{{ block.id }}_block"><p>Subscribe & Save</p></span>  
+          <span class="subscribe_save_text_{{ block.id }}_block"><p>Save {{ subscription_discount | append: '%' }}</p></span>  
+        </div>
+        <div class="subscribe_price_wrapper">
+          <span class="main_pdp_price">
+            <div data-wwai-price-before-wrapper>
+              <span class="subscribe_price_sel_text_{{ block.id }}_block main_pdp_price_sel"
+                data-wwai-product-before-price
+                data-wwai-product-price-label="subscription" 
+              >
+                {%- if subscription_discount > 0 -%}
+                  {{- product.price | money -}}
+                {%- endif -%}
+              </span>
+            </div>
+            <div data-wwai-price-after-wrapper>
+              <span class="subscribe_price_main_text_{{ block.id }}_block main_pdp_price_main"
+                data-wwai-product-after-price
+                data-wwai-product-price-label="subscription" 
+              >
+                {{- final_subscription_price | money -}}
+              </span>
+            </div>
+          </span>
+          <span class="subscribe_per_dose_text_{{ block.id }}_block subscribe_per_dose_text"
+            data-wwai-variant-custom-label-text
+            data-wwai-variant-custom-label-value="subscription"
+          >($2 per Dose shot)</span>
+        </div>
+      </div>
+      <div class="pdp_main_selling_select">
+        <div class="pdp_main_selling_select_label">Delivery every</div>
+        <select class="pdp_main_selling_plan" name="selling_plan_liver" data-wwai-subscription-frequency-select>
+          <option value="3166109937">24 Days</option>
+          <option value="3166109935">45 Days</option>
+          <option value="3166109933">60 Days</option>
+        </select>
+      </div>
+      {% if block.settings.label_text_text_content != blank %}
+        <div class="label_text_text_class_{{ block.id }}_block">{{ block.settings.label_text_text_content }}</div>
+      {% endif %}
+      <span select_over> </span>
+    </label>
+  </div>
+  <div class="main_pdp_subscription_item">
+    <input type="radio" id="single_value-{{ section.id }}" name="purchaseType-{{ section.id }}" 
+      data-wwai-purchase-type-option="onetime"
+    >
+    <label for="single_value-{{ section.id }}" class="label_text_text_class_custom">
+      <div class="subscribe_title_wrapper one_time">
+        <span class="subscribe_heading_text_{{ block.id }}_block"><p>One-time purchase:&nbsp;</p></span>
+        <span class="main_pdp_price">
+          <div data-wwai-price-before-wrapper>
+            <span class="subscribe_price_sel_text_{{ block.id }}_block main_pdp_price_sel" 
+              data-wwai-product-before-price
+              data-wwai-product-price-label="one_time">
+              {%- if one_time_discount > 0 -%}
+                {{- product.price | money -}}
+              {%- endif -%}
+            </span>
+          </div>
+          <div data-wwai-price-after-wrapper>
+            <span class="subscribe_price_main_text_{{ block.id }}_block main_pdp_price_main"
+              data-wwai-product-after-price
+              data-wwai-product-price-label="one_time" 
+            >
+              {{- final_price | money -}}
+            </span>
+          </div>
+        </span>
+        <span class="subscribe_per_dose_text_{{ block.id }}_block subscribe_per_dose_text"
+          data-wwai-variant-custom-label-text
+          data-wwai-variant-custom-label-value="one_time"
+        >($2.83 per Dose shot)</span>
+      </div>
+    </label>
+  </div>
+</div>
+</product-custom-price-selector>
+</product-variant-custom-labeled-text-selector>
+</product-subscription-frequency-selector>
+</product-purchase-type-selector>

@@ -1,0 +1,25 @@
+{% style %}
+  {% render 'base_badge_pdp_css' %}
+{% endstyle %}
+
+<div class="wwai-isolated-block base_badge_outer_container">
+    {%- for block in section.blocks -%}
+        {%- case block.type -%}
+            {%- when 'badge_text' -%}
+                {% if block.settings.badge_text_content != blank %}
+                    <div class="badge_text-{{ block.id }}" {{ block.shopify_attributes }}>
+                        <div class="badge_pdp_container_block_class">
+                        {%- render 'main_text',
+                            text: block.settings.badge_text_content,
+                            text_class: 'badge_text_pdp_text_block_class',
+                            heading_level: 'div',
+                            element_id: 'badge_text',
+                            block_type: 'badge_text',
+                            block_index: forloop.index0
+                        -%}
+                        </div>
+                    </div>
+                {% endif %}
+        {%- endcase -%}
+    {%- endfor -%}
+</div>

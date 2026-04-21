@@ -1,0 +1,45 @@
+<!-- WWAI_PRODUCT_CONNECTOR: Start -->
+{% if all_products != blank %}
+   
+
+
+  {%- assign product_mapping_str = "
+    dart-pomade-stick:dart-pomade-stick:dart-pomade-stick,
+    outer-space-flexible-hairspray:outer-space-flexible-hairspray:outer-space-flexible-hairspray,
+    television-perfect-hair-shampoo-conditioner-set:television-perfect-hair-shampoo-conditioner-set:television-perfect-hair-shampoo-conditioner-set,
+    zig-zag-root-teasing-texture-spray:zig-zag-root-teasing-texture-spray:zig-zag-root-teasing-texture-spray,
+    dallas-thickening-spray:dallas-thickening-spray:dallas-thickening-spray,
+    dallas-biotin-thickening-conditioner:dallas-biotin-thickening-conditioner:dallas-biotin-thickening-conditioner,
+    badlands-dry-shampoo-paste-wwai:badlands-dry-shampoo-paste-wwai:badlands-dry-shampoo-paste-wwai,
+    candy-stripe-detangling-spray-wwai:candy-stripe-detangling-spray-wwai:candy-stripe-detangling-spray-wwai
+  " -%}
+    
+    
+      
+        
+  
+    {% render 'liquid_static_product_connection_json',
+      product_mapping_str: product_mapping_str,
+      use_mock_subscription: true
+    %}
+  
+    <script src="{{ 'pdp_connect_boilerplate_randco.js' | asset_url }}" defer></script>  
+
+    <script src="{{ 'functionality-generator.js' | asset_url }}" defer></script>
+  {% endif %}
+  <!-- WWAI_PRODUCT_CONNECTOR: End -->
+  
+  {% schema %}
+  {
+    "name": "Empty Section",
+    "class": "empty-section",
+    "settings": [],
+    "blocks": [],
+    "presets": [
+      {
+        "name": "Default",
+        "category": "Custom"
+      }
+    ]
+  }
+{% endschema %}

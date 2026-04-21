@@ -1,0 +1,995 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+{% style %}
+  {% render 'section_04sep_other_banner_96b5_css', section: section %}
+{% endstyle %}
+
+{{ 'wwai-video-player.css' | asset_url | stylesheet_tag }}
+
+<div class="wwai-isolated-section">
+  <section class="section-{{ section.id }}">
+    <div class="outer_container_section_class {% if section.settings.outer_container_full_width_layout %} wwai-w-full{% else %} wwai-page-width{% endif %} wwai-mx-auto">
+      <div class="flex flex-col md:flex-row items-center justify-center gap-7.5 md:gap-18.5 px-9 pt-7 pb-9 md:py-12.75 md:px-30.5">
+        <div>
+          {% assign text_class_var = 'section_heading_section_class mb-1 md:mb-2' %}
+          {%- render 'main_text',
+            text: section.settings.section_heading_text_content,
+            text_class: text_class_var,
+            heading_level: section.settings.section_heading_heading_level,
+            element_id: 'section_heading',
+            block_type: 'wwai_base_settings',
+            block_index: -1
+          -%}
+          {%- render 'main_text',
+            text: section.settings.intro_paragraph_text_content,
+            text_class: 'intro_paragraph_section_class',
+            heading_level: section.settings.intro_paragraph_heading_level,
+            element_id: 'intro_paragraph',
+            block_type: 'wwai_base_settings',
+            block_index: -1
+          -%}
+        </div>
+
+        <div class="w-full md:min-w-155">
+          {% case section.settings.show_image_or_video %}
+            {% when 'image' %}
+              {% assign class_var = 'ingredients_bottle_image_section_class w-full' %}
+              {%- render 'main_image',
+                desktop_src: section.settings.ingredients_bottle_image_src_desktop,
+                mobile_src: section.settings.ingredients_bottle_image_src_mobile,
+                class: class_var,
+                alt: section.settings.ingredients_bottle_image_alt,
+                loading: section.settings.ingredients_bottle_image_lazy_loading,
+                fetchpriority: section.settings.ingredients_bottle_image_fetch_priority,
+                desktopSize: '50vw',
+                mobileSize: '50vw',
+                decoding: 'async',
+                element_id: 'ingredients_bottle_image',
+                block_type: 'wwai_base_settings',
+                block_index: -1
+              -%}
+            {% when 'video' %}
+              {% assign id_var = 'dummy_ingredients_video' | append: '-' | append: section.id %}
+              {%- render 'main_video',
+                video: section.settings.dummy_ingredients_video_src_desktop,
+                mobile_video: section.settings.dummy_ingredients_video_src_mobile,
+                poster: section.settings.dummy_ingredients_video_poster_desktop,
+                mobile_poster: section.settings.dummy_ingredients_video_poster_mobile,
+                click: section.settings.dummy_ingredients_video_default_click,
+                autoplay: section.settings.dummy_ingredients_video_autoplay,
+                loop: section.settings.dummy_ingredients_video_default_loop,
+                mute: section.settings.dummy_ingredients_video_default_mute,
+                controls: section.settings.dummy_ingredients_video_show_controls,
+                vid_class: 'dummy_ingredients_video_section_class',
+                aria_label: section.settings.dummy_ingredients_video_aria_label,
+                preload: 'metadata',
+                id: id_var,
+                element_id: 'dummy_ingredients_video',
+                block_type: 'wwai_base_settings',
+                block_index: -1
+              -%}
+          {% endcase %}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="{{ 'wwai-video-player.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Other Banner_96b5",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Outer Container"
+    },
+    {
+      "type": "header",
+      "content": "Outer Container Styles (Outer Container)"
+    },
+    {
+      "id": "outer_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "outer_container_max_width_mobile",
+      "type": "text",
+      "label": "Max Width (Mobile)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_container_max_width_desktop",
+      "type": "text",
+      "label": "Max Width (Desktop)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_container_full_width_layout",
+      "type": "checkbox",
+      "label": "Full Width Layout",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section Heading"
+    },
+    {
+      "type": "header",
+      "content": "Text Content (Section Heading)"
+    },
+    {
+      "id": "section_heading_text_content",
+      "type": "richtext",
+      "label": "Text Content",
+      "default": "<p></p>"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Section Heading)"
+    },
+    {
+      "id": "section_heading_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "Arial|400",
+      "options": [
+        {
+          "value": "Roboto|400",
+          "label": "Roboto 400"
+        },
+        {
+          "value": "Roboto|700",
+          "label": "Roboto 700"
+        },
+        {
+          "value": "Arial|400",
+          "label": "Arial 400"
+        },
+        {
+          "value": "Maison Neue|400",
+          "label": "Maison Neue 400"
+        },
+        {
+          "value": "Maison Neue|700",
+          "label": "Maison Neue 700"
+        },
+        {
+          "value": "Georgia|400",
+          "label": "Georgia 400"
+        },
+        {
+          "value": "Georgia|700",
+          "label": "Georgia 700"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "section_heading_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Section Heading)"
+    },
+    {
+      "id": "section_heading_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_color",
+      "type": "color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "id": "section_heading_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "section_heading_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "section_heading_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Ada (Section Heading)"
+    },
+    {
+      "id": "section_heading_heading_level",
+      "type": "select",
+      "label": "Heading Level",
+      "default": "div",
+      "options": [
+        {
+          "value": "div",
+          "label": "Div"
+        },
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "p",
+          "label": "P"
+        },
+        {
+          "value": "span",
+          "label": "Span"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Intro Paragraph"
+    },
+    {
+      "type": "header",
+      "content": "Text Content (Intro Paragraph)"
+    },
+    {
+      "id": "intro_paragraph_text_content",
+      "type": "richtext",
+      "label": "Text Content",
+      "default": "<p></p>"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Intro Paragraph)"
+    },
+    {
+      "id": "intro_paragraph_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "Arial|400",
+      "options": [
+        {
+          "value": "Roboto|400",
+          "label": "Roboto 400"
+        },
+        {
+          "value": "Roboto|700",
+          "label": "Roboto 700"
+        },
+        {
+          "value": "Arial|400",
+          "label": "Arial 400"
+        },
+        {
+          "value": "Maison Neue|400",
+          "label": "Maison Neue 400"
+        },
+        {
+          "value": "Maison Neue|700",
+          "label": "Maison Neue 700"
+        },
+        {
+          "value": "Georgia|400",
+          "label": "Georgia 400"
+        },
+        {
+          "value": "Georgia|700",
+          "label": "Georgia 700"
+        }
+      ]
+    },
+    {
+      "id": "intro_paragraph_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "intro_paragraph_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Intro Paragraph)"
+    },
+    {
+      "id": "intro_paragraph_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "intro_paragraph_color",
+      "type": "color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "id": "intro_paragraph_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "intro_paragraph_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "intro_paragraph_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "intro_paragraph_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "intro_paragraph_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Ada (Intro Paragraph)"
+    },
+    {
+      "id": "intro_paragraph_heading_level",
+      "type": "select",
+      "label": "Heading Level",
+      "default": "div",
+      "options": [
+        {
+          "value": "div",
+          "label": "Div"
+        },
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "p",
+          "label": "P"
+        },
+        {
+          "value": "span",
+          "label": "Span"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Show Image Or Video"
+    },
+    {
+      "type": "select",
+      "id": "show_image_or_video",
+      "label": "switch_between_elements",
+      "options": [
+        {
+          "value": "image",
+          "label": "Image"
+        },
+        {
+          "value": "video",
+          "label": "Video"
+        }
+      ],
+      "default": "image"
+    },
+    {
+      "type": "header",
+      "content": "Ingredients Bottle Image"
+    },
+    {
+      "type": "header",
+      "content": "Image Content (Ingredients Bottle Image)"
+    },
+    {
+      "id": "ingredients_bottle_image_src_mobile",
+      "type": "image_picker",
+      "label": "Src (Mobile)"
+    },
+    {
+      "id": "ingredients_bottle_image_src_desktop",
+      "type": "image_picker",
+      "label": "Src (Desktop)"
+    },
+    {
+      "id": "ingredients_bottle_image_lazy_loading",
+      "type": "select",
+      "label": "Lazy Loading",
+      "default": "lazy",
+      "options": [
+        {
+          "value": "lazy",
+          "label": "Lazy"
+        },
+        {
+          "value": "eager",
+          "label": "Eager"
+        }
+      ]
+    },
+    {
+      "id": "ingredients_bottle_image_fetch_priority",
+      "type": "select",
+      "label": "Fetch Priority",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Auto"
+        },
+        {
+          "value": "high",
+          "label": "High"
+        },
+        {
+          "value": "low",
+          "label": "Low"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Image Size (Ingredients Bottle Image)"
+    },
+    {
+      "id": "ingredients_bottle_image_aspect_ratio_mobile",
+      "type": "text",
+      "label": "Aspect Ratio (Mobile)",
+      "default": "auto"
+    },
+    {
+      "id": "ingredients_bottle_image_aspect_ratio_desktop",
+      "type": "text",
+      "label": "Aspect Ratio (Desktop)",
+      "default": "auto"
+    },
+    {
+      "id": "ingredients_bottle_image_object_fit_mobile",
+      "type": "select",
+      "label": "Object Fit (Mobile)",
+      "default": "NA",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        },
+        {
+          "value": "NA",
+          "label": "Na"
+        }
+      ]
+    },
+    {
+      "id": "ingredients_bottle_image_object_fit_desktop",
+      "type": "select",
+      "label": "Object Fit (Desktop)",
+      "default": "NA",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        },
+        {
+          "value": "NA",
+          "label": "Na"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Image Styles (Ingredients Bottle Image)"
+    },
+    {
+      "id": "ingredients_bottle_image_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "ingredients_bottle_image_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": 0,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "id": "ingredients_bottle_image_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "id": "ingredients_bottle_image_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Padding And Margin (Ingredients Bottle Image)"
+    },
+    {
+      "id": "ingredients_bottle_image_margin_top",
+      "type": "range",
+      "label": "Margin Top",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "ingredients_bottle_image_margin_bottom",
+      "type": "range",
+      "label": "Margin Bottom",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "ingredients_bottle_image_margin_left",
+      "type": "range",
+      "label": "Margin Left",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "ingredients_bottle_image_margin_right",
+      "type": "range",
+      "label": "Margin Right",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Ada (Ingredients Bottle Image)"
+    },
+    {
+      "id": "ingredients_bottle_image_alt",
+      "type": "text",
+      "label": "Alt",
+      "default": "brand image"
+    },
+    {
+      "type": "header",
+      "content": "Dummy Ingredients Video"
+    },
+    {
+      "type": "header",
+      "content": "Video Content (Dummy Ingredients Video)"
+    },
+    {
+      "id": "dummy_ingredients_video_src_desktop",
+      "type": "video",
+      "label": "Src Desktop"
+    },
+    {
+      "id": "dummy_ingredients_video_src_mobile",
+      "type": "video",
+      "label": "Src Mobile"
+    },
+    {
+      "id": "dummy_ingredients_video_poster_desktop",
+      "type": "image_picker",
+      "label": "Poster Desktop"
+    },
+    {
+      "id": "dummy_ingredients_video_poster_mobile",
+      "type": "image_picker",
+      "label": "Poster Mobile"
+    },
+    {
+      "type": "header",
+      "content": "Video Size (Dummy Ingredients Video)"
+    },
+    {
+      "id": "dummy_ingredients_video_aspect_ratio_mobile",
+      "type": "text",
+      "label": "Aspect Ratio (Mobile)",
+      "default": "auto"
+    },
+    {
+      "id": "dummy_ingredients_video_aspect_ratio_desktop",
+      "type": "text",
+      "label": "Aspect Ratio (Desktop)",
+      "default": "auto"
+    },
+    {
+      "type": "header",
+      "content": "Video Controls (Dummy Ingredients Video)"
+    },
+    {
+      "id": "dummy_ingredients_video_autoplay",
+      "type": "checkbox",
+      "label": "Autoplay",
+      "default": true
+    },
+    {
+      "id": "dummy_ingredients_video_show_controls",
+      "type": "checkbox",
+      "label": "Show Controls",
+      "default": true
+    },
+    {
+      "id": "dummy_ingredients_video_default_mute",
+      "type": "checkbox",
+      "label": "Default Mute",
+      "default": true
+    },
+    {
+      "id": "dummy_ingredients_video_default_loop",
+      "type": "checkbox",
+      "label": "Default Loop",
+      "default": true
+    },
+    {
+      "id": "dummy_ingredients_video_default_click",
+      "type": "checkbox",
+      "label": "Default Click",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Video Styles (Dummy Ingredients Video)"
+    },
+    {
+      "id": "dummy_ingredients_video_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        }
+      ]
+    },
+    {
+      "id": "dummy_ingredients_video_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "dummy_ingredients_video_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": 0,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "id": "dummy_ingredients_video_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Padding And Margin (Dummy Ingredients Video)"
+    },
+    {
+      "id": "dummy_ingredients_video_margin_top",
+      "type": "range",
+      "label": "Margin Top",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "dummy_ingredients_video_margin_bottom",
+      "type": "range",
+      "label": "Margin Bottom",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "dummy_ingredients_video_margin_left",
+      "type": "range",
+      "label": "Margin Left",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "dummy_ingredients_video_margin_right",
+      "type": "range",
+      "label": "Margin Right",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Ada (Dummy Ingredients Video)"
+    },
+    {
+      "id": "dummy_ingredients_video_aria_label",
+      "type": "text",
+      "label": "Aria Label",
+      "default": "video"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Other Banner_96b5"
+    }
+  ]
+}
+{% endschema %}

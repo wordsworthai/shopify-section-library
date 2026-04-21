@@ -1,0 +1,381 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+{% style %}
+  {% render 'section_28sep_ribbon_65fa_css', section: section %}
+{% endstyle %}
+
+{% style %} 
+  .section-{{ section.id }} .promo_text_link_anchor_section_class > * {
+    text-decoration: underline;
+  }
+{% endstyle %} 
+
+<div class="wwai-isolated-section">
+  <section class="section-{{ section.id }}">
+    <div class="outer_container_section_class {% if section.settings.outer_container_full_width_layout %} wwai-w-full{% else %} wwai-page-width{% endif %} wwai-mx-auto">
+      <div class="px-[20px] pt-[60px] pb-[20px] md:px-[120px] ">
+        <div class="promo_container_section_class px-[35px] py-[25px] max-w-[700px] mx-auto "
+          data-wwai-element-id="promo_container"
+          data-wwai-block-type="wwai_base_settings"
+          data-wwai-block-index="-1"
+        >
+          {% assign text_class_var = 'promo_text_link_anchor_section_class' %}
+          {%- render 'main_link',
+            text: section.settings.promo_text_link_anchor_text_content,
+            url: section.settings.promo_text_link_anchor_href,
+            underline: section.settings.promo_text_link_anchor_underline,
+            link_class: text_class_var,
+            aria_label: section.settings.promo_text_link_anchor_aria_label,
+            element_id: 'promo_text_link_anchor',
+            block_type: 'wwai_base_settings',
+            block_index: -1
+          -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Ribbon_65fa",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Outer Container"
+    },
+    {
+      "type": "header",
+      "content": "Outer Container Styles (Outer Container)"
+    },
+    {
+      "id": "outer_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "outer_container_max_width_mobile",
+      "type": "text",
+      "label": "Max Width (Mobile)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_container_max_width_desktop",
+      "type": "text",
+      "label": "Max Width (Desktop)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_container_full_width_layout",
+      "type": "checkbox",
+      "label": "Full Width Layout",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Promo Container"
+    },
+    {
+      "type": "header",
+      "content": "Container Styles (Promo Container)"
+    },
+    {
+      "id": "promo_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "promo_container_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "id": "promo_container_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "dashed",
+          "label": "Dashed"
+        },
+        {
+          "value": "dotted",
+          "label": "Dotted"
+        },
+        {
+          "value": "double",
+          "label": "Double"
+        }
+      ]
+    },
+    {
+      "id": "promo_container_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "promo_container_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": -1,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Promo Text Link Anchor"
+    },
+    {
+      "type": "header",
+      "content": "Link Content (Promo Text Link Anchor)"
+    },
+    {
+      "id": "promo_text_link_anchor_href",
+      "type": "url",
+      "label": "Href"
+    },
+    {
+      "id": "promo_text_link_anchor_text_content",
+      "type": "richtext",
+      "label": "Text Content",
+      "default": "<p>Click Here</p>"
+    },
+    {
+      "type": "header",
+      "content": "Link Styles (Promo Text Link Anchor)"
+    },
+    {
+      "id": "promo_text_link_anchor_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "promo_text_link_anchor_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "promo_text_link_anchor_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "promo_text_link_anchor_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "promo_text_link_anchor_color",
+      "type": "color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "id": "promo_text_link_anchor_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "promo_text_link_anchor_underline",
+      "type": "select",
+      "label": "Underline",
+      "default": "hover",
+      "options": [
+        {
+          "value": "false",
+          "label": "False"
+        },
+        {
+          "value": "true",
+          "label": "True"
+        },
+        {
+          "value": "hover",
+          "label": "Hover"
+        }
+      ]
+    },
+    {
+      "id": "promo_text_link_anchor_underline_color",
+      "type": "color",
+      "label": "Underline Color",
+      "default": "#000000"
+    },
+    {
+      "id": "promo_text_link_anchor_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Link Content Styles (Promo Text Link Anchor)"
+    },
+    {
+      "id": "promo_text_link_anchor_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "promo_text_link_anchor_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "promo_text_link_anchor_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "Arial|400",
+      "options": [
+        {
+          "value": "Roboto|400",
+          "label": "Roboto 400"
+        },
+        {
+          "value": "Roboto|700",
+          "label": "Roboto 700"
+        },
+        {
+          "value": "Arial|400",
+          "label": "Arial 400"
+        },
+        {
+          "value": "Georgia|400",
+          "label": "Georgia 400"
+        },
+        {
+          "value": "Georgia|700",
+          "label": "Georgia 700"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Link Styles Hover (Promo Text Link Anchor)"
+    },
+    {
+      "id": "promo_text_link_anchor_color_hover",
+      "type": "color",
+      "label": "Color:Hover",
+      "default": "transparent"
+    },
+    {
+      "type": "header",
+      "content": "Ada (Promo Text Link Anchor)"
+    },
+    {
+      "id": "promo_text_link_anchor_aria_label",
+      "type": "text",
+      "label": "Aria Label",
+      "default": "link"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Ribbon_65fa"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,50 @@
+{% for block in section.blocks %}
+    {% if block.type == 'variant_product_selector' %}
+
+        .section-{{ section.id }} .variant_product_selector-{{ block.id }} .container_block_class {
+            display: inline-block;
+            transition: 0.3s ease;
+            outline-offset: 3px;
+
+        }
+
+        .section-{{ section.id }} .variant_product_selector-{{ block.id }} input[type="radio"]:checked + input + .container_block_class {
+
+            {% if block.settings.container_block_border_width != -1.0 %}
+                border-width: {{ block.settings.container_block_border_width }}px;
+            {% endif %}
+            
+            {% if block.settings.container_block_border_style != "none" %}
+                border-style: {{ block.settings.container_block_border_style }};
+            {% endif %}
+            
+            {% if block.settings.container_block_border_color != "transparent" %}
+                border-color: {{ block.settings.container_block_border_color }};
+            {% endif %}
+            
+        }
+
+        .section-{{ section.id }} .variant_product_selector-{{ block.id }} .container_block_class {
+            background: var(--color);
+            
+            {% if block.settings.container_block_border_radius != -1.0 %}
+                border-radius: {{ block.settings.container_block_border_radius }}px;
+            {% endif %}
+        }
+
+        .section-{{ section.id }} .variant_product_selector-{{ block.id }} .container_block_class {
+            width: {{ block.settings.container_width_mobile }}px;
+            height: {{ block.settings.container_height_mobile }}px;
+        }
+
+        @media (min-width: 769px) {
+            .section-{{ section.id }} .variant_product_selector-{{ block.id }} .container_block_class {
+                width: {{ block.settings.container_width_desktop }}px;
+                height: {{ block.settings.container_height_desktop }}px;
+            }
+        }
+
+
+    {% endif %}
+{% endfor %}
+

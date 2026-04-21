@@ -1,0 +1,21 @@
+{% style %}
+  {% render 'base_static_text_css' %}
+{% endstyle %}
+
+<div class="wwai-isolated-block" {{ block.shopify_attributes }}>
+    {%- for block in section.blocks -%}
+        {%- case block.type -%}
+            {%- when 'static_text' -%}
+            <div class="static_text-{{ block.id }}" {{ block.shopify_attributes }}>
+                {%- render 'main_text',
+                    text: block.settings.static_text_content,
+                    text_class: 'static_text_block_class',
+                    heading_level: 'div',
+                    element_id: 'static_text',
+                    block_type: 'static_text',
+                    block_index: forloop.index0
+                -%}
+            </div>
+        {%- endcase -%}
+    {%- endfor -%}
+</div>

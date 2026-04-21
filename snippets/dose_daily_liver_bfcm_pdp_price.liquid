@@ -1,0 +1,35 @@
+<product-custom-price-selector
+  section_id="shopify-section-{{ section.id }}"
+  product_group="dose_liver_product_group"
+  style="display: contents"
+>
+{% assign subscription_discount = section.settings.subscription_discount %}
+{% assign discount_amount = product.price | times: subscription_discount | divided_by: 100 %}
+{%- if subscription_discount > 0 -%}
+  {% assign final_price = product.price | minus: discount_amount %}
+{%- else -%}
+  {% assign final_price = product.price %}
+{%- endif -%}
+<div class="product_price_container" {{ block.shopify_attributes }}>
+  <div class="product_price_wrap">
+    <div class="compare_at_price_text_class_{{ block.id }}_block" data-wwai-price-before-wrapper>
+      <p 
+        data-wwai-product-before-price
+        data-wwai-product-price-label="subscription" >
+        {%- if subscription_discount > 0 -%}
+          {{- product.price | money -}}
+        {%- endif -%}
+      </p>
+    </div>
+    <div class="price_text_class_{{ block.id }}_block" data-wwai-price-after-wrapper>
+      <p
+        data-wwai-product-after-price
+        data-wwai-product-price-label="subscription"
+      >{{- final_price | money -}}</p>
+    </div>
+  </div>
+  {%- if block.settings.price_below_text_text_content != blank -%}
+    <div class="price_below_text_class_{{ block.id }}_block">{{- block.settings.price_below_text_text_content -}}</div>
+  {%- endif -%}
+</div>
+</product-custom-price-selector>

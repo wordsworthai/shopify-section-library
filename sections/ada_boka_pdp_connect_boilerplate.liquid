@@ -1,0 +1,36 @@
+<!-- WWAI_PRODUCT_CONNECTOR: Start -->
+{% if all_products != blank %}
+   
+  {%- assign product_mapping_str = "
+    ela-mint-toothpaste:ela-mint-toothpaste:ela-mint-toothpaste,
+    refresh-mint-whitening-toothpaste:refresh-mint-whitening-toothpaste:refresh-mint-whitening-toothpaste,
+    brightboost-whitening-powder:brightboost-whitening-powder:brightboost-whitening-powder,
+    nano-n-ha-toothpaste-whitening-3-pack:nano-n-ha-toothpaste-whitening-3-pack:nano-n-ha-toothpaste-whitening-3-pack,
+    nano-n-ha-toothpaste-family-3-pack:nano-n-ha-toothpaste-family-3-pack:nano-n-ha-toothpaste-family-3-pack
+  " -%}
+    
+    {% render 'liquid_static_product_connection_json',
+      product_mapping_str: product_mapping_str,
+      use_mock_subscription: true
+    %}
+    
+    <script src="{{ 'ada_boka_pdp_connect_boilerplate.js' | asset_url }}" defer></script>  
+
+    <script src="{{ 'functionality-generator.js' | asset_url }}" defer></script>
+{% endif %}
+<!-- WWAI_PRODUCT_CONNECTOR: End -->
+  
+{% schema %}
+  {
+    "name": "Boka Connect Boilerplate",
+    "class": "boka-connect-boilerplate",
+    "settings": [],
+    "blocks": [],
+    "presets": [
+      {
+        "name": "Boka Connect Boilerplate",
+        "category": "Custom"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,80 @@
+
+
+{% for block in section.blocks %}
+    {% if block.type == 'color' %}
+        <div class="main_color_container" {{ block.shopify_attributes }}>
+            {%- if block.settings.pdp_color_title_text != blank -%}
+                <div class="main_color_label">{{ block.settings.pdp_color_title_text }} <span> </span></div>
+            {%- endif -%}
+
+             <form autocomplete="off">
+              <product-variant-selector
+                section_id="shopify-section-{{ section.id }}"
+                product_group="{% if product_group != blank %}{{ product_group }}{% else %}{{ product.handle }}{% endif %}"
+                product-helper-handle="{{ product.handle }}"
+                wwai-scope="pdp"
+                style="display: contents"
+              >
+                <div class="main_color_wrap">
+                  {%- for i in (1..4) -%}
+                    <!-- Name of the variant or color. -->
+                    {% assign name = 'pdp_color_name_' | append: i %}
+                    {% assign name = block.settings[name] %}
+                    <!-- The corresponding color to show. -->
+                    {% assign color = 'pdp_color_' | append: i %}
+                    {% assign color = block.settings[color] %}
+                    
+                    <label for="option-{{ color }}-{{ i }}" class="color_option">
+                      <input 
+                        type="radio" 
+                        class="hidden"
+                        name="color_select" 
+                        value="{{ name }}" 
+                        data-color="{{ color }}" 
+                        data-wwai-product-variant-option-type="product"
+                        data-wwai-product-label="{{ name }}"
+                        data-wwai-product-variant-label=""
+                        {% if forloop.first %}checked{% endif %}
+                      >
+                      <input
+                        id="option-{{ color }}-{{ i }}"
+                        type="radio"
+                        class="hidden"
+                        name="variant-{{ section.id }}_{{ block.id }}_{{ name }}"
+                        value="__wwai_first__"
+                        data-wwai-product-variant-option-type="product_variant"
+                        data-wwai-product-label="{{ name }}"
+                        data-wwai-product-variant-label-key="default"
+                        data-wwai-product-variant-label="__wwai_first__"
+                        data-wwai-product-variant-label-level="option1"
+                        style="display: none"
+                        {% if forloop.first %}checked{% endif %}
+                      >
+                      <span class="color_circle" style="--color: {{ color }};"></span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+                </product-variant-selector>
+             </form>       
+        </div>
+
+
+{% endif %}
+{% endfor %}
+<style>
+  .color_circle {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--color);
+      transition: 0.3s ease;
+  }
+  .color_option input[type="radio"]:checked + input + .color_circle {
+      outline: var(--color) solid 2px;
+      outline-offset: 3px;
+      width: 24px;
+      height: 24px;
+      margin: 4px;
+  }
+</style>

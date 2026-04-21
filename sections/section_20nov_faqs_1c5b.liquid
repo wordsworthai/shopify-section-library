@@ -1,0 +1,1444 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'section_20nov_faqs_1c5b_css', section: section %}
+{% endstyle %}
+
+{% style %}
+    .section-{{ section.id }} details summary {
+      list-style: none;
+    }
+    .section-{{ section.id }} details summary::-webkit-details-marker,
+    .section-{{ section.id }} details[open] .accordion_icon_expand_section_class,
+    .section-{{ section.id }} details .accordion_icon_close_section_class {
+      display: none;
+    }
+    .section-{{ section.id }} details .accordion_icon_expand_section_class,
+    .section-{{ section.id }} details[open] .accordion_icon_close_section_class {
+      display: block;
+    }
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+    <section class="section-{{ section.id }}">
+        <div class="outer_container_section_class {% if section.settings.outer_container_full_width_layout %} wwai-w-full{% else %} wwai-page-width{% endif %} wwai-mx-auto">
+            <div class="flex flex-col justify-center items-center gap-[24px] md:gap-[48px] p-[24px] md:p-[64px] md:max-w-[750px] md:mx-auto">
+                <div class="flex flex-col gap-[24px] md:gap-[48px] w-full">
+                    {% assign class_var = 'section_heading_top_section_class' %}
+                    {%- render 'main_text',
+                        text: section.settings.section_heading_top_text_content,
+                        text_class: class_var,
+                        heading_level: section.settings.section_heading_top_heading_level,
+                        element_id: 'section_heading_top',
+                        block_type: 'wwai_base_settings',
+                        block_index: -1
+                    -%}         
+    
+                    <div class="flex flex-col w-full gap-[12px]">
+                        {%- for block in section.blocks -%}
+                            {%- case block.type -%}
+                                {%- when 'faq_block' -%}
+                                    {% if block.settings.accordion_block_container_position == 'block_1' %}
+                                        <details class="faq_block-{{ block.id }}" {{ block.shopify_attributes }} {{ block.shopify_attributes }} {% if forloop.first %} open {% endif %}>
+                                            <summary class="accordion_block_container_section_class accordion_block_container_faq_block_block_class flex items-center justify-between p-[12px]"
+                                                data-wwai-element-id="accordion_block_container"
+                                                data-wwai-block-type="faq_block"
+                                                data-wwai-block-index={{ forloop.index0 }}
+                                            >
+                                                {% assign class_var = 'faq_question_text_section_class faq_question_text_faq_block_block_class' %}
+                                                {%- render 'main_text',
+                                                    text: block.settings.faq_question_text_text_content,
+                                                    text_class: class_var,
+                                                    heading_level: block.settings.faq_question_text_heading_level,
+                                                    element_id: 'faq_question_text',
+                                                    block_type: 'faq_block',
+                                                    block_index: forloop.index0
+                                                -%}
+                                                <div class="flex-shrink-0">
+                                                    {% assign class_var = 'accordion_icon_expand_section_class' %}
+                                                    {%- render 'main_icon',
+                                                        icon_svg_text: section.settings.accordion_icon_expand_svg_text,
+                                                        icon_url: section.settings.accordion_icon_expand_url,
+                                                        icon_width: section.settings.accordion_icon_expand_width_mobile,
+                                                        icon_height: section.settings.accordion_icon_expand_height_mobile,
+                                                        icon_class: class_var,
+                                                        aria_label: section.settings.accordion_icon_expand_alt,
+                                                        loading: 'lazy',
+                                                        element_id: 'accordion_icon_expand',
+                                                        block_type: 'wwai_base_settings',
+                                                        block_index: -1
+                                                    -%}
+                                                    {% assign class_var = 'accordion_icon_close_section_class' %}
+                                                    {%- render 'main_icon',
+                                                        icon_svg_text: section.settings.accordion_icon_close_svg_text,
+                                                        icon_url: section.settings.accordion_icon_close_url,
+                                                        icon_width: section.settings.accordion_icon_close_width_mobile,
+                                                        icon_height: section.settings.accordion_icon_close_height_mobile,
+                                                        icon_class: class_var,
+                                                        aria_label: section.settings.accordion_icon_close_alt,
+                                                        loading: 'lazy',
+                                                        element_id: 'accordion_icon_close',
+                                                        block_type: 'wwai_base_settings',
+                                                        block_index: -1
+                                                    -%}
+                                                </div>
+                                            </summary>
+                                            
+                                            <div class="p-[12px]">
+                                                {% assign class_var = 'faq_answer_text_section_class faq_answer_text_faq_block_block_class' %}
+                                                {%- render 'main_text',
+                                                    text: block.settings.faq_answer_text_text_content,
+                                                    text_class: class_var,
+                                                    heading_level: block.settings.faq_answer_text_heading_level,
+                                                    element_id: 'faq_answer_text',
+                                                    block_type: 'faq_block',
+                                                    block_index: forloop.index0
+                                                -%}
+                                            </div>
+                                        </details>
+                                    {% endif %}
+                                
+                            {%- endcase -%}
+                        {%- endfor -%}
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-[24px] md:gap-[48px] w-full">
+                    {% assign class_var = 'section_heading_bottom_section_class' %}
+                    {%- render 'main_text',
+                        text: section.settings.section_heading_bottom_text_content,
+                        text_class: class_var,
+                        heading_level: section.settings.section_heading_bottom_heading_level,
+                        element_id: 'section_heading_bottom',
+                        block_type: 'wwai_base_settings',
+                        block_index: -1
+                    -%}
+
+                    <div class="flex flex-col w-full gap-[12px]">
+                        {%- for block in section.blocks -%}
+                            {%- case block.type -%}
+                                {%- when 'faq_block' -%}
+                                    {% if block.settings.accordion_block_container_position == 'block_2' %}
+                                        <details class="faq_block-{{ block.id }}" {{ block.shopify_attributes }} {{ block.shopify_attributes }} {% if forloop.first %} open {% endif %}>
+                                            <summary class="accordion_block_container_section_class accordion_block_container_faq_block_block_class flex items-center justify-between p-[12px]"
+                                                data-wwai-element-id="accordion_block_container"
+                                                data-wwai-block-type="faq_block"
+                                                data-wwai-block-index={{ forloop.index0 }}
+                                            >
+                                                {% assign class_var = 'faq_question_text_section_class faq_question_text_faq_block_block_class' %}
+                                                {%- render 'main_text',
+                                                    text: block.settings.faq_question_text_text_content,
+                                                    text_class: class_var,
+                                                    heading_level: block.settings.faq_question_text_heading_level,
+                                                    element_id: 'faq_question_text',
+                                                    block_type: 'faq_block',
+                                                    block_index: forloop.index0
+                                                -%}
+                                                <div class="flex-shrink-0">
+                                                    {% assign class_var = 'accordion_icon_expand_section_class' %}
+                                                    {%- render 'main_icon',
+                                                        icon_svg_text: section.settings.accordion_icon_expand_svg_text,
+                                                        icon_url: section.settings.accordion_icon_expand_url,
+                                                        icon_width: section.settings.accordion_icon_expand_width_mobile,
+                                                        icon_height: section.settings.accordion_icon_expand_height_mobile,
+                                                        icon_class: class_var,
+                                                        aria_label: section.settings.accordion_icon_expand_alt,
+                                                        loading: 'lazy',
+                                                        element_id: 'accordion_icon_expand',
+                                                        block_type: 'wwai_base_settings',
+                                                        block_index: -1
+                                                    -%}
+                                                    {% assign class_var = 'accordion_icon_close_section_class' %}
+                                                    {%- render 'main_icon',
+                                                        icon_svg_text: section.settings.accordion_icon_close_svg_text,
+                                                        icon_url: section.settings.accordion_icon_close_url,
+                                                        icon_width: section.settings.accordion_icon_close_width_mobile,
+                                                        icon_height: section.settings.accordion_icon_close_height_mobile,
+                                                        icon_class: class_var,
+                                                        aria_label: section.settings.accordion_icon_close_alt,
+                                                        loading: 'lazy',
+                                                        element_id: 'accordion_icon_close',
+                                                        block_type: 'wwai_base_settings',
+                                                        block_index: -1
+                                                    -%}
+                                                </div>
+                                            </summary>
+                                            
+                                            <div class="p-[12px]">
+                                                {% assign class_var = 'faq_answer_text_section_class faq_answer_text_faq_block_block_class' %}
+                                                {%- render 'main_text',
+                                                    text: block.settings.faq_answer_text_text_content,
+                                                    text_class: class_var,
+                                                    heading_level: block.settings.faq_answer_text_heading_level,
+                                                    element_id: 'faq_answer_text',
+                                                    block_type: 'faq_block',
+                                                    block_index: forloop.index0
+                                                -%}
+                                            </div>
+                                        </details>
+                                    {% endif %}
+                                
+                            {%- endcase -%}
+                        {%- endfor -%}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% schema %}
+{
+    "name": "Other Sections FAQs",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Outer Container"
+        },
+        {
+            "type": "header",
+            "content": "Outer Container Styles (Outer Container)"
+        },
+        {
+            "id": "outer_container_background_color",
+            "type": "color_background",
+            "label": "Background Color",
+            "default": "transparent"
+        },
+        {
+            "id": "outer_container_max_width_mobile",
+            "type": "text",
+            "label": "Max Width (Mobile)",
+            "default": "NA"
+        },
+        {
+            "id": "outer_container_max_width_desktop",
+            "type": "text",
+            "label": "Max Width (Desktop)",
+            "default": "NA"
+        },
+        {
+            "id": "outer_container_full_width_layout",
+            "type": "checkbox",
+            "label": "Full Width Layout",
+            "default": true
+        },
+        {
+            "type": "header",
+            "content": "Section Heading Top"
+        },
+        {
+            "type": "header",
+            "content": "Text Content (Section Heading Top)"
+        },
+        {
+            "id": "section_heading_top_text_content",
+            "type": "richtext",
+            "label": "Text Content",
+            "default": "<p></p>"
+        },
+        {
+            "type": "header",
+            "content": "Text Content Styles (Section Heading Top)"
+        },
+        {
+            "id": "section_heading_top_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+                {
+                    "value": "Roboto|400",
+                    "label": "Roboto 400"
+                },
+                {
+                    "value": "Roboto|700",
+                    "label": "Roboto 700"
+                },
+                {
+                    "value": "Arial|400",
+                    "label": "Arial 400"
+                },
+                {
+                    "value": "Georgia|400",
+                    "label": "Georgia 400"
+                },
+                {
+                    "value": "Georgia|700",
+                    "label": "Georgia 700"
+                }
+            ]
+        },
+        {
+            "id": "section_heading_top_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "section_heading_top_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Text Styles (Section Heading Top)"
+        },
+        {
+            "id": "section_heading_top_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "uppercase",
+                    "label": "Uppercase"
+                },
+                {
+                    "value": "lowercase",
+                    "label": "Lowercase"
+                },
+                {
+                    "value": "capitalize",
+                    "label": "Capitalize"
+                }
+            ]
+        },
+        {
+            "id": "section_heading_top_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+        },
+        {
+            "id": "section_heading_top_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "normal",
+                    "label": "Normal"
+                },
+                {
+                    "value": "italic",
+                    "label": "Italic"
+                },
+                {
+                    "value": "oblique",
+                    "label": "Oblique"
+                }
+            ]
+        },
+        {
+            "id": "section_heading_top_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+        },
+        {
+            "id": "section_heading_top_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+        },
+        {
+            "id": "section_heading_top_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "id": "section_heading_top_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Ada (Section Heading Top)"
+        },
+        {
+            "id": "section_heading_top_heading_level",
+            "type": "select",
+            "label": "Heading Level",
+            "default": "div",
+            "options": [
+                {
+                    "value": "div",
+                    "label": "Div"
+                },
+                {
+                    "value": "h1",
+                    "label": "H1"
+                },
+                {
+                    "value": "h2",
+                    "label": "H2"
+                },
+                {
+                    "value": "h3",
+                    "label": "H3"
+                },
+                {
+                    "value": "h4",
+                    "label": "H4"
+                },
+                {
+                    "value": "h5",
+                    "label": "H5"
+                },
+                {
+                    "value": "h6",
+                    "label": "H6"
+                },
+                {
+                    "value": "p",
+                    "label": "P"
+                },
+                {
+                    "value": "span",
+                    "label": "Span"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Section Heading Bottom"
+        },
+        {
+            "type": "header",
+            "content": "Text Content (Section Heading Bottom)"
+        },
+        {
+            "id": "section_heading_bottom_text_content",
+            "type": "richtext",
+            "label": "Text Content",
+            "default": "<p></p>"
+        },
+        {
+            "type": "header",
+            "content": "Text Content Styles (Section Heading Bottom)"
+        },
+        {
+            "id": "section_heading_bottom_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+                {
+                    "value": "Roboto|400",
+                    "label": "Roboto 400"
+                },
+                {
+                    "value": "Roboto|700",
+                    "label": "Roboto 700"
+                },
+                {
+                    "value": "Arial|400",
+                    "label": "Arial 400"
+                },
+                {
+                    "value": "Georgia|400",
+                    "label": "Georgia 400"
+                },
+                {
+                    "value": "Georgia|700",
+                    "label": "Georgia 700"
+                }
+            ]
+        },
+        {
+            "id": "section_heading_bottom_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "section_heading_bottom_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Text Styles (Section Heading Bottom)"
+        },
+        {
+            "id": "section_heading_bottom_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "uppercase",
+                    "label": "Uppercase"
+                },
+                {
+                    "value": "lowercase",
+                    "label": "Lowercase"
+                },
+                {
+                    "value": "capitalize",
+                    "label": "Capitalize"
+                }
+            ]
+        },
+        {
+            "id": "section_heading_bottom_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+        },
+        {
+            "id": "section_heading_bottom_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "normal",
+                    "label": "Normal"
+                },
+                {
+                    "value": "italic",
+                    "label": "Italic"
+                },
+                {
+                    "value": "oblique",
+                    "label": "Oblique"
+                }
+            ]
+        },
+        {
+            "id": "section_heading_bottom_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+        },
+        {
+            "id": "section_heading_bottom_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+        },
+        {
+            "id": "section_heading_bottom_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "id": "section_heading_bottom_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Ada (Section Heading Bottom)"
+        },
+        {
+            "id": "section_heading_bottom_heading_level",
+            "type": "select",
+            "label": "Heading Level",
+            "default": "div",
+            "options": [
+                {
+                    "value": "div",
+                    "label": "Div"
+                },
+                {
+                    "value": "h1",
+                    "label": "H1"
+                },
+                {
+                    "value": "h2",
+                    "label": "H2"
+                },
+                {
+                    "value": "h3",
+                    "label": "H3"
+                },
+                {
+                    "value": "h4",
+                    "label": "H4"
+                },
+                {
+                    "value": "h5",
+                    "label": "H5"
+                },
+                {
+                    "value": "h6",
+                    "label": "H6"
+                },
+                {
+                    "value": "p",
+                    "label": "P"
+                },
+                {
+                    "value": "span",
+                    "label": "Span"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Accordion Block Container"
+        },
+        {
+            "type": "header",
+            "content": "Container Styles (Accordion Block Container)"
+        },
+        {
+            "id": "accordion_block_container_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 20.0,
+            "step": 1.0
+        },
+        {
+            "id": "accordion_block_container_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "solid",
+                    "label": "Solid"
+                },
+                {
+                    "value": "dashed",
+                    "label": "Dashed"
+                },
+                {
+                    "value": "dotted",
+                    "label": "Dotted"
+                },
+                {
+                    "value": "double",
+                    "label": "Double"
+                }
+            ]
+        },
+        {
+            "id": "accordion_block_container_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+        },
+        {
+            "id": "accordion_block_container_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 99.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Faq Question Text"
+        },
+        {
+            "type": "header",
+            "content": "Text Content Styles (Faq Question Text)"
+        },
+        {
+            "id": "faq_question_text_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+                {
+                    "value": "Roboto|400",
+                    "label": "Roboto 400"
+                },
+                {
+                    "value": "Roboto|700",
+                    "label": "Roboto 700"
+                },
+                {
+                    "value": "Arial|400",
+                    "label": "Arial 400"
+                },
+                {
+                    "value": "Georgia|400",
+                    "label": "Georgia 400"
+                },
+                {
+                    "value": "Georgia|700",
+                    "label": "Georgia 700"
+                }
+            ]
+        },
+        {
+            "id": "faq_question_text_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "faq_question_text_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Text Styles (Faq Question Text)"
+        },
+        {
+            "id": "faq_question_text_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "uppercase",
+                    "label": "Uppercase"
+                },
+                {
+                    "value": "lowercase",
+                    "label": "Lowercase"
+                },
+                {
+                    "value": "capitalize",
+                    "label": "Capitalize"
+                }
+            ]
+        },
+        {
+            "id": "faq_question_text_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "normal",
+                    "label": "Normal"
+                },
+                {
+                    "value": "italic",
+                    "label": "Italic"
+                },
+                {
+                    "value": "oblique",
+                    "label": "Oblique"
+                }
+            ]
+        },
+        {
+            "id": "faq_question_text_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+        },
+        {
+            "id": "faq_question_text_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+        },
+        {
+            "id": "faq_question_text_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "id": "faq_question_text_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Faq Answer Text"
+        },
+        {
+            "type": "header",
+            "content": "Text Content Styles (Faq Answer Text)"
+        },
+        {
+            "id": "faq_answer_text_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+                {
+                    "value": "Roboto|400",
+                    "label": "Roboto 400"
+                },
+                {
+                    "value": "Roboto|700",
+                    "label": "Roboto 700"
+                },
+                {
+                    "value": "Arial|400",
+                    "label": "Arial 400"
+                },
+                {
+                    "value": "Georgia|400",
+                    "label": "Georgia 400"
+                },
+                {
+                    "value": "Georgia|700",
+                    "label": "Georgia 700"
+                }
+            ]
+        },
+        {
+            "id": "faq_answer_text_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "faq_answer_text_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Text Styles (Faq Answer Text)"
+        },
+        {
+            "id": "faq_answer_text_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "uppercase",
+                    "label": "Uppercase"
+                },
+                {
+                    "value": "lowercase",
+                    "label": "Lowercase"
+                },
+                {
+                    "value": "capitalize",
+                    "label": "Capitalize"
+                }
+            ]
+        },
+        {
+            "id": "faq_answer_text_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "normal",
+                    "label": "Normal"
+                },
+                {
+                    "value": "italic",
+                    "label": "Italic"
+                },
+                {
+                    "value": "oblique",
+                    "label": "Oblique"
+                }
+            ]
+        },
+        {
+            "id": "faq_answer_text_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+        },
+        {
+            "id": "faq_answer_text_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+        },
+        {
+            "id": "faq_answer_text_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "id": "faq_answer_text_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Accordion Icon Expand"
+        },
+        {
+            "type": "header",
+            "content": "Icon Content (Accordion Icon Expand)"
+        },
+        {
+            "id": "accordion_icon_expand_svg_text",
+            "type": "html",
+            "label": "Svg Text"
+        },
+        {
+            "id": "accordion_icon_expand_url",
+            "type": "text",
+            "label": "Url"
+        },
+        {
+            "type": "header",
+            "content": "Icon Styles (Accordion Icon Expand)"
+        },
+        {
+            "id": "accordion_icon_expand_fill",
+            "type": "color",
+            "label": "Fill",
+            "default": "transparent"
+        },
+        {
+            "id": "accordion_icon_expand_stroke",
+            "type": "color",
+            "label": "Stroke",
+            "default": "transparent"
+        },
+        {
+            "id": "accordion_icon_expand_stroke_width",
+            "type": "range",
+            "label": "Stroke Width",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 10.0,
+            "step": 0.5
+        },
+        {
+            "id": "accordion_icon_expand_width_mobile",
+            "type": "range",
+            "label": "Width (Mobile)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 100.0,
+            "step": 1.0
+        },
+        {
+            "id": "accordion_icon_expand_width_desktop",
+            "type": "range",
+            "label": "Width (Desktop)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 100.0,
+            "step": 1.0
+        },
+        {
+            "id": "accordion_icon_expand_height_mobile",
+            "type": "range",
+            "label": "Height (Mobile)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 100.0,
+            "step": 1.0
+        },
+        {
+            "id": "accordion_icon_expand_height_desktop",
+            "type": "range",
+            "label": "Height (Desktop)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 100.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Ada (Accordion Icon Expand)"
+        },
+        {
+            "id": "accordion_icon_expand_alt",
+            "type": "text",
+            "label": "Alt",
+            "default": "icon"
+        },
+        {
+            "type": "header",
+            "content": "Accordion Icon Close"
+        },
+        {
+            "type": "header",
+            "content": "Icon Content (Accordion Icon Close)"
+        },
+        {
+            "id": "accordion_icon_close_svg_text",
+            "type": "html",
+            "label": "Svg Text"
+        },
+        {
+            "id": "accordion_icon_close_url",
+            "type": "text",
+            "label": "Url"
+        },
+        {
+            "type": "header",
+            "content": "Icon Styles (Accordion Icon Close)"
+        },
+        {
+            "id": "accordion_icon_close_fill",
+            "type": "color",
+            "label": "Fill",
+            "default": "transparent"
+        },
+        {
+            "id": "accordion_icon_close_stroke",
+            "type": "color",
+            "label": "Stroke",
+            "default": "transparent"
+        },
+        {
+            "id": "accordion_icon_close_stroke_width",
+            "type": "range",
+            "label": "Stroke Width",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 10.0,
+            "step": 0.5
+        },
+        {
+            "id": "accordion_icon_close_width_mobile",
+            "type": "range",
+            "label": "Width (Mobile)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 100.0,
+            "step": 1.0
+        },
+        {
+            "id": "accordion_icon_close_width_desktop",
+            "type": "range",
+            "label": "Width (Desktop)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 100.0,
+            "step": 1.0
+        },
+        {
+            "id": "accordion_icon_close_height_mobile",
+            "type": "range",
+            "label": "Height (Mobile)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 100.0,
+            "step": 1.0
+        },
+        {
+            "id": "accordion_icon_close_height_desktop",
+            "type": "range",
+            "label": "Height (Desktop)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 100.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Ada (Accordion Icon Close)"
+        },
+        {
+            "id": "accordion_icon_close_alt",
+            "type": "text",
+            "label": "Alt",
+            "default": "icon"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "faq_block",
+            "name": "Faq Block",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Accordion Block Container"
+                },
+                {
+                    "type": "header",
+                    "content": "Container Styles (Accordion Block Container)"
+                },
+                {
+                    "id": "accordion_block_container_background_color",
+                    "type": "color_background",
+                    "label": "Background Color",
+                    "default": "transparent"
+                },
+                {
+                    "type": "select",
+                    "id": "accordion_block_container_position",
+                    "label": "Accordion Block Container Position",
+                    "options": [
+                        {
+                            "value": "block_1",
+                            "label": "Block 1"
+                        },
+                        {
+                            "value": "block_2",
+                            "label": "Block 2"
+                        }
+                    ],
+                    "default": "block_1"
+                },
+                {
+                    "type": "header",
+                    "content": "Faq Question Text"
+                },
+                {
+                    "type": "header",
+                    "content": "Text Content (Faq Question Text)"
+                },
+                {
+                    "id": "faq_question_text_text_content",
+                    "type": "richtext",
+                    "label": "Text Content",
+                    "default": "<p></p>"
+                },
+                {
+                    "type": "header",
+                    "content": "Text Styles (Faq Question Text)"
+                },
+                {
+                    "id": "faq_question_text_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#000000"
+                },
+                {
+                    "type": "header",
+                    "content": "Ada (Faq Question Text)"
+                },
+                {
+                    "id": "faq_question_text_heading_level",
+                    "type": "select",
+                    "label": "Heading Level",
+                    "default": "div",
+                    "options": [
+                        {
+                            "value": "div",
+                            "label": "Div"
+                        },
+                        {
+                            "value": "h1",
+                            "label": "H1"
+                        },
+                        {
+                            "value": "h2",
+                            "label": "H2"
+                        },
+                        {
+                            "value": "h3",
+                            "label": "H3"
+                        },
+                        {
+                            "value": "h4",
+                            "label": "H4"
+                        },
+                        {
+                            "value": "h5",
+                            "label": "H5"
+                        },
+                        {
+                            "value": "h6",
+                            "label": "H6"
+                        },
+                        {
+                            "value": "p",
+                            "label": "P"
+                        },
+                        {
+                            "value": "span",
+                            "label": "Span"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Faq Answer Text"
+                },
+                {
+                    "type": "header",
+                    "content": "Text Content (Faq Answer Text)"
+                },
+                {
+                    "id": "faq_answer_text_text_content",
+                    "type": "richtext",
+                    "label": "Text Content",
+                    "default": "<p></p>"
+                },
+                {
+                    "type": "header",
+                    "content": "Text Styles (Faq Answer Text)"
+                },
+                {
+                    "id": "faq_answer_text_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#000000"
+                },
+                {
+                    "type": "header",
+                    "content": "Ada (Faq Answer Text)"
+                },
+                {
+                    "id": "faq_answer_text_heading_level",
+                    "type": "select",
+                    "label": "Heading Level",
+                    "default": "div",
+                    "options": [
+                        {
+                            "value": "div",
+                            "label": "Div"
+                        },
+                        {
+                            "value": "h1",
+                            "label": "H1"
+                        },
+                        {
+                            "value": "h2",
+                            "label": "H2"
+                        },
+                        {
+                            "value": "h3",
+                            "label": "H3"
+                        },
+                        {
+                            "value": "h4",
+                            "label": "H4"
+                        },
+                        {
+                            "value": "h5",
+                            "label": "H5"
+                        },
+                        {
+                            "value": "h6",
+                            "label": "H6"
+                        },
+                        {
+                            "value": "p",
+                            "label": "P"
+                        },
+                        {
+                            "value": "span",
+                            "label": "Span"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Other Sections FAQs"
+        }
+    ]
+}
+{% endschema %}

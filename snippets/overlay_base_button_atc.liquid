@@ -1,0 +1,60 @@
+{% style %}
+  {% render 'base_button_css' %}
+{% endstyle %}
+
+<product-custom-submit-interceptor
+    section_id="shopify-section-{{ section.id }}"
+    product_group="{{ product.handle }}"
+    style="display: contents"
+  >
+    <product-custom-add-to-cart-button-selector
+      section_id="shopify-section-{{ section.id }}" 
+      product_group="{{ product.handle }}"
+      style="display: contents"
+    >
+    {% form 'product', product %}
+
+        <input type="hidden" name="id" id="product-variant-id" value="{{ product.selected_or_first_available_variant.id }}">
+        <input type="hidden" name="selling_plan" value="">
+        <div class="wwai-isolated-block">
+            {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                    {%- when 'overlay_variant' -%}
+                        <div class="button-{{ block.id }}" {{ block.shopify_attributes }}>
+                            {%- liquid
+                                assign text = block.settings.button_block_text_content
+                                assign underline = block.settings.button_block_underline
+                                assign class = 'button_block_class'
+                                assign aria_label = 'button_aria_label'
+                                assign element_id = 'button_block'
+                                assign block_type = 'button'
+                                assign block_index = forloop.index0
+                            -%} 
+
+                                <button type="submit" class="{% if underline == 'true' %} wwai-underline-always {% elsif underline == 'hover' %} wwai-underline-hover {% else %} wwai-underline-none {% endif %} {{ class }} button_block_class"
+                                  {% if aria_label %}aria-label="{{ aria_label }}"{% endif %}
+                                  {% if element_id != blank %}
+                                   data-wwai-element-id="{{ element_id }}"
+                                  {% endif %}
+                                  {% if block_type != blank %}
+                                   data-wwai-block-type="{{ block_type }}"
+                                  {% endif %}
+                                  {% if block_index != blank %}
+                                   data-wwai-block-index="{{ block_index }}"
+                                  {% endif %}>
+
+                                 <span class="add-to-cart-text" {% unless product.selected_or_first_available_variant.available %}style="display: none;"{% endunless %} data-wwai-add-to-cart-text>
+                                    {{ text }}
+                                  </span>
+                                  <span class="sold-out-text" {% if product.selected_or_first_available_variant.available %}style="display: none;"{% endif %} data-wwai-sold-out-text>
+                                    Sold Out
+                                  </span>
+                                </button>
+                        </div>
+                {%- endcase -%}
+            {%- endfor -%}
+        </div>
+    {% endform %}
+
+</product-custom-add-to-cart-button-selector>
+</product-custom-submit-interceptor>

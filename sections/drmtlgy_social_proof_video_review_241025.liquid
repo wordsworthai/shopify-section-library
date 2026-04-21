@@ -1,0 +1,1123 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+{{ 'wwai-video-player.css' | asset_url | stylesheet_tag: preload: true }}
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" defer></script>
+<script src="{{ 'wwai-fast-video-player.js' | asset_url }}" defer></script>
+
+{% style %}
+  {% render 'drmtlgy_social_proof_video_review_171025_css', section: section %}
+{% endstyle %}
+
+{% style %}
+  /* .section-{{ section.id }} wwai-video-player button:not(.custom_play_icon) {
+    left: 0;
+    bottom: 0;
+  } */
+  @media (max-width: 769px) {
+    .section-{{ section.id }} wwai-video-player button:not(.custom_play_icon) {
+      width: 30px;
+      height: 30px;
+    }
+  }
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+  <section class="section-{{ section.id }}">
+    <div class="outer_container_section_class {% if section.settings.outer_container_full_width_layout %} wwai-w-full{% else %} wwai-page-width{% endif %} wwai-mx-auto">
+      <div class="md:px-[227px] md:pt-[41px] md:pb-[61px] p-[24px] flex flex-col gap-[24px] md:gap-[53px]">
+        {%- render 'main_text',
+          text: section.settings.section_heading_text_content,
+          text_class: 'section_heading_section_class',
+          heading_level: section.settings.section_heading_heading_level,
+          element_id: 'section_heading',
+          block_type: 'wwai_base_settings',
+          block_index: -1
+        -%}
+
+        <div class="grid grid-rows-2 grid-cols-2 md:grid-cols-4 md:grid-rows-1 gap-[12px] md:gap-[24px]">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'video_card_block' -%}
+                <div class="testimonial_videos_block_container video_card_block-{{ block.id }} relative" {{ block.shopify_attributes }}>
+                  <div class="testimonial_video_container_section_class testimonial_video_container_video_card_block_block_class overflow-hidden relative" data-wwai-element-id="testimonial_video_container" data-wwai-block-type="testimonial_videos_block" data-wwai-block-index={{ forloop.index0 }}>
+                    {% assign id_var = 'testimonial_video' | append: '-' | append: block.id %}
+                    {% assign vid_class_var = 'testimonial_video_section_class testimonial_video_video_card_block_block_class' %}
+                    {% assign custom_play_icon = section.settings.play_icon_svg_text | prepend: '<span class="play_icon_section_class">' | append: '</span>' %}
+                    {% assign play_icon_container_section_class = 'play_icon_container_section_class' %}
+                    {%- render 'main_video',
+                      video: block.settings.testimonial_video_src_desktop,
+                      mobile_video: block.settings.testimonial_video_src_mobile,
+                      custom_play_icon: custom_play_icon,
+                      custom_play_icon_container_class: play_icon_container_section_class,
+                      poster: block.settings.testimonial_video_poster_desktop,
+                      mobile_poster: block.settings.testimonial_video_poster_mobile,
+                      click: block.settings.testimonial_video_default_click,
+                      autoplay: block.settings.testimonial_video_autoplay,
+                      loop: block.settings.testimonial_video_default_loop,
+                      mute: block.settings.testimonial_video_default_mute,
+                      controls: block.settings.testimonial_video_show_controls,
+                      vid_class: vid_class_var,
+                      aria_label: block.settings.testimonial_video_aria_label,
+                      preload: 'metadata',
+                      id: id_var,
+                      element_id: id,
+                      block_type: 'testimonial_videos_block',
+                      block_index: forloop.index0
+                    -%}
+                  </div>
+
+                  {% if block.settings.show_tag %}
+                    <div class="video_card_tag_container_video_card_block_block_class video_card_tag_container_section_class absolute top-[12px] md:top-[18px] px-[8px] py-[4px] left-[50%] translate-x-[-50%] w-[80%]"
+                      data-wwai-element-id="video_card_tag_container"
+                      data-wwai-block-type="video_card_block"
+                      data-wwai-block-index={{ forloop.index0 }}
+                    >
+                      {% assign text_class_var = 'video_card_tag_text_video_card_block_block_class video_card_tag_text_section_class' %}
+                      {%- render 'main_text',
+                        text: block.settings.video_card_tag_text_text_content,
+                        text_class: text_class_var,
+                        heading_level: block.settings.video_card_tag_text_heading_level,
+                        element_id: 'video_card_tag_text',
+                        block_type: 'video_card_block',
+                        block_index: forloop.index0
+                      -%}
+                    </div>
+                  {% endif %}
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Dmtlgy SP Video Review",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Outer Container"
+    },
+    {
+      "type": "header",
+      "content": "Outer Container Styles (Outer Container)"
+    },
+    {
+      "id": "outer_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "outer_container_max_width_mobile",
+      "type": "text",
+      "label": "Max Width (Mobile)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_container_max_width_desktop",
+      "type": "text",
+      "label": "Max Width (Desktop)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_container_full_width_layout",
+      "type": "checkbox",
+      "label": "Full Width Layout",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section Heading"
+    },
+    {
+      "type": "header",
+      "content": "Text Content (Section Heading)"
+    },
+    {
+      "id": "section_heading_text_content",
+      "type": "richtext",
+      "label": "Text Content",
+      "default": "<p></p>"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Section Heading)"
+    },
+    {
+      "id": "section_heading_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "Arial|400",
+      "options": [
+        {
+          "value": "Roboto|400",
+          "label": "Roboto 400"
+        },
+        {
+          "value": "Roboto|700",
+          "label": "Roboto 700"
+        },
+        {
+          "value": "Arial|400",
+          "label": "Arial 400"
+        },
+        {
+          "value": "Georgia|400",
+          "label": "Georgia 400"
+        },
+        {
+          "value": "Georgia|700",
+          "label": "Georgia 700"
+        },
+        {
+          "value": "Albra|400",
+          "label": "Albra 400"
+        },
+        {
+          "value": "Proxima Nova|300",
+          "label": "Proxima Nova 300"
+        },
+        {
+          "value": "Proxima Nova|400",
+          "label": "Proxima Nova 400"
+        },
+        {
+          "value": "Proxima Nova|700",
+          "label": "Proxima Nova 700"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "section_heading_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Section Heading)"
+    },
+    {
+      "id": "section_heading_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_color",
+      "type": "color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "id": "section_heading_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "section_heading_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "section_heading_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Ada (Section Heading)"
+    },
+    {
+      "id": "section_heading_heading_level",
+      "type": "select",
+      "label": "Heading Level",
+      "default": "div",
+      "options": [
+        {
+          "value": "div",
+          "label": "Div"
+        },
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "p",
+          "label": "P"
+        },
+        {
+          "value": "span",
+          "label": "Span"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Testimonial Video Container"
+    },
+    {
+      "type": "header",
+      "content": "Container Styles (Testimonial Video Container)"
+    },
+    {
+      "id": "testimonial_video_container_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "id": "testimonial_video_container_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "dashed",
+          "label": "Dashed"
+        },
+        {
+          "value": "dotted",
+          "label": "Dotted"
+        },
+        {
+          "value": "double",
+          "label": "Double"
+        }
+      ]
+    },
+    {
+      "id": "testimonial_video_container_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "testimonial_video_container_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": -1,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Testimonial Video"
+    },
+    {
+      "type": "header",
+      "content": "Video Styles (Testimonial Video)"
+    },
+    {
+      "id": "testimonial_video_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        }
+      ]
+    },
+    {
+      "id": "testimonial_video_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "testimonial_video_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": 0,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "id": "testimonial_video_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Padding And Margin (Testimonial Video)"
+    },
+    {
+      "id": "testimonial_video_margin_top",
+      "type": "range",
+      "label": "Margin Top",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "testimonial_video_margin_bottom",
+      "type": "range",
+      "label": "Margin Bottom",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "testimonial_video_margin_left",
+      "type": "range",
+      "label": "Margin Left",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "testimonial_video_margin_right",
+      "type": "range",
+      "label": "Margin Right",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Play Icon Container"
+    },
+    {
+      "type": "header",
+      "content": "Container Styles (Play Icon Container)"
+    },
+    {
+      "id": "play_icon_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "play_icon_container_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "id": "play_icon_container_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "dashed",
+          "label": "Dashed"
+        },
+        {
+          "value": "dotted",
+          "label": "Dotted"
+        },
+        {
+          "value": "double",
+          "label": "Double"
+        }
+      ]
+    },
+    {
+      "id": "play_icon_container_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "play_icon_container_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": -1,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Play Icon"
+    },
+    {
+      "type": "header",
+      "content": "Icon Content (Play Icon)"
+    },
+    {
+      "id": "play_icon_svg_text",
+      "type": "html",
+      "label": "Svg Text"
+    },
+    {
+      "id": "play_icon_url",
+      "type": "text",
+      "label": "Url"
+    },
+    {
+      "type": "header",
+      "content": "Icon Styles (Play Icon)"
+    },
+    {
+      "id": "play_icon_fill",
+      "type": "color",
+      "label": "Fill",
+      "default": "transparent"
+    },
+    {
+      "id": "play_icon_stroke",
+      "type": "color",
+      "label": "Stroke",
+      "default": "transparent"
+    },
+    {
+      "id": "play_icon_stroke_width",
+      "type": "range",
+      "label": "Stroke Width",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "step": 0.5
+    },
+    {
+      "id": "play_icon_width_mobile",
+      "type": "range",
+      "label": "Width (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "play_icon_width_desktop",
+      "type": "range",
+      "label": "Width (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "play_icon_height_mobile",
+      "type": "range",
+      "label": "Height (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "play_icon_height_desktop",
+      "type": "range",
+      "label": "Height (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Ada (Play Icon)"
+    },
+    {
+      "id": "play_icon_alt",
+      "type": "text",
+      "label": "Alt",
+      "default": "icon"
+    },
+    {
+      "type": "header",
+      "content": "Video Card Tag Container"
+    },
+    {
+      "type": "header",
+      "content": "Container Styles (Video Card Tag Container)"
+    },
+    {
+      "id": "video_card_tag_container_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "video_card_tag_container_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": 0,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "id": "video_card_tag_container_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "id": "video_card_tag_container_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Video Card Tag Text"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Video Card Tag Text)"
+    },
+    {
+      "id": "video_card_tag_text_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "Arial|400",
+      "options": [
+        {
+          "value": "Roboto|400",
+          "label": "Roboto 400"
+        },
+        {
+          "value": "Roboto|700",
+          "label": "Roboto 700"
+        },
+        {
+          "value": "Arial|400",
+          "label": "Arial 400"
+        },
+        {
+          "value": "Georgia|400",
+          "label": "Georgia 400"
+        },
+        {
+          "value": "Georgia|700",
+          "label": "Georgia 700"
+        },
+        {
+          "value": "Albra|400",
+          "label": "Albra 400"
+        },
+        {
+          "value": "Proxima Nova|300",
+          "label": "Proxima Nova 300"
+        },
+        {
+          "value": "Proxima Nova|400",
+          "label": "Proxima Nova 400"
+        },
+        {
+          "value": "Proxima Nova|700",
+          "label": "Proxima Nova 700"
+        }
+      ]
+    },
+    {
+      "id": "video_card_tag_text_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "video_card_tag_text_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Video Card Tag Text)"
+    },
+    {
+      "id": "video_card_tag_text_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "video_card_tag_text_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "video_card_tag_text_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "video_card_tag_text_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "video_card_tag_text_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "video_card_tag_text_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video_card_block",
+      "name": "Video Card Block",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Testimonial Video Container"
+        },
+        {
+          "type": "header",
+          "content": "Container Styles (Testimonial Video Container)"
+        },
+        {
+          "id": "testimonial_video_container_background_color",
+          "type": "color_background",
+          "label": "Background Color",
+          "default": "transparent"
+        },
+        {
+          "type": "header",
+          "content": "Testimonial Video"
+        },
+        {
+          "type": "header",
+          "content": "Video Content (Testimonial Video)"
+        },
+        {
+          "id": "testimonial_video_src_desktop",
+          "type": "video",
+          "label": "Src Desktop"
+        },
+        {
+          "id": "testimonial_video_src_mobile",
+          "type": "video",
+          "label": "Src Mobile"
+        },
+        {
+          "id": "testimonial_video_poster_desktop",
+          "type": "image_picker",
+          "label": "Poster Desktop"
+        },
+        {
+          "id": "testimonial_video_poster_mobile",
+          "type": "image_picker",
+          "label": "Poster Mobile"
+        },
+        {
+          "type": "header",
+          "content": "Video Size (Testimonial Video)"
+        },
+        {
+          "id": "testimonial_video_aspect_ratio_mobile",
+          "type": "text",
+          "label": "Aspect Ratio (Mobile)",
+          "default": "auto"
+        },
+        {
+          "id": "testimonial_video_aspect_ratio_desktop",
+          "type": "text",
+          "label": "Aspect Ratio (Desktop)",
+          "default": "auto"
+        },
+        {
+          "type": "header",
+          "content": "Video Controls (Testimonial Video)"
+        },
+        {
+          "id": "testimonial_video_autoplay",
+          "type": "checkbox",
+          "label": "Autoplay",
+          "default": true
+        },
+        {
+          "id": "testimonial_video_show_controls",
+          "type": "checkbox",
+          "label": "Show Controls",
+          "default": true
+        },
+        {
+          "id": "testimonial_video_default_mute",
+          "type": "checkbox",
+          "label": "Default Mute",
+          "default": true
+        },
+        {
+          "id": "testimonial_video_default_loop",
+          "type": "checkbox",
+          "label": "Default Loop",
+          "default": true
+        },
+        {
+          "id": "testimonial_video_default_click",
+          "type": "checkbox",
+          "label": "Default Click",
+          "default": true
+        },
+        {
+          "type": "header",
+          "content": "Ada (Testimonial Video)"
+        },
+        {
+          "id": "testimonial_video_aria_label",
+          "type": "text",
+          "label": "Aria Label",
+          "default": "video"
+        },
+        {
+          "type": "header",
+          "content": "Show Tag"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_tag",
+          "label": "show_hide_elements",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Video Card Tag Container"
+        },
+        {
+          "type": "header",
+          "content": "Container Styles (Video Card Tag Container)"
+        },
+        {
+          "id": "video_card_tag_container_background_color",
+          "type": "color_background",
+          "label": "Background Color",
+          "default": "transparent"
+        },
+        {
+          "type": "header",
+          "content": "Video Card Tag Text"
+        },
+        {
+          "type": "header",
+          "content": "Text Content (Video Card Tag Text)"
+        },
+        {
+          "id": "video_card_tag_text_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p></p>"
+        },
+        {
+          "type": "header",
+          "content": "Text Styles (Video Card Tag Text)"
+        },
+        {
+          "id": "video_card_tag_text_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Ada (Video Card Tag Text)"
+        },
+        {
+          "id": "video_card_tag_text_heading_level",
+          "type": "select",
+          "label": "Heading Level",
+          "default": "div",
+          "options": [
+            {
+              "value": "div",
+              "label": "Div"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            },
+            {
+              "value": "p",
+              "label": "P"
+            },
+            {
+              "value": "span",
+              "label": "Span"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dmtlgy SP Video Review"
+    }
+  ] 
+}
+{% endschema %}

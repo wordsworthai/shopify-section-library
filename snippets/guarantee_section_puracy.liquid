@@ -1,0 +1,189 @@
+
+
+{% for block in section.blocks %}
+    {% if block.type == 'guarantee_details' %}
+        {% assign block = block %}
+        {%  assign view = "desktop-view" %}
+        {% if block.settings.guarantee_section %}
+        {% style %}
+            .section-{{ section.id }} .desktop-view,
+            .section-{{ section.id }} .mobile-view {
+            background: {{ block.settings.guarantee_section_background_color }};
+            border-radius: {{ block.settings.guarantee_section_border_radius }};
+            border: {{ block.settings.guarantee_section_border_width }} solid {{ block.settings.guarantee_section_border_color }};
+            gap: 10px;
+            padding: 10px 12px;
+            flex-direction: column;
+            }
+            
+            .section-{{ section.id }} .gaurntee_container-main {
+            display: grid;
+            text-align: center;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            width: 100%;
+            }
+
+            .section-{{ section.id }} .main_gaurntee-wrap_1 .guarantee-heading {
+            color: {{ block.settings.guarantee_heading_color }};
+            font-family: "{{ block.settings.guarantee_heading_local_font_family | split: '|' | first }}";
+            font-weight: {{ block.settings.guarantee_heading_local_font_family | split: '|' | last }};
+            font-size: {{ block.settings.guarantee_heading_mobile_font_size }};
+            line-height: 1;
+            }
+
+            .section-{{ section.id }} .main_gaurntee-wrap_1 .guarantee-info {
+            color: {{ block.settings.guarantee_info_color }};
+            font-family: "{{ block.settings.guarantee_info_local_font_family | split: '|' | first }}";
+            font-weight: {{ block.settings.guarantee_info_local_font_family | split: '|' | last }};
+            font-size: {{ block.settings.guarantee_info_mobile_font_size }};
+            }
+
+            .section-{{ section.id }} .main_gaurntee-wrap_1 .guarantee-caption-1 {
+            color: {{ block.settings.guarantee_caption_color_1 }};
+            font-family: "{{ block.settings.guarantee_caption_local_font_family_1 | split: '|' | first }}";
+            font-weight: {{ block.settings.guarantee_caption_local_font_family_1 | split: '|' | last }};
+            font-size: {{ block.settings.guarantee_caption_mobile_font_size_1 }};
+            }
+            .section-{{ section.id }} .main_gaurntee-wrap_1 .guarantee-caption-2 {
+            color: {{ block.settings.guarantee_caption_color_2 }};
+            font-family: "{{ block.settings.guarantee_caption_local_font_family_2 | split: '|' | first }}";
+            font-weight: {{ block.settings.guarantee_caption_local_font_family_2 | split: '|' | last }};
+            font-size: {{ block.settings.guarantee_caption_mobile_font_size_2 }};
+            }
+
+            
+            .section-{{ section.id }} .main_gaurntee-wrap_2 .guarantee-heading {
+            color: {{ block.settings.guarantee_heading_color_2 }};
+            font-family: "{{ block.settings.guarantee_heading_local_font_family_2 | split: '|' | first }}";
+            font-weight: {{ block.settings.guarantee_heading_local_font_family_2 | split: '|' | last }};
+            font-size: {{ block.settings.guarantee_heading_mobile_font_size_2 }};
+            line-height: 1;
+            }
+
+            .section-{{ section.id }} .main_gaurntee-wrap_2 .guarantee-info {
+            color: {{ block.settings.guarantee_info_color_2 }};
+            font-family: "{{ block.settings.guarantee_info_local_font_family_2 | split: '|' | first }}";
+            font-weight: {{ block.settings.guarantee_info_local_font_family_2 | split: '|' | last }};
+            font-size: {{ block.settings.guarantee_info_mobile_font_size_2 }};
+            }
+
+            .section-{{ section.id }} .main_gaurntee-wrap_2 .guarantee-caption-1 {
+            color: {{ block.settings.guarantee_caption_color_2_1 }};
+            font-family: "{{ block.settings.guarantee_caption_local_font_family_2_1 | split: '|' | first }}";
+            font-weight: {{ block.settings.guarantee_caption_local_font_family_2_1 | split: '|' | last }};
+            font-size: {{ block.settings.guarantee_caption_mobile_font_size_2_1 }};
+            }
+            .section-{{ section.id }} .main_gaurntee-wrap_2 .guarantee-caption-2 {
+            color: {{ block.settings.guarantee_caption_color_2_2 }};
+            font-family: "{{ block.settings.guarantee_caption_local_font_family_2_2 | split: '|' | first }}";
+            font-weight: {{ block.settings.guarantee_caption_local_font_family_2_2 | split: '|' | last }};
+            font-size: {{ block.settings.guarantee_caption_mobile_font_size_2_2 }};
+            }
+
+            @media (min-width: 1024px)  {
+            .section-{{ section.id }} .desktop-view {
+                display: flex;
+            }
+            .section-{{ section.id }} .gaurntee_container-main {
+                grid-template-columns: 1fr 1fr;
+            }
+            .section-{{ section.id }} .mobile-view {
+                display: none;
+            }
+            .section-{{ section.id }} .main_gaurntee-wrap_1 .guarantee-heading {
+                font-size: {{ block.settings.guarantee_heading_desktop_font_size }};
+            }
+
+            .section-{{ section.id }} .main_gaurntee-wrap_1 .guarantee-info {
+                font-size: {{ block.settings.guarantee_info_desktop_font_size }};
+            }
+
+            .section-{{ section.id }} .main_gaurntee-wrap_1 .guarantee-caption-1 {
+                font-size: {{ block.settings.guarantee_caption_desktop_font_size_1 }};
+            }
+            .section-{{ section.id }} .main_gaurntee-wrap_1 .guarantee-caption-2 {
+                font-size: {{ block.settings.guarantee_caption_desktop_font_size_2 }};
+            }
+            .section-{{ section.id }} .main_gaurntee-wrap_1 .guarantee-caption a {
+                border-bottom: solid #000;
+            }
+            
+            .section-{{ section.id }} .main_gaurntee-wrap_2 .guarantee-heading {
+                font-size: {{ block.settings.guarantee_heading_desktop_font_size_2 }};
+            }
+
+            .section-{{ section.id }} .main_gaurntee-wrap_2 .guarantee-info {
+                font-size: {{ block.settings.guarantee_info_desktop_font_size_2 }};
+            }
+
+            .section-{{ section.id }} .main_gaurntee-wrap_2 .guarantee-caption-1 {
+                font-size: {{ block.settings.guarantee_caption_desktop_font_size_2_1 }};
+            }
+            .section-{{ section.id }} .main_gaurntee-wrap_2 .guarantee-caption-2 {
+                font-size: {{ block.settings.guarantee_caption_desktop_font_size_2_2 }};
+            }
+            .section-{{ section.id }} .main_gaurntee-wrap_2 .guarantee-caption a {
+                border-bottom: solid #000;
+            }
+            }
+        {% endstyle %}
+        <div class="gaurntee_container-main" {{ block.shopify_attributes }}>
+            {% if block.settings.guarantee_heading != blank or block.settings.guarantee_info != blank or block.settings.guarantee_caption_1 != blank or block.settings.guarantee_caption_2 != blank %}
+            <div class="main_gaurntee-wrap_1 {{ view }}">
+                <div>
+                {% if block.settings.guarantee_heading != blank %}
+                    <div class="guarantee-heading">{{ block.settings.guarantee_heading }}</div>
+                {% endif %}
+                {% if block.settings.guarantee_info != blank %}
+                    <div class="guarantee-info">{{ block.settings.guarantee_info }}</div>
+                {% endif %}
+                </div>
+                <div>
+                {% if block.settings.guarantee_caption_1 != blank or block.settings.guarantee_caption_2 != blank %}
+                    <div class="guarantee-caption">
+                    {% if block.settings.guarantee_caption_1 != blank %}
+                        <span class="guarantee-caption-1">{{ block.settings.guarantee_caption_1 }}</span>
+                        <span class="guarantee-caption-1" style="font-size: 10px">
+                        <p>APPLIED AT CHECKOUT</p>
+                        </span>
+                    {% endif %}
+                    {% if block.settings.guarantee_caption_2 != blank %}
+                        <span class="guarantee-caption-2">{{ block.settings.guarantee_caption_2 }}</span>
+                    {% endif %}
+                    </div>
+                {% endif %}
+                </div>
+            </div>
+            {% endif %}
+            {% if block.settings.guarantee_heading_2 != blank or block.settings.guarantee_info_2 != blank or block.settings.guarantee_caption_2_1 != blank or block.settings.guarantee_caption_2_2 != blank %}
+            <div class="main_gaurntee-wrap_2 {{ view }}">
+                <div>
+                {% if block.settings.guarantee_heading_2 != blank %}
+                    <div class="guarantee-heading">{{ block.settings.guarantee_heading_2 }}</div>
+                {% endif %}
+                {% if block.settings.guarantee_info_2 != blank %}
+                    <div class="guarantee-info">{{ block.settings.guarantee_info_2 }}</div>
+                {% endif %}
+                </div>
+                <div>
+                {% if block.settings.guarantee_caption_2_1 != blank or block.settings.guarantee_caption_2_2 != blank %}
+                    <div class="guarantee-caption">
+                    {% if block.settings.guarantee_caption_2_1 != blank %}
+                        <span class="guarantee-caption-1">{{ block.settings.guarantee_caption_2_1 }}</span>
+                        <span class="guarantee-caption-1" style="font-size: 10px">
+                            <p>APPLIED AT CHECKOUT</p>
+                        </span>
+                    {% endif %}
+                    {% if block.settings.guarantee_caption_2_2 != blank %}
+                        <span class="guarantee-caption-2">{{ block.settings.guarantee_caption_2_2 }}</span>
+                    {% endif %}
+                    </div>
+                {% endif %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    {% endif %}
+{% endfor %}

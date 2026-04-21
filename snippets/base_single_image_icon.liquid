@@ -1,0 +1,38 @@
+
+{% style %}
+  {% render 'base_single_image_icon_css' %}
+{% endstyle %}
+
+<div class="wwai-isolated-block">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'single_image_icon' -%}
+            <div class="single_image_icon-{{ block.id }}" {{ block.shopify_attributes }}>
+                <div class="product_image-{{ block.id }}">
+                      {%  render 'product_card_carousel', product: product %}
+                </div>
+                <div class="cta_icon-{{ block.id }}">
+                    <product-grid-smart-interaction-button-selector
+                        section_id="shopify-section-{{ section.id }}"
+                        product_group="{{ product.handle }}"
+                      >
+                        <button class="icon_container_block_class">
+                            {%- render 'main_icon',
+                                icon_svg_text: block.settings.cta_icon_svg_text,
+                                icon_url: block.settings.cta_icon_url,
+                                icon_width: block.settings.cta_icon_width_mobile,
+                                icon_height: block.settings.cta_icon_height_mobile,
+                                icon_class: 'cta_icon_icon_block_class',
+                                aria_label: 'icon_aria_label',
+                                loading: 'lazy',
+                                element_id: 'icon_block',
+                                block_type: 'icon',
+                                block_index: forloop.index0
+                            -%}
+                        </button>
+                    </product-grid-smart-interaction-button-selector>
+                </div>
+            </div>
+      {%- endcase -%}
+    {%- endfor -%}
+</div>

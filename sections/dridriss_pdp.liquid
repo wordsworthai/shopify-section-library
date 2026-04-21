@@ -1,0 +1,5012 @@
+<style>
+
+    @media (min-width: 768px) {
+      .wwai_parent_container {
+        position: relative;
+        display: flex;
+      }
+    
+      .wwai_left_container { 
+          position: sticky;
+          height: max-content;
+          top: 0;
+        } 
+    
+      .wwai_right_container {
+          position: sticky;
+      }
+    }
+    .section-{{ section.id }} .active_content_inner {
+      display: flex; 
+      flex-direction: column-reverse;
+    }
+    .section-{{ section.id }} .subscribe_price_container,
+    .section-{{ section.id }} .one_time_price_container {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+  
+    .section-{{ section.id }} .subscribe_frequency_container {
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: left;
+      align-items: flex-start;
+      gap: 10px;
+    }
+  
+    .section-{{ section.id }} .select_container_block_class {
+      padding: 12px 12px;
+      align-items: center;
+      margin: 16px 0 0;
+      width: 100%;
+    }
+  
+    .section-{{ section.id }} .subscribe_select_container {
+      width: 100%;
+    }
+    .section-{{ section.id }} .subscribe_select_container_inner {
+      padding: 0;
+    }
+
+    .section-{{ section.id }} .thumb-media {
+      display: none!important;
+    }
+
+
+    .section-{{ section.id }} .text_icon_list_wrap .base_text_icon_wrapper {
+        row-gap: 8px!important;
+        row-gap: 16px!important;
+    }
+
+    .section-{{ section.id }} .product_price_wrapper {
+        align-items: baseline;
+    }
+
+    .section-{{ section.id }}  carousel-slider.media-wrap pagenation button.page-media-item {
+      border: 2px solid transparent!important;
+    }
+
+    .section-{{ section.id }} carousel-slider.media-wrap pagenation button.page-media-item {
+      background: #fff;
+      opacity: 0.5;
+    }
+    .section-{{ section.id }} carousel-slider.media-wrap pagenation button.page-media-item.active {
+      opacity: 1;
+      background: #fff!important;
+    }
+
+    .section-{{ section.id }} .variant_selector_block,
+    .section-{{ section.id }} quantity-box {
+      display: none !important;
+    }
+    {% for block in section.blocks %}
+      {% if block.type == 'text_link' %}
+        .section-{{ section.id }} .dr_idriss_product_content .text_link-{{ block.id }} {
+          justify-content: start !important;
+        }
+      {% endif %}
+    {% endfor %}
+
+    .section-{{ section.id }} .add-to-cart-text span {
+      text-decoration: line-through;  
+    }
+    .section-{{ section.id }} slider-buttons {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      transform: translateY(-50%);
+      display: flex;
+      justify-content: space-between;
+      margin: 0 10px;
+    }
+    .section-{{ section.id }} slider-buttons svg {
+      width: 40px;
+      height: 40px;
+    }
+
+    {% for block in section.blocks %}
+      {% if block.type == 'product_price' %}
+        .section-{{ section.id }} .product_price-{{ block.id }} .product_compared_price_text_block_class {
+          padding-left: 0px !important;
+        }
+      {% endif %}
+    {% endfor %}
+
+</style>
+  
+{% for block in section.blocks %}
+  {% if block.type == 'main_product' %}
+    {% assign product = block.settings.product_product %}
+  {% endif %}
+{% endfor %}
+<div class="wwai-isolated-section">
+  <section class="section-{{ section.id }}" id="{{ product.title | downcase | handleize }}">
+    <div class="outer_container_class_section">
+      {% for block in section.blocks %}
+        {% if block.type == 'main_product' %}
+          {% assign product = block.settings.product_product %}
+          {% assign product_uid = block.id %}
+          {% assign product_compared_price_content = product.selected_or_first_available_variant.compare_at_price | money_without_trailing_zeros %}
+          {% assign product_sale_price_content = product.selected_or_first_available_variant.price | money_without_trailing_zeros %}
+          <div class="wwai_main_product_content wwai_parent_container flex flex-col {% if section.settings.layout_reverse == true %} md:flex-row-reverse {% else %} md:flex-row {% endif %} "> 
+            <div class="wwai_main_product_gallery wwai_left_container md:w-[50%] w-[100%] flex flex-col gap-[20px]">
+              {%- render 'base_media_carousel', section: section, product: product, product_group: product.handle, show_pagenation: true, show_buttons: true -%}
+            </div>
+            <div class="wwai_main_product_content wwai_right_container flex flex-col gap-[15px] md:w-[50%] w-[100%] p-[24px] pt-[16px] md:p-[48px] dr_idriss_product_content justify-center">
+              
+              {% render 'base_text_link', product: product, section: section %}
+              {% render 'base_title_text', product: product, section: section, title_text_content: product.title %}
+              {% render 'base_star_count_link', product: product, section: section %}
+              {% render 'base_price', 
+                product: product, 
+                section: section, 
+                product_compared_price_content: product_compared_price_content, 
+                product_sale_price_content: product_sale_price_content,
+                show_discount_percentage: block.settings.show_discount_percentage
+              %}
+              {% render 'base_offer_image', section: section %}
+              {% render 'base_text_icon_list', section: section %}
+              {% render 'base_static_text', product: product, section: section %}
+              {% render 'base_variant_selector', product: product, section: section, variant_image_url: true, product_uid: product_uid %}
+              <div class="flex align-center md:gap-[20px] gap-[10px]">
+                {% render 'base_quantity', section: section %}
+                <div class="w-[100%]">
+                  {% render 'base_button_atc', product: product, section: section %}
+                </div>
+              </div>
+              {% render 'base_testimonial', section: section %}
+              {% render 'base_badge_pdp', section: section %}
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" defer></script>
+  
+  
+{% schema %}
+  {
+    "name": "dridriss_main_product",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "layout_reverse",
+        "label": "Layout reverse",
+        "default": false
+      }
+    ],
+    "blocks": [
+      {
+        "type": "main_product",
+        "limit": 1,
+        "name": "Main Product",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Product"
+          },
+          {
+            "type": "header",
+            "content": "Product Name (Product)"
+          },
+          {
+            "id": "product_product",
+            "type": "product",
+            "label": "Product"
+          },
+          {
+            "type": "header",
+            "content": "Badge Text"
+          },
+          {
+            "id": "badge_text_content_1",
+            "type": "textarea",
+            "label": "Badge Text Content 1"
+          },
+          {
+            "id": "badge_container_placement_1",
+            "type": "select",
+            "label": "Badge Container Placement 1",
+            "default": "bottom_left",
+            "options": [
+              {
+                "value": "bottom_left",
+                "label": "Bottom Left"
+              },
+              {
+                "value": "bottom_right",
+                "label": "Bottom Right"
+              },
+              {
+                "value": "top_left",
+                "label": "Top Left"
+              },
+              {
+                "value": "top_right",
+                "label": "Top Right"
+              }
+            ]
+          },
+          {
+            "id": "badge_text_content_2",
+            "type": "textarea",
+            "label": "Badge Text Content 2"
+          },
+          {
+            "id": "badge_container_placement_2",
+            "type": "select",
+            "label": "Badge Container Placement 2",
+            "default": "bottom_left",
+            "options": [
+              {
+                "value": "bottom_left",
+                "label": "Bottom Left"
+              },
+              {
+                "value": "bottom_right",
+                "label": "Bottom Right"
+              },
+              {
+                "value": "top_left",
+                "label": "Top Left"
+              },
+              {
+                "value": "top_right",
+                "label": "Top Right"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Product Star"
+          },
+          {
+            "id": "star_rating",
+            "type": "range",
+            "label": "Rating",
+            "default": 5,
+            "min": 0,
+            "max": 5,
+            "step": 0.1
+          },
+          {
+            "type": "header",
+            "content": "Product Star Count Text"
+          },
+          {
+            "id": "star_count_text_content",
+            "type": "richtext",
+            "label": "Product Star Count Text Content",
+            "default": "<p>(100+)</p>"
+          },
+          {
+            "type": "header",
+            "content": "Product Description"
+          },
+          {
+            "id": "product_description",
+            "type": "textarea",
+            "label": "Product Description"
+          }
+        ]
+      },
+      {
+          "type": "product_star_count_link",
+          "name": "Product Star Count Link",
+          "settings": [
+            {
+              "type": "header",
+              "content": "Product Star"
+            },
+            {
+              "type": "header",
+              "content": "Icon Content (Product Star)"
+            },
+            {
+              "id": "product_star_custom_svg",
+              "type": "html",
+              "label": "Custom Svg"
+            },
+            {
+              "id": "product_star_custom_svg_url",
+              "type": "text",
+              "label": "Custom Svg Url",
+              "default": "star.svg"
+            },
+            {
+              "id": "product_star_custom_half_svg",
+              "type": "html",
+              "label": "Custom Half Svg"
+            },
+            {
+              "id": "product_star_custom_half_svg_url",
+              "type": "text",
+              "label": "Custom Half Svg Url",
+              "default": "star.svg"
+            },
+            {
+              "id": "product_star_custom_empty_svg",
+              "type": "html",
+              "label": "Custom Empty Svg"
+            },
+            {
+              "id": "product_star_custom_empty_svg_url",
+              "type": "text",
+              "label": "Custom Empty Svg Url",
+              "default": "star.svg"
+            },
+            {
+              "type": "header",
+              "content": "Star Content (Product Star Block)"
+            },
+            {
+              "id": "product_star_rating",
+              "type": "range",
+              "label": "Rating",
+              "default": 5,
+              "min": 0,
+              "max": 5,
+              "step": 0.1
+            },
+            {
+              "type": "header",
+              "content": "Star Styles (Product Star Block)"
+            },
+            {
+              "id": "product_star_fill",
+              "type": "color",
+              "label": "Fill",
+              "default": "transparent"
+            },
+            {
+              "id": "product_star_stroke",
+              "type": "color",
+              "label": "Stroke",
+              "default": "transparent"
+            },
+            {
+              "id": "product_star_width",
+              "type": "range",
+              "label": "Width",
+              "default": 24,
+              "min": 5,
+              "max": 48,
+              "step": 1
+            },
+            {
+              "id": "product_star_height",
+              "type": "range",
+              "label": "Height",
+              "default": 24,
+              "min": 8,
+              "max": 48,
+              "step": 1
+            },
+            {
+              "id": "product_star_stop_fill",
+              "type": "color",
+              "label": "Stop Fill",
+              "default": "transparent"
+            },
+            {
+              "type": "header",
+              "content": "Count Link Block"
+            },
+            {
+              "type": "header",
+              "content": "Count Link Content (Count Link Block)"
+            },
+            {
+              "id": "star_count_link_href",
+              "type": "url",
+              "label": "Href"
+            },
+            {
+              "id": "star_count_link_text_content",
+              "type": "richtext",
+              "label": "Text Content",
+              "default": "<p>Click Here</p>"
+            },
+            {
+              "type": "header",
+              "content": "Count Link Styles (Count Link Block)"
+            },
+            {
+              "id": "star_count_link_text_transform",
+              "type": "select",
+              "label": "Text Transform",
+              "default": "none",
+              "options": [
+                {
+                  "value": "none",
+                  "label": "None"
+                },
+                {
+                  "value": "uppercase",
+                  "label": "Uppercase"
+                },
+                {
+                  "value": "lowercase",
+                  "label": "Lowercase"
+                },
+                {
+                  "value": "capitalize",
+                  "label": "Capitalize"
+                }
+              ]
+            },
+            {
+              "id": "star_count_link_text_align_mobile",
+              "type": "select",
+              "label": "Text Align (Mobile)",
+              "default": "left",
+              "options": [
+                {
+                  "value": "left",
+                  "label": "Left"
+                },
+                {
+                  "value": "center",
+                  "label": "Center"
+                },
+                {
+                  "value": "right",
+                  "label": "Right"
+                },
+                {
+                  "value": "justify",
+                  "label": "Justify"
+                }
+              ]
+            },
+            {
+              "id": "star_count_link_text_align_desktop",
+              "type": "select",
+              "label": "Text Align (Desktop)",
+              "default": "left",
+              "options": [
+                {
+                  "value": "left",
+                  "label": "Left"
+                },
+                {
+                  "value": "center",
+                  "label": "Center"
+                },
+                {
+                  "value": "right",
+                  "label": "Right"
+                },
+                {
+                  "value": "justify",
+                  "label": "Justify"
+                }
+              ]
+            },
+            {
+              "id": "star_count_link_line_height",
+              "type": "text",
+              "label": "Line Height",
+              "default": "normal"
+            },
+            {
+              "id": "star_count_link_color",
+              "type": "color",
+              "label": "Color",
+              "default": "#000000"
+            },
+            {
+              "id": "star_count_link_font_style",
+              "type": "select",
+              "label": "Font Style",
+              "default": "none",
+              "options": [
+                {
+                  "value": "none",
+                  "label": "None"
+                },
+                {
+                  "value": "normal",
+                  "label": "Normal"
+                },
+                {
+                  "value": "italic",
+                  "label": "Italic"
+                },
+                {
+                  "value": "oblique",
+                  "label": "Oblique"
+                }
+              ]
+            },
+            {
+              "id": "star_count_link_underline",
+              "type": "select",
+              "label": "Underline",
+              "default": "hover",
+              "options": [
+                {
+                  "value": "false",
+                  "label": "False"
+                },
+                {
+                  "value": "true",
+                  "label": "True"
+                },
+                {
+                  "value": "hover",
+                  "label": "Hover"
+                }
+              ]
+            },
+            {
+              "id": "star_count_link_underline_color",
+              "type": "color",
+              "label": "Underline Color",
+              "default": "#000000"
+            },
+            {
+              "id": "star_count_link_letter_spacing",
+              "type": "text",
+              "label": "Letter Spacing",
+              "default": "none"
+            },
+            {
+              "type": "header",
+              "content": "Link Content Styles (Link Block)"
+            },
+            {
+              "id": "star_count_link_font_size_mobile",
+              "type": "range",
+              "label": "Font Size (Mobile)",
+              "default": 16.0,
+              "min": 8.0,
+              "max": 80.0,
+              "step": 1.0
+            },
+            {
+              "id": "star_count_link_font_size_desktop",
+              "type": "range",
+              "label": "Font Size (Desktop)",
+              "default": 16.0,
+              "min": 8.0,
+              "max": 80.0,
+              "step": 1.0
+            },
+            {
+              "id": "star_count_link_font_family_font_weight",
+              "type": "select",
+              "label": "Font Family|Font Weight",
+              "default": "GT America mono|400",
+              "options": [
+                {
+                  "value": "GT America mono|400",
+                  "label": "GT America mono 400"
+                },
+                {
+                  "value": "GT America mono|500",
+                  "label": "GT America mono 500"
+                },
+                {
+                  "value": "GT Super Text|400",
+                  "label": "GT Super Text 400"
+                },
+                {
+                  "value": "GT Super Text|500",
+                  "label": "GT Super Text 500"
+                },
+                {
+                  "value": "GT America|400",
+                  "label": "GT America 400"
+                },
+                {
+                  "value": "GT America|500",
+                  "label": "GT America 500"
+                },
+                {
+                  "value": "GT Super Display|400",
+                  "label": "GT Super Display 400"
+                },
+                {
+                  "value": "GT Super Display|500",
+                  "label": "GT Super Display 500"
+                }
+              ]
+            },
+            {
+              "type": "header",
+              "content": "Link Styles Hover (Link Block)"
+            },
+            {
+              "id": "star_count_link_color_hover",
+              "type": "color",
+              "label": "Color:Hover",
+              "default": "transparent"
+            },          
+          ]
+      },
+      {
+        "type": "title_text",
+        "name": "Title Text",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Title Text"
+          },
+          {
+            "type": "header",
+            "content": "Title Text Content Styles"
+          },
+          {
+            "id": "title_text_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "GT America mono|400",
+            "options": [
+              {
+                "value": "GT America mono|400",
+                "label": "GT America mono 400"
+              },
+              {
+                "value": "GT America mono|500",
+                "label": "GT America mono 500"
+              },
+              {
+                "value": "GT Super Text|400",
+                "label": "GT Super Text 400"
+              },
+              {
+                "value": "GT Super Text|500", 
+                "label": "GT Super Text 500"
+              },
+              {
+                "value": "GT America|400",
+                "label": "GT America 400"
+              },
+              {
+                "value": "GT America|500",
+                "label": "GT America 500"
+              },
+              {
+                "value": "GT Super Display|400",
+                "label": "GT Super Display 400"
+              },
+              {
+                "value": "GT Super Display|500",
+                "label": "GT Super Display 500"
+              }
+            ]
+          },
+          {
+            "id": "title_text_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 20,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "title_text_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 28,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Title Text Styles"
+          },
+          {
+            "id": "title_text_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "uppercase",
+                "label": "Uppercase"
+              },
+              {
+                "value": "lowercase",
+                "label": "Lowercase"
+              },
+              {
+                "value": "capitalize",
+                "label": "Capitalize"
+              }
+            ]
+          },
+          {
+            "id": "title_text_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+          },
+          {
+            "id": "title_text_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "normal",
+                "label": "Normal"
+              },
+              {
+                "value": "italic",
+                "label": "Italic"
+              },
+              {
+                "value": "oblique",
+                "label": "Oblique"
+              }
+            ]
+          },
+          {
+            "id": "title_text_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+          },
+          {
+            "id": "title_text_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+          },
+          {
+            "id": "title_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "justify",
+                "label": "Justify"
+              }
+            ]
+          },
+          {
+            "id": "title_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "justify",
+                "label": "Justify"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "button",
+        "name": "Button",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Button Block"
+          },
+          {
+            "type": "header",
+            "content": "Button Content"
+          },
+          {
+            "id": "button_block_text_content",
+            "type": "richtext",
+            "label": "Text Content",
+            "default": "<p>Click Me</p>"
+          },
+          {
+            "type": "header",
+            "content": "Button Styles"
+          },
+          {
+            "id": "button_block_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+              { "value": "none", "label": "None" },
+              { "value": "uppercase", "label": "Uppercase" },
+              { "value": "lowercase", "label": "Lowercase" },
+              { "value": "capitalize", "label": "Capitalize" }
+            ]
+          },
+          {
+            "id": "button_block_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+              { "value": "left", "label": "Left" },
+              { "value": "center", "label": "Center" },
+              { "value": "right", "label": "Right" },
+              { "value": "justify", "label": "Justify" }
+            ]
+          },
+          {
+            "id": "button_block_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+              { "value": "left", "label": "Left" },
+              { "value": "center", "label": "Center" },
+              { "value": "right", "label": "Right" },
+              { "value": "justify", "label": "Justify" }
+            ]
+          },
+          {
+            "id": "button_block_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+          },
+          {
+            "id": "button_block_color",
+            "type": "color",
+            "label": "Text Color",
+            "default": "#000000"
+          },
+          {
+            "id": "button_block_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+              { "value": "none", "label": "None" },
+              { "value": "normal", "label": "Normal" },
+              { "value": "italic", "label": "Italic" },
+              { "value": "oblique", "label": "Oblique" }
+            ]
+          },
+          {
+            "id": "button_block_underline",
+            "type": "select",
+            "label": "Underline",
+            "default": "hover",
+            "options": [
+              { "value": "false", "label": "False" },
+              { "value": "true", "label": "True" },
+              { "value": "hover", "label": "Hover" }
+            ]
+          },
+          {
+            "id": "button_block_underline_color",
+            "type": "color",
+            "label": "Underline Color",
+            "default": "#000000"
+          },
+          {
+            "id": "button_block_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+          },
+          {
+            "type": "header",
+            "content": "Button Content Styles"
+          },
+          {
+            "id": "button_block_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+          },
+          {
+            "id": "button_block_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+          },
+          {
+            "id": "button_block_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "GT America mono|400",
+            "options": [
+              {
+                "value": "GT America mono|400",
+                "label": "GT America mono 400"
+              },
+              {
+                "value": "GT America mono|500",
+                "label": "GT America mono 500"
+              },
+              {
+                "value": "GT Super Text|400",
+                "label": "GT Super Text 400"
+              },
+              {
+                "value": "GT Super Text|500",
+                "label": "GT Super Text 500"
+              },
+              {
+                "value": "GT America|400",
+                "label": "GT America 400"
+              }, 
+              {
+                "value": "GT America|500",
+                "label": "GT America 500"
+              },
+              {
+                "value": "GT Super Display|400",
+                "label": "GT Super Display 400"
+              },
+              {
+                "value": "GT Super Display|500",
+                "label": "GT Super Display 500"
+              }
+            ]
+          },
+          {
+            "id": "button_block_background_color",
+            "type": "color_background",
+            "label": "Background Color",
+            "default": "transparent"
+          },
+          {
+            "id": "button_block_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+          },
+          {
+            "id": "button_block_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 0.0,
+            "min": -1.0,
+            "max": 99.0,
+            "step": 1.0
+          },
+          {
+            "id": "button_block_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 10.0,
+            "step": 1.0
+          },
+          {
+            "id": "button_block_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "solid",
+                "label": "Solid"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Button Hover Styles"
+          },
+          {
+            "id": "button_block_color_hover",
+            "type": "color",
+            "label": "Text Color: Hover",
+            "default": "transparent"
+          },
+          {
+            "id": "button_block_background_color_hover",
+            "type": "color",
+            "label": "Background Color: Hover",
+            "default": "transparent"
+          },
+          {
+            "id": "button_block_border_color_hover",
+            "type": "color",
+            "label": "Border Color: Hover",
+            "default": "transparent"
+          },
+          {
+            "type": "header",
+            "content": "Button Padding"
+          },
+          {
+            "id": "button_block_fullwidth",
+            "type": "checkbox",
+            "label": "Fullwidth",
+            "default": false
+          },
+          {
+            "id": "button_block_padding_top_mobile",
+            "type": "range",
+            "label": "Padding Top (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98,
+            "step": 1.0
+          },
+          {
+            "id": "button_block_padding_top_desktop",
+            "type": "range",
+            "label": "Padding Top (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98,
+            "step": 1.0
+          },
+          {
+            "id": "button_block_padding_bottom_mobile",
+            "type": "range",
+            "label": "Padding Bottom (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98,
+            "step": 1.0
+          },
+          {
+            "id": "button_block_padding_bottom_desktop",
+            "type": "range",
+            "label": "Padding Bottom (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98,
+            "step": 1.0
+          },
+          {
+            "id": "button_block_padding_right_mobile",
+            "type": "range",
+            "label": "Padding Right (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98,
+            "step": 1.0
+          },
+          {
+            "id": "button_block_padding_right_desktop",
+            "type": "range",
+            "label": "Padding Right (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98,
+            "step": 1.0
+          },
+          {
+            "id": "button_block_padding_left_mobile",
+            "type": "range",
+            "label": "Padding Left (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98,
+            "step": 1.0
+          },
+          {
+            "id": "button_block_padding_left_desktop",
+            "type": "range",
+            "label": "Padding Left (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98,
+            "step": 1.0
+          }
+        ]
+      },
+      {
+        "type": "variant_selector",
+        "name": "Variant selector",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Variant selector"
+          },
+          {
+            "type": "header",
+            "content": "Text Content (Product Color Label)"
+          },
+          {
+            "id": "product_color_label_text_content",
+            "type": "richtext",
+            "label": "Text Content",
+            "default": "<p></p>"
+          },
+          {
+            "type": "header",
+            "content": "Color Label Styles"
+          },
+          {
+            "id": "color_label_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "GT America mono|400",
+            "options": [
+              {
+                "value": "GT America mono|400",
+                "label": "GT America mono 400"
+              },
+              {
+                "value": "GT America mono|500",
+                "label": "GT America mono 500"
+              },
+              {
+                "value": "GT Super Text|400",
+                "label": "GT Super Text 400"
+              },
+              {
+                "value": "GT Super Text|500",
+                "label": "GT Super Text 500"
+              },
+              {
+                "value": "GT America|400",
+                "label": "GT America 400"
+              },
+              {
+                "value": "GT America|500", 
+                "label": "GT America 500"
+              },
+              {
+                "value": "GT Super Display|400",
+                "label": "GT Super Display 400"
+              },
+              {
+                "value": "GT Super Display|500",
+                "label": "GT Super Display 500"
+              }
+            ]
+          },
+          {
+            "id": "color_label_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 14,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "color_label_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "color_label_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+              { "value": "none", "label": "None" },
+              { "value": "uppercase", "label": "Uppercase" },
+              { "value": "lowercase", "label": "Lowercase" },
+              { "value": "capitalize", "label": "Capitalize" }
+            ]
+          },
+          {
+            "id": "color_label_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+          },
+          {
+            "id": "color_label_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+              { "value": "none", "label": "None" },
+              { "value": "normal", "label": "Normal" },
+              { "value": "italic", "label": "Italic" },
+              { "value": "oblique", "label": "Oblique" }
+            ]
+          },
+          {
+            "id": "color_label_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "normal"
+          },
+          {
+            "id": "color_label_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+          },
+          {
+            "id": "color_label_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+              { "value": "left", "label": "Left" },
+              { "value": "center", "label": "Center" },
+              { "value": "right", "label": "Right" },
+              { "value": "justify", "label": "Justify" }
+            ]
+          },
+          {
+            "id": "color_label_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+              { "value": "left", "label": "Left" },
+              { "value": "center", "label": "Center" },
+              { "value": "right", "label": "Right" },
+              { "value": "justify", "label": "Justify" }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Variant Text Styles"
+          },
+          {
+            "id": "variant_text_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "GT America mono|400",
+            "options": [
+              {
+                "value": "GT America mono|400",
+                "label": "GT America mono 400"
+              },
+              {
+                "value": "GT America mono|500",
+                "label": "GT America mono 500"
+              },
+              {
+                "value": "GT Super Text|400",
+                "label": "GT Super Text 400"
+              },
+              {
+                "value": "GT Super Text|500",
+                "label": "GT Super Text 500"
+              },
+              {
+                "value": "GT America|400",
+                "label": "GT America 400"
+              },
+              {
+                "value": "GT America|500",
+                "label": "GT America 500"
+              },
+              {
+                "value": "GT Super Display|400",
+                "label": "GT Super Display 400"
+              },
+              {
+                "value": "GT Super Display|500",
+                "label": "GT Super Display 500"
+              }
+            ]
+          },
+          {
+            "id": "variant_text_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 14,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "variant_text_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "variant_text_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+              { "value": "none", "label": "None" },
+              { "value": "uppercase", "label": "Uppercase" },
+              { "value": "lowercase", "label": "Lowercase" },
+              { "value": "capitalize", "label": "Capitalize" }
+            ]
+          },
+          {
+            "id": "variant_text_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+          },
+          {
+            "id": "variant_text_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+              { "value": "none", "label": "None" },
+              { "value": "normal", "label": "Normal" },
+              { "value": "italic", "label": "Italic" },
+              { "value": "oblique", "label": "Oblique" }
+            ]
+          },
+          {
+            "id": "variant_text_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "normal"
+          },
+          {
+            "id": "variant_text_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+          },
+          {
+            "id": "variant_text_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+              { "value": "left", "label": "Left" },
+              { "value": "center", "label": "Center" },
+              { "value": "right", "label": "Right" },
+              { "value": "justify", "label": "Justify" }
+            ]
+          },
+          {
+            "id": "variant_text_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+              { "value": "left", "label": "Left" },
+              { "value": "center", "label": "Center" },
+              { "value": "right", "label": "Right" },
+              { "value": "justify", "label": "Justify" }
+            ]
+          },        
+          {
+            "type": "header",
+            "content": "Variant pill Container"
+          },
+          {
+            "type": "header",
+            "content": "Container Styles (Variant pill)"
+          },
+          {
+            "id": "variant_container_background_color",
+            "type": "color_background",
+            "label": "Background Color",
+            "default": "transparent"
+          },
+          {
+            "id": "variant_container_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+          },
+          {
+            "id": "variant_container_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 99.0,
+            "step": 1.0
+          },
+          {
+            "id": "variant_container_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 10.0,
+            "step": 1.0
+          },
+          {
+            "id": "variant_container_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+              { "value": "none", "label": "None" },
+              { "value": "solid", "label": "Solid" },
+              { "value": "dashed", "label": "Dashed" },
+              { "value": "dotted", "label": "Dotted" },
+              { "value": "double", "label": "Double" }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Variant Active Pill"
+          },
+          {
+            "id": "variant_active_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+          },
+          {
+            "id": "variant_container_active_background_color",
+            "type": "color_background",
+            "label": "Active Background Color",
+            "default": "transparent"
+          },
+          {
+            "id": "variant_container_active_border_color",
+            "type": "color",
+            "label": "Active Border Color",
+            "default": "transparent"
+          },
+          {
+            "type": "header",
+            "content": "Variant Save Text"
+          },
+          {
+            "id": "variant_save_text_1",
+            "type": "text",
+            "label": "Save Text 1"
+          },
+          {
+            "id": "variant_save_text_map_1",
+            "type": "text",
+            "label": "Map to Variant Title 1"
+          },
+          {
+            "id": "variant_save_text_2",
+            "type": "text",
+            "label": "Save Text 2"
+          },
+          {
+            "id": "variant_save_text_map_2",
+            "type": "text",
+            "label": "Map to Variant Title 2"
+          },
+          {
+            "id": "variant_save_text_3",
+            "type": "text",
+            "label": "Save Text 3"
+          },
+          {
+            "id": "variant_save_text_map_3",
+            "type": "text",
+            "label": "Map to Variant Title 3"
+          },
+          {
+            "id": "variant_save_text_4",
+            "type": "text",
+            "label": "Save Text 4"
+          },
+          {
+            "id": "variant_save_text_map_4",
+            "type": "text",
+            "label": "Map to Variant Title 4"
+          },
+          {
+            "id": "variant_save_text_5",
+            "type": "text",
+            "label": "Save Text 5"
+          },
+          {
+            "id": "variant_save_text_map_5",
+            "type": "text",
+            "label": "Map to Variant Title 5"
+          },
+          {
+            "id": "variant_save_text_6",
+            "type": "text",
+            "label": "Save Text 6"
+          },
+          {
+            "id": "variant_save_text_map_6",
+            "type": "text",
+            "label": "Map to Variant Title 6"
+          },
+          {
+            "type": "header",
+            "content": "Text Styles (Variant Save Text)"
+          },
+          {
+            "id": "variant_save_text_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "GT America mono|400",
+            "options": [
+              {
+                "value": "GT America mono|400",
+                "label": "GT America mono 400"
+              },
+              {
+                "value": "GT America mono|500",
+                "label": "GT America mono 500"
+              },
+              {
+                "value": "GT Super Text|400",
+                "label": "GT Super Text 400"
+              },
+              {
+                "value": "GT Super Text|500",
+                "label": "GT Super Text 500"
+              },
+              {
+                "value": "GT America|400",
+                "label": "GT America 400"
+              },
+              {
+                "value": "GT America|500",
+                "label": "GT America 500"
+              },
+              {
+                "value": "GT Super Display|400",
+                "label": "GT Super Display 400"
+              },
+              {
+                "value": "GT Super Display|500",
+                "label": "GT Super Display 500"
+              }
+            ]
+          },
+          {
+            "id": "variant_save_text_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 10,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "variant_save_text_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16,
+            "min": 10,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "variant_save_text_color",
+            "type": "color",
+            "label": "Font Color",
+            "default": "#000000"
+          },
+          {
+            "id": "variant_save_text_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "1.4"
+          },
+          {
+            "id": "variant_save_text_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+              { "value": "none", "label": "None" },
+              { "value": "capitalize", "label": "Capitalize" },
+              { "value": "uppercase", "label": "Uppercase" },
+              { "value": "lowercase", "label": "Lowercase" }
+            ]
+          },
+          {
+            "id": "variant_save_text_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+              { "value": "none", "label": "None" },
+              { "value": "italic", "label": "Italic" }
+            ]
+          },
+          {
+            "id": "variant_save_text_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "normal"
+          },
+          {
+            "id": "variant_save_text_text_align_desktop",
+            "type": "select",
+            "label": "Text Alignment (Desktop)",
+            "default": "left",
+            "options": [
+              { "value": "left", "label": "Left" },
+              { "value": "center", "label": "Center" },
+              { "value": "right", "label": "Right" }
+            ]
+          },
+          {
+            "id": "variant_save_text_text_align_mobile",
+            "type": "select",
+            "label": "Text Alignment (Mobile)",
+            "default": "left",
+            "options": [
+              { "value": "left", "label": "Left" },
+              { "value": "center", "label": "Center" },
+              { "value": "right", "label": "Right" }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Variant Save Text Container"
+          },
+          {
+            "id": "variant_save_text_container_background_color",
+            "type": "color_background",
+            "label": "Background Color",
+            "default": "transparent"
+          },
+          {
+            "id": "variant_save_text_container_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 20.0,
+            "step": 1.0
+          },
+          {
+            "id": "variant_save_text_container_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+              { "value": "none", "label": "None" },
+              { "value": "solid", "label": "Solid" },
+              { "value": "dashed", "label": "Dashed" },
+              { "value": "dotted", "label": "Dotted" },
+              { "value": "double", "label": "Double" }
+            ]
+          },
+          {
+            "id": "variant_save_text_container_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+          },
+          {
+            "id": "variant_save_text_container_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 99.0,
+            "step": 1.0
+          },
+          {
+            "type": "header",
+            "content": "Variant Save Active State"
+          },
+          {
+            "id": "variant_save_text_active_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+          },
+          {
+            "id": "variant_save_text_active_container_background_color",
+            "type": "color_background",
+            "label": "Background Color",
+            "default": "transparent"
+          },
+          {
+            "id": "variant_save_text_active_container_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+          }        
+        ]
+      },
+      {
+          "type": "static_text",
+          "name": "Static Text",
+          "settings": [
+            {
+              "type": "header",
+              "content": "Static Text"
+            },
+            {
+                "id": "static_text_content",
+                "type": "richtext",
+                "label": "Static Text Content",
+                "default": "<p></p>"
+            },
+            {
+              "type": "header",
+              "content": "Static Text Content Styles"
+            },
+            {
+              "id": "static_text_font_family_font_weight",
+              "type": "select",
+              "label": "Font Family|Font Weight",
+              "default": "GT America mono|400",
+              "options": [
+                {
+                  "value": "GT America mono|400",
+                  "label": "GT America mono 400"
+                },
+                {
+                  "value": "GT America mono|500",
+                  "label": "GT America mono 500"
+                },
+                {
+                  "value": "GT Super Text|400",
+                  "label": "GT Super Text 400"
+                },
+                {
+                  "value": "GT Super Text|500",
+                  "label": "GT Super Text 500"
+                },
+                {
+                  "value": "GT America|400",
+                  "label": "GT America 400"
+                },
+                {
+                  "value": "GT America|500",
+                  "label": "GT America 500"
+                },
+                {
+                  "value": "GT Super Display|400",
+                  "label": "GT Super Display 400"
+                },
+                {
+                  "value": "GT Super Display|500",
+                  "label": "GT Super Display 500"
+                }
+              ]
+            },
+            {
+              "id": "static_text_font_size_mobile",
+              "type": "range",
+              "label": "Font Size (Mobile)",
+              "default": 20,
+              "min": 8,
+              "max": 80,
+              "step": 1
+            },
+            {
+              "id": "static_text_font_size_desktop",
+              "type": "range",
+              "label": "Font Size (Desktop)",
+              "default": 28,
+              "min": 8,
+              "max": 80,
+              "step": 1
+            },
+            {
+              "type": "header",
+              "content": "Static Text Styles"
+            },
+            {
+              "id": "static_text_text_transform",
+              "type": "select",
+              "label": "Text Transform",
+              "default": "none",
+              "options": [
+                {
+                  "value": "none",
+                  "label": "None"
+                },
+                {
+                  "value": "uppercase",
+                  "label": "Uppercase"
+                },
+                {
+                  "value": "lowercase",
+                  "label": "Lowercase"
+                },
+                {
+                  "value": "capitalize",
+                  "label": "Capitalize"
+                }
+              ]
+            },
+            {
+              "id": "static_text_color",
+              "type": "color",
+              "label": "Color",
+              "default": "#000000"
+            },
+            {
+              "id": "static_text_font_style",
+              "type": "select",
+              "label": "Font Style",
+              "default": "none",
+              "options": [
+                {
+                  "value": "none",
+                  "label": "None"
+                },
+                {
+                  "value": "normal",
+                  "label": "Normal"
+                },
+                {
+                  "value": "italic",
+                  "label": "Italic"
+                },
+                {
+                  "value": "oblique",
+                  "label": "Oblique"
+                }
+              ]
+            },
+            {
+              "id": "static_text_letter_spacing",
+              "type": "text",
+              "label": "Letter Spacing",
+              "default": "none"
+            },
+            {
+              "id": "static_text_line_height",
+              "type": "text",
+              "label": "Line Height",
+              "default": "normal"
+            },
+            {
+              "id": "static_text_align_mobile",
+              "type": "select",
+              "label": "Text Align (Mobile)",
+              "default": "left",
+              "options": [
+                {
+                  "value": "left",
+                  "label": "Left"
+                },
+                {
+                  "value": "center",
+                  "label": "Center"
+                },
+                {
+                  "value": "right",
+                  "label": "Right"
+                },
+                {
+                  "value": "justify",
+                  "label": "Justify"
+                }
+              ]
+            },
+            {
+              "id": "static_text_align_desktop",
+              "type": "select",
+              "label": "Text Align (Desktop)",
+              "default": "left",
+              "options": [
+                {
+                  "value": "left",
+                  "label": "Left"
+                },
+                {
+                  "value": "center",
+                  "label": "Center"
+                },
+                {
+                  "value": "right",
+                  "label": "Right"
+                },
+                {
+                  "value": "justify",
+                  "label": "Justify"
+                }
+              ]
+            }
+          ]
+      },
+      {
+          "type": "text_icon_list",
+          "name": "Text Icon List",
+          "settings": [
+            {
+              "type": "header",
+              "content": "Icon Text and Icon"
+            },
+            {
+              "id": "icon_text_columns",
+              "type": "select",
+              "label": "Number of Columns",
+              "default": "2",
+              "options": [
+                {
+                  "value": "1",
+                  "label": "1"
+                },
+                {
+                  "value": "2",
+                  "label": "2"
+                },
+                {
+                  "value": "justify",
+                  "label": "justify"
+                }
+              ]
+            },
+            {
+              "id": "icon_text_content_1",
+              "type": "richtext",
+              "label": "Icon Text Content 1",
+              "default": "<p></p>"
+            },
+            {
+              "id": "text_icon_svg_text_1",
+              "type": "html",
+              "label": "Svg 1"
+            },
+            {
+              "id": "text_icon_url_1",
+              "type": "text",
+              "label": "Url 1"
+            },
+            {
+              "id": "icon_text_content_2",
+              "type": "richtext",
+              "label": "Icon Text Content 2",
+              "default": "<p></p>"
+            },
+            {
+              "id": "text_icon_svg_text_2",
+              "type": "html",
+              "label": "Svg 2"
+            },
+  
+            {
+              "id": "text_icon_url_2",
+              "type": "text",
+              "label": "Url 2"
+            },
+            {
+              "id": "icon_text_content_3",
+              "type": "richtext",
+              "label": "Icon Text Content 3",
+              "default": "<p></p>"
+            },
+            {
+              "id": "text_icon_svg_text_3",
+              "type": "html",
+              "label": "Svg 3"
+            },
+            {
+              "id": "text_icon_url_3",
+              "type": "text",
+              "label": "Url 3"
+            },
+            {
+              "id": "icon_text_content_4",
+              "type": "richtext",
+              "label": "Icon Text Content 4",
+              "default": "<p></p>"
+            },
+            {
+              "id": "text_icon_svg_text_4",
+              "type": "html",
+              "label": "Svg 4"
+            },
+            {
+              "id": "text_icon_url_4",
+              "type": "text",
+              "label": "Url 4"
+            },
+            {
+              "id": "icon_text_content_5",
+              "type": "richtext",
+              "label": "Icon Text Content 5",
+              "default": "<p></p>"
+            },
+            {
+              "id": "text_icon_svg_text_5",
+              "type": "html",
+              "label": "Svg 5"
+            },
+            {
+              "id": "text_icon_url_5",
+              "type": "text",
+              "label": "Url 5"
+            },
+            {
+              "id": "icon_text_content_6",
+              "type": "richtext",
+              "label": "Icon Text Content 6",
+              "default": "<p></p>"
+            },
+            {
+              "id": "text_icon_svg_text_6",
+              "type": "html",
+              "label": "Svg 6"
+            },
+            {
+              "id": "text_icon_url_6",
+              "type": "text",
+              "label": "Url 6"
+            },
+            {
+              "type": "header",
+              "content": "Icon Text Content Styles"
+            },
+            {
+              "id": "icon_text_font_family_font_weight",
+              "type": "select",
+              "label": "Font Family|Font Weight",
+              "default": "GT America mono|400",
+              "options": [
+                {
+                  "value": "GT America mono|400",
+                  "label": "GT America mono 400"
+                },
+                {
+                  "value": "GT America mono|500",
+                  "label": "GT America mono 500"
+                },
+                {
+                  "value": "GT Super Text|400",
+                  "label": "GT Super Text 400"
+                },
+                {
+                  "value": "GT Super Text|500",
+                  "label": "GT Super Text 500"
+                },
+                {
+                  "value": "GT America|400",
+                  "label": "GT America 400"
+                },
+                {
+                  "value": "GT America|500",
+                  "label": "GT America 500"
+                },
+                {
+                  "value": "GT Super Display|400",
+                  "label": "GT Super Display 400"
+                },
+                {
+                  "value": "GT Super Display|500",
+                  "label": "GT Super Display 500"
+                }
+              ]
+            },
+            {
+              "id": "icon_text_font_size_mobile",
+              "type": "range",
+              "label": "Font Size (Mobile)",
+              "default": 20,
+              "min": 8,
+              "max": 80,
+              "step": 1
+            },
+            {
+              "id": "icon_text_font_size_desktop",
+              "type": "range",
+              "label": "Font Size (Desktop)",
+              "default": 28,
+              "min": 8,
+              "max": 80,
+              "step": 1
+            },
+            {
+              "type": "header",
+              "content": "Icon Text Styles"
+            },
+            {
+              "id": "icon_text_text_transform",
+              "type": "select",
+              "label": "Text Transform",
+              "default": "none",
+              "options": [
+                {
+                  "value": "none",
+                  "label": "None"
+                },
+                {
+                  "value": "uppercase",
+                  "label": "Uppercase"
+                },
+                {
+                  "value": "lowercase",
+                  "label": "Lowercase"
+                },
+                {
+                  "value": "capitalize",
+                  "label": "Capitalize"
+                }
+              ]
+            },
+            {
+              "id": "icon_text_color",
+              "type": "color",
+              "label": "Color",
+              "default": "#000000"
+            },
+            {
+              "id": "icon_text_font_style",
+              "type": "select",
+              "label": "Font Style",
+              "default": "none",
+              "options": [
+                {
+                  "value": "none",
+                  "label": "None"
+                },
+                {
+                  "value": "normal",
+                  "label": "Normal"
+                },
+                {
+                  "value": "italic",
+                  "label": "Italic"
+                },
+                {
+                  "value": "oblique",
+                  "label": "Oblique"
+                }
+              ]
+            },
+            {
+              "id": "icon_text_letter_spacing",
+              "type": "text",
+              "label": "Letter Spacing",
+              "default": "none"
+            },
+            {
+              "id": "icon_text_line_height",
+              "type": "text",
+              "label": "Line Height",
+              "default": "normal"
+            },
+            {
+              "id": "icon_text_align_mobile",
+              "type": "select",
+              "label": "Text Align (Mobile)",
+              "default": "left",
+              "options": [
+                {
+                  "value": "left",
+                  "label": "Left"
+                },
+                {
+                  "value": "center",
+                  "label": "Center"
+                },
+                {
+                  "value": "right",
+                  "label": "Right"
+                },
+                {
+                  "value": "justify",
+                  "label": "Justify"
+                }
+              ]
+            },
+            {
+              "id": "icon_text_align_desktop",
+              "type": "select",
+              "label": "Text Align (Desktop)",
+              "default": "left",
+              "options": [
+                {
+                  "value": "left",
+                  "label": "Left"
+                },
+                {
+                  "value": "center",
+                  "label": "Center"
+                },
+                {
+                  "value": "right",
+                  "label": "Right"
+                },
+                {
+                  "value": "justify",
+                  "label": "Justify"
+                }
+              ]
+            },
+            {
+              "type": "header",
+              "content": "Icon Styles (Icon Block)"
+            },
+            {
+              "id": "text_icon_fill",
+              "type": "color",
+              "label": "Fill",
+              "default": "transparent"
+            },
+            {
+              "id": "text_icon_stroke",
+              "type": "color",
+              "label": "Stroke",
+              "default": "transparent"
+            },
+            {
+              "id": "text_icon_stroke_width",
+              "type": "range",
+              "label": "Stroke Width",
+              "default": 0,
+              "min": 0,
+              "max": 10,
+              "step": 0.5
+            },
+            {
+              "id": "text_icon_width_mobile",
+              "type": "range",
+              "label": "Width (Mobile)",
+              "default": 24,
+              "min": 5,
+              "max": 100,
+              "step": 1
+            },
+            {
+              "id": "text_icon_width_desktop",
+              "type": "range",
+              "label": "Width (Desktop)",
+              "default": 24,
+              "min": 5,
+              "max": 100,
+              "step": 1
+            },
+            {
+              "id": "text_icon_height_mobile",
+              "type": "range",
+              "label": "Height (Mobile)",
+              "default": 24,
+              "min": 5,
+              "max": 100,
+              "step": 1
+            },
+            {
+              "id": "text_icon_height_desktop",
+              "type": "range",
+              "label": "Height (Desktop)",
+              "default": 24,
+              "min": 5,
+              "max": 100,
+              "step": 1
+            }
+          ]
+      },
+      {
+          "type": "product_media",
+          "name": "Product Media",
+          "settings": [
+              {
+                  "type": "header",
+                  "content": "Container Block"
+              },
+              {
+                  "type": "header",
+                  "content": "Container Styles (Container Block)"
+              },
+              {
+                  "id": "container_block_background_color",
+                  "type": "color_background",
+                  "label": "Background Color",
+                  "default": "transparent"
+              },
+              {
+                  "id": "container_block_border_width",
+                  "type": "range",
+                  "label": "Border Width",
+                  "default": -1.0,
+                  "min": -1.0,
+                  "max": 20.0,
+                  "step": 1.0
+              },
+              {
+                  "id": "container_block_border_style",
+                  "type": "select",
+                  "label": "Border Style",
+                  "default": "none",
+                  "options": [
+                      {
+                          "value": "none",
+                          "label": "None"
+                      },
+                      {
+                          "value": "solid",
+                          "label": "Solid"
+                      },
+                      {
+                          "value": "dashed",
+                          "label": "Dashed"
+                      },
+                      {
+                          "value": "dotted",
+                          "label": "Dotted"
+                      },
+                      {
+                          "value": "double",
+                          "label": "Double"
+                      }
+                  ]
+              },
+              {
+                  "id": "container_block_border_color",
+                  "type": "color",
+                  "label": "Border Color",
+                  "default": "transparent"
+              },
+              {
+                  "id": "container_block_border_radius",
+                  "type": "range",
+                  "label": "Border Radius",
+                  "default": -1.0,
+                  "min": -1.0,
+                  "max": 99.0,
+                  "step": 1.0
+              }
+          ]
+      },
+      {
+          "type": "quantity",
+          "name": "Quantity",
+          "limit": 1,
+          "settings": [
+            {
+              "type": "header",
+              "content": "Quantity"
+            },
+            {
+              "id": "quantity_block_color",
+              "type": "color",
+              "label": "Text Color",
+              "default": "#000000"
+            },
+            {
+              "type": "header",
+              "content": "quantity Content Styles"
+            },
+            {
+              "id": "quantity_block_background_color",
+              "type": "color_background",
+              "label": "Background Color",
+              "default": "transparent"
+            },
+            {
+              "id": "quantity_block_border_color",
+              "type": "color",
+              "label": "Border Color",
+              "default": "transparent"
+            },
+            {
+              "id": "quantity_block_border_radius",
+              "type": "range",
+              "label": "Border Radius",
+              "default": 0.0,
+              "min": -1.0,
+              "max": 99.0,
+              "step": 1.0
+            },
+            {
+              "id": "quantity_block_border_width",
+              "type": "range",
+              "label": "Border Width",
+              "default": -1.0,
+              "min": -1.0,
+              "max": 10.0,
+              "step": 1.0
+            },
+            {
+              "id": "quantity_block_border_style",
+              "type": "select",
+              "label": "Border Style",
+              "default": "none",
+              "options": [
+                {
+                  "value": "none",
+                  "label": "None"
+                },
+                {
+                  "value": "solid",
+                  "label": "Solid"
+                }
+              ]
+            },
+            {
+              "type": "header",
+              "content": "quantity Padding"
+            },
+            {
+              "id": "quantity_block_padding_top_mobile",
+              "type": "range",
+              "label": "Padding Top (Mobile)",
+              "default": -1.0,
+              "min": -1.0,
+              "max": 98,
+              "step": 1.0
+            },
+            {
+              "id": "quantity_block_padding_top_desktop",
+              "type": "range",
+              "label": "Padding Top (Desktop)",
+              "default": -1.0,
+              "min": -1.0,
+              "max": 98,
+              "step": 1.0
+            },
+            {
+              "id": "quantity_block_padding_bottom_mobile",
+              "type": "range",
+              "label": "Padding Bottom (Mobile)",
+              "default": -1.0,
+              "min": -1.0,
+              "max": 98,
+              "step": 1.0
+            },
+            {
+              "id": "quantity_block_padding_bottom_desktop",
+              "type": "range",
+              "label": "Padding Bottom (Desktop)",
+              "default": -1.0,
+              "min": -1.0,
+              "max": 98,
+              "step": 1.0
+            },
+            {
+              "id": "quantity_block_padding_right_mobile",
+              "type": "range",
+              "label": "Padding Right (Mobile)",
+              "default": -1.0,
+              "min": -1.0,
+              "max": 98,
+              "step": 1.0
+            },
+            {
+              "id": "quantity_block_padding_right_desktop",
+              "type": "range",
+              "label": "Padding Right (Desktop)",
+              "default": -1.0,
+              "min": -1.0,
+              "max": 98,
+              "step": 1.0
+            },
+            {
+              "id": "quantity_block_padding_left_mobile",
+              "type": "range",
+              "label": "Padding Left (Mobile)",
+              "default": -1.0,
+              "min": -1.0,
+              "max": 98,
+              "step": 1.0
+            },
+            {
+              "id": "quantity_block_padding_left_desktop",
+              "type": "range",
+              "label": "Padding Left (Desktop)",
+              "default": -1.0,
+              "min": -1.0,
+              "max": 98,
+              "step": 1.0
+            }
+          ]
+      },
+      {
+        "type": "testimonial",
+        "name": "Testimonial",
+        "settings": [
+            {
+                "type": "header",
+                "content": "Heading Text"
+            },
+            {
+                "type": "header",
+                "content": "Heading Text Content (Text)"
+            },
+            {
+                "id": "text_text_content",
+                "type": "richtext",
+                "label": "Text Content",
+                "default": "<p></p>"
+            },
+            {
+                "type": "header",
+                "content": "Text Content Styles (Text)"
+            },
+            {
+                "id": "text_font_family_font_weight",
+                "type": "select",
+                "label": "Font Family|Font Weight",
+                "default": "GT America mono|400",
+                "options": [
+                  {
+                    "value": "GT America mono|400",
+                    "label": "GT America mono 400"
+                  },
+                  {
+                    "value": "GT America mono|500",
+                    "label": "GT America mono 500"
+                  },
+                  {
+                    "value": "GT Super Text|400",
+                    "label": "GT Super Text 400"
+                  },
+                  {
+                    "value": "GT Super Text|500",
+                    "label": "GT Super Text 500"
+                  },
+                  {
+                    "value": "GT America|400",
+                    "label": "GT America 400"
+                  },
+                  {
+                    "value": "GT America|500",
+                    "label": "GT America 500"
+                  },
+                  {
+                    "value": "GT Super Display|400",
+                    "label": "GT Super Display 400"
+                  },
+                  {
+                    "value": "GT Super Display|500",
+                    "label": "GT Super Display 500"
+                  }
+                ]
+            },
+            {
+                "id": "text_font_size_mobile",
+                "type": "range",
+                "label": "Font Size (Mobile)",
+                "default": 16.0,
+                "min": 8.0,
+                "max": 80.0,
+                "step": 1.0
+            },
+            {
+                "id": "text_font_size_desktop",
+                "type": "range",
+                "label": "Font Size (Desktop)",
+                "default": 16.0,
+                "min": 8.0,
+                "max": 80.0,
+                "step": 1.0
+            },
+            {
+                "type": "header",
+                "content": "Text Styles (Text)"
+            },
+            {
+                "id": "text_text_transform",
+                "type": "select",
+                "label": "Text Transform",
+                "default": "none",
+                "options": [
+                    {
+                        "value": "none",
+                        "label": "None"
+                    },
+                    {
+                        "value": "uppercase",
+                        "label": "Uppercase"
+                    },
+                    {
+                        "value": "lowercase",
+                        "label": "Lowercase"
+                    },
+                    {
+                        "value": "capitalize",
+                        "label": "Capitalize"
+                    }
+                ]
+            },
+            {
+                "id": "text_color",
+                "type": "color",
+                "label": "Color",
+                "default": "#000000"
+            },
+            {
+                "id": "text_font_style",
+                "type": "select",
+                "label": "Font Style",
+                "default": "none",
+                "options": [
+                    {
+                        "value": "none",
+                        "label": "None"
+                    },
+                    {
+                        "value": "normal",
+                        "label": "Normal"
+                    },
+                    {
+                        "value": "italic",
+                        "label": "Italic"
+                    },
+                    {
+                        "value": "oblique",
+                        "label": "Oblique"
+                    }
+                ]
+            },
+            {
+                "id": "text_letter_spacing",
+                "type": "text",
+                "label": "Letter Spacing",
+                "default": "none"
+            },
+            {
+                "id": "text_line_height",
+                "type": "text",
+                "label": "Line Height",
+                "default": "normal"
+            },
+            {
+                "id": "text_text_align_mobile",
+                "type": "select",
+                "label": "Text Align (Mobile)",
+                "default": "left",
+                "options": [
+                    {
+                        "value": "left",
+                        "label": "Left"
+                    },
+                    {
+                        "value": "center",
+                        "label": "Center"
+                    },
+                    {
+                        "value": "right",
+                        "label": "Right"
+                    },
+                    {
+                        "value": "justify",
+                        "label": "Justify"
+                    }
+                ]
+            },
+            {
+                "id": "text_text_align_desktop",
+                "type": "select",
+                "label": "Text Align (Desktop)",
+                "default": "left",
+                "options": [
+                    {
+                        "value": "left",
+                        "label": "Left"
+                    },
+                    {
+                        "value": "center",
+                        "label": "Center"
+                    },
+                    {
+                        "value": "right",
+                        "label": "Right"
+                    },
+                    {
+                        "value": "justify",
+                        "label": "Justify"
+                    }
+                ]
+            },
+            {
+                "type": "header",
+                "content": "Container Block"
+            },
+            {
+                "type": "header",
+                "content": "Container Styles (Container Block)"
+            },
+            {
+                "id": "container_block_background_color",
+                "type": "color_background",
+                "label": "Background Color",
+                "default": "transparent"
+            },
+            {
+                "id": "container_block_border_width",
+                "type": "range",
+                "label": "Border Width",
+                "default": -1.0,
+                "min": -1.0,
+                "max": 20.0,
+                "step": 1.0
+            },
+            {
+                "id": "container_block_border_style",
+                "type": "select",
+                "label": "Border Style",
+                "default": "none",
+                "options": [
+                    {
+                        "value": "none",
+                        "label": "None"
+                    },
+                    {
+                        "value": "solid",
+                        "label": "Solid"
+                    },
+                    {
+                        "value": "dashed",
+                        "label": "Dashed"
+                    },
+                    {
+                        "value": "dotted",
+                        "label": "Dotted"
+                    },
+                    {
+                        "value": "double",
+                        "label": "Double"
+                    }
+                ]
+            },
+            {
+                "id": "container_block_border_color",
+                "type": "color",
+                "label": "Border Color",
+                "default": "transparent"
+            },
+            {
+                "id": "container_block_border_radius",
+                "type": "range",
+                "label": "Border Radius",
+                "default": -1.0,
+                "min": -1.0,
+                "max": 99.0,
+                "step": 1.0
+            },
+            {
+                "type": "header",
+                "content": "Author Text"
+              },
+              {
+                "type": "header",
+                "content": "Text Content (Author Text)"
+              },
+              {
+                "id": "author_text_text_content_1",
+                "type": "richtext",
+                "label": "Text Content 1",
+                "default": "<p></p>"
+              },
+              {
+                "id": "author_text_text_content_2",
+                "type": "richtext",
+                "label": "Text Content 2",
+                "default": "<p></p>"
+              },
+              {
+                "id": "author_text_text_content_3",
+                "type": "richtext",
+                "label": "Text Content 3",
+                "default": "<p></p>"
+              },
+              {
+                "type": "header",
+                "content": "Text Content Styles (Author Text)"
+              },
+              {
+                "id": "author_text_font_family_font_weight",
+                "type": "select",
+                "label": "Font Family|Font Weight",
+                "default": "GT America mono|400",
+                "options": [
+                  {
+                    "value": "GT America mono|400",
+                    "label": "GT America mono 400"
+                  },
+                  {
+                    "value": "GT America mono|500",
+                    "label": "GT America mono 500"
+                  },
+                  {
+                    "value": "GT Super Text|400",
+                    "label": "GT Super Text 400"
+                  },
+                  {
+                    "value": "GT Super Text|500",
+                    "label": "GT Super Text 500"
+                  },
+                  {
+                    "value": "GT America|400",
+                    "label": "GT America 400"
+                  },
+                  {
+                    "value": "GT America|500",
+                    "label": "GT America 500"
+                  },
+                  {
+                    "value": "GT Super Display|400",
+                    "label": "GT Super Display 400"
+                  },
+                  {
+                    "value": "GT Super Display|500",
+                    "label": "GT Super Display 500"
+                  }
+                ]
+              },
+              {
+                "id": "author_text_font_size_mobile",
+                "type": "range",
+                "label": "Font Size (Mobile)",
+                "default": 16.0,
+                "min": 8.0,
+                "max": 80.0,
+                "step": 1.0
+              },
+              {
+                "id": "author_text_font_size_desktop",
+                "type": "range",
+                "label": "Font Size (Desktop)",
+                "default": 16.0,
+                "min": 8.0,
+                "max": 80.0,
+                "step": 1.0
+              },
+              {
+                "type": "header",
+                "content": "Text Styles (Author Text)"
+              },
+              {
+                "id": "author_text_text_transform",
+                "type": "select",
+                "label": "Text Transform",
+                "default": "none",
+                "options": [
+                  {
+                    "value": "none",
+                    "label": "None"
+                  },
+                  {
+                    "value": "uppercase",
+                    "label": "Uppercase"
+                  },
+                  {
+                    "value": "lowercase",
+                    "label": "Lowercase"
+                  },
+                  {
+                    "value": "capitalize",
+                    "label": "Capitalize"
+                  }
+                ]
+              },
+              {
+                "id": "author_text_color",
+                "type": "color",
+                "label": "Color",
+                "default": "#000000"
+              },
+              {
+                "id": "author_text_font_style",
+                "type": "select",
+                "label": "Font Style",
+                "default": "none",
+                "options": [
+                  {
+                    "value": "none",
+                    "label": "None"
+                  },
+                  {
+                    "value": "normal",
+                    "label": "Normal"
+                  },
+                  {
+                    "value": "italic",
+                    "label": "Italic"
+                  },
+                  {
+                    "value": "oblique",
+                    "label": "Oblique"
+                  }
+                ]
+              },
+              {
+                "id": "author_text_letter_spacing",
+                "type": "text",
+                "label": "Letter Spacing",
+                "default": "none"
+              },
+              {
+                "id": "author_text_line_height",
+                "type": "text",
+                "label": "Line Height",
+                "default": "normal"
+              },
+              {
+                "id": "author_text_text_align_mobile",
+                "type": "select",
+                "label": "Text Align (Mobile)",
+                "default": "left",
+                "options": [
+                  {
+                    "value": "left",
+                    "label": "Left"
+                  },
+                  {
+                    "value": "center",
+                    "label": "Center"
+                  },
+                  {
+                    "value": "right",
+                    "label": "Right"
+                  },
+                  {
+                    "value": "justify",
+                    "label": "Justify"
+                  }
+                ]
+              },
+              {
+                "id": "author_text_text_align_desktop",
+                "type": "select",
+                "label": "Text Align (Desktop)",
+                "default": "left",
+                "options": [
+                  {
+                    "value": "left",
+                    "label": "Left"
+                  },
+                  {
+                    "value": "center",
+                    "label": "Center"
+                  },
+                  {
+                    "value": "right",
+                    "label": "Right"
+                  },
+                  {
+                    "value": "justify",
+                    "label": "Justify"
+                  }
+                ]
+              },
+          {
+            "type": "header",
+            "content": "Testimonial Star"
+          },
+          {
+            "type": "header",
+            "content": "Icon Content (Testimonial Star)"
+          },
+          {
+            "id": "testimonial_star_custom_svg",
+            "type": "html",
+            "label": "Custom Svg"
+          },
+          {
+            "id": "testimonial_star_custom_svg_url",
+            "type": "text",
+            "label": "Custom Svg Url"
+          },
+          {
+            "id": "testimonial_star_custom_half_svg",
+            "type": "html",
+            "label": "Custom Half Svg"
+          },
+          {
+            "id": "testimonial_star_custom_half_svg_url",
+            "type": "text",
+            "label": "Custom Half Svg Url"
+          },
+          {
+            "id": "testimonial_star_custom_empty_svg",
+            "type": "html",
+            "label": "Custom Empty Svg"
+          },
+          {
+            "id": "testimonial_star_custom_empty_svg_url",
+            "type": "text",
+            "label": "Custom Empty Svg Url"
+          },
+          {
+            "type": "header",
+            "content": "Star Content (Testimonial Star Block)"
+          },
+          {
+            "id": "testimonial_star_rating_1",
+            "type": "range",
+            "label": "Rating 1",
+            "default": 5,
+            "min": 0,
+            "max": 5,
+            "step": 0.1
+          },
+          {
+            "id": "testimonial_star_rating_2",
+            "type": "range",
+            "label": "Rating 2",
+            "default": 5,
+            "min": 0,
+            "max": 5,
+            "step": 0.1
+          },
+          {
+            "id": "testimonial_star_rating_3",
+            "type": "range",
+            "label": "Rating 3",
+            "default": 5,
+            "min": 0,
+            "max": 5,
+            "step": 0.1
+          },
+          {
+            "type": "header",
+            "content": "Star Styles (Testimonial Star Block)"
+          },
+          {
+            "id": "testimonial_star_fill",
+            "type": "color",
+            "label": "Fill",
+            "default": "transparent"
+          },
+          {
+            "id": "testimonial_star_stroke",
+            "type": "color",
+            "label": "Stroke",
+            "default": "transparent"
+          },
+          {
+            "id": "testimonial_star_width",
+            "type": "range",
+            "label": "Width",
+            "default": 24,
+            "min": 5,
+            "max": 48,
+            "step": 1
+          },
+          {
+            "id": "testimonial_star_height",
+            "type": "range",
+            "label": "Height",
+            "default": 24,
+            "min": 8,
+            "max": 48,
+            "step": 1
+          },
+          {
+            "id": "testimonial_star_stop_fill",
+            "type": "color",
+            "label": "Stop Fill",
+            "default": "transparent"
+          },
+          {
+            "type": "header",
+            "content": "Testimonial Star Count Text"
+          },
+          {
+            "type": "header",
+            "content": "Testimonial Star Count Text Content Styles"
+          },
+          {
+            "id": "testimonial_star_count_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "GT America mono|400",
+            "options": [
+              {
+                "value": "GT America mono|400",
+                "label": "GT America mono 400"
+              },
+              {
+                "value": "GT America mono|500",
+                "label": "GT America mono 500"
+              },
+              {
+                "value": "GT Super Text|400",
+                "label": "GT Super Text 400"
+              },
+              {
+                "value": "GT Super Text|500",
+                "label": "GT Super Text 500"
+              },
+              {
+                "value": "GT America|400",
+                "label": "GT America 400"
+              },
+              {
+                "value": "GT America|500",
+                "label": "GT America 500"
+              },
+              {
+                "value": "GT Super Display|400",
+                "label": "GT Super Display 400"
+              },
+              {
+                "value": "GT Super Display|500",
+                "label": "GT Super Display 500"
+              }
+            ]
+          },
+          {
+            "id": "testimonial_star_count_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 14,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "testimonial_star_count_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 14,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Testimonial Star Count Text Styles"
+          },
+          {
+            "id": "testimonial_star_count_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "uppercase",
+                "label": "Uppercase"
+              },
+              {
+                "value": "lowercase",
+                "label": "Lowercase"
+              },
+              {
+                "value": "capitalize",
+                "label": "Capitalize"
+              }
+            ]
+          },
+          {
+            "id": "testimonial_star_count_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+          },
+          {
+            "id": "testimonial_star_count_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "normal",
+            "options": [
+              {
+                "value": "normal",
+                "label": "Normal"
+              },
+              {
+                "value": "italic",
+                "label": "Italic"
+              },
+              {
+                "value": "oblique",
+                "label": "Oblique"
+              }
+            ]
+          },
+          {
+            "id": "testimonial_star_count_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "normal"
+          },
+          {
+            "id": "testimonial_star_count_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "1.4"
+          },
+          {
+            "id": "testimonial_star_count_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "justify",
+                "label": "Justify"
+              }
+            ]
+          },
+          {
+            "id": "testimonial_star_count_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "justify",
+                "label": "Justify"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Review Text"
+          },
+          {
+            "type": "header",
+            "content": "Text Content (Review Text)"
+          },
+          {
+            "id": "review_text_text_content_1",
+            "type": "richtext",
+            "label": "Text Content 1",
+            "default": "<p></p>"
+          },
+          {
+            "id": "review_text_text_content_2",
+            "type": "richtext",
+            "label": "Text Content 2",
+            "default": "<p></p>"
+          },
+          {
+            "id": "review_text_text_content_3",
+            "type": "richtext",
+            "label": "Text Content 3",
+            "default": "<p></p>"
+          },
+          {
+            "type": "header",
+            "content": "Text Content Styles (Review Text)"
+          },
+          {
+            "id": "review_text_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "GT America mono|400",
+            "options": [
+              {
+                "value": "GT America mono|400",
+                "label": "GT America mono 400"
+              },
+              {
+                "value": "GT America mono|500",
+                "label": "GT America mono 500"
+              },
+              {
+                "value": "GT Super Text|400",
+                "label": "GT Super Text 400"
+              },
+              {
+                "value": "GT Super Text|500",
+                "label": "GT Super Text 500"
+              },
+              {
+                "value": "GT America|300",
+                "label": "GT America 300"
+              },
+              {
+                "value": "GT America|400",
+                "label": "GT America 400"
+              },
+              {
+                "value": "GT America|500",
+                "label": "GT America 500"
+              },
+              {
+                "value": "GT Super Display|400",
+                "label": "GT Super Display 400"
+              },
+              {
+                "value": "GT Super Display|500",
+                "label": "GT Super Display 500"
+              }
+            ]
+          },
+          {
+            "id": "review_text_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+          },
+          {
+            "id": "review_text_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+          },
+          {
+            "type": "header",
+            "content": "Text Styles (Review Text)"
+          },
+          {
+            "id": "review_text_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "uppercase",
+                "label": "Uppercase"
+              },
+              {
+                "value": "lowercase",
+                "label": "Lowercase"
+              },
+              {
+                "value": "capitalize",
+                "label": "Capitalize"
+              }
+            ]
+          },
+          {
+            "id": "review_text_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+          },
+          {
+            "id": "review_text_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "normal",
+                "label": "Normal"
+              },
+              {
+                "value": "italic",
+                "label": "Italic"
+              },
+              {
+                "value": "oblique",
+                "label": "Oblique"
+              }
+            ]
+          },
+          {
+            "id": "review_text_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+          },
+          {
+            "id": "review_text_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+          },
+          {
+            "id": "review_text_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "justify",
+                "label": "Justify"
+              }
+            ]
+          },
+          {
+            "id": "review_text_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "justify",
+                "label": "Justify"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "product_price",
+        "name": "Product Price",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Product Compared Price"
+          },
+          {
+            "id": "show_compared_price",
+            "type": "checkbox",
+            "label": "Show Compared Price",
+            "default": false
+          },
+          {
+            "id": "product_compared_price_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "GT America mono|400",
+            "options": [
+              {
+                "value": "GT America mono|400",
+                "label": "GT America mono 400"
+              },
+              {
+                "value": "GT America mono|500",
+                "label": "GT America mono 500"
+              },
+              {
+                "value": "GT Super Text|400",
+                "label": "GT Super Text 400"
+              },
+              {
+                "value": "GT Super Text|500",
+                "label": "GT Super Text 500"
+              },
+              {
+                "value": "GT America|400",
+                "label": "GT America 400"
+              },
+              {
+                "value": "GT America|500",
+                "label": "GT America 500"
+              },
+              {
+                "value": "GT Super Display|400",
+                "label": "GT Super Display 400"
+              },
+              {
+                "value": "GT Super Display|500",
+                "label": "GT Super Display 500"
+              }
+            ]
+          },
+          {
+            "id": "product_compared_price_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "product_compared_price_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "product_compared_price_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "uppercase",
+                "label": "Uppercase"
+              },
+              {
+                "value": "lowercase",
+                "label": "Lowercase"
+              },
+              {
+                "value": "capitalize",
+                "label": "Capitalize"
+              }
+            ]
+          },
+          {
+            "id": "product_compared_price_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+          },
+          {
+            "id": "product_compared_price_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "normal",
+                "label": "Normal"
+              },
+              {
+                "value": "italic",
+                "label": "Italic"
+              },
+              {
+                "value": "oblique",
+                "label": "Oblique"
+              }
+            ]
+          },
+          {
+            "id": "product_compared_price_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+          },
+          {
+            "id": "product_compared_price_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+          },
+          {
+            "id": "product_compared_price_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "justify",
+                "label": "Justify"
+              }
+            ]
+          },
+          {
+            "id": "product_compared_price_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "justify",
+                "label": "Justify"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Product Sale Price"
+          },
+          {
+            "id": "product_sale_price_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "GT America mono|400",
+            "options": [
+              {
+                "value": "GT America mono|400",
+                "label": "GT America mono 400"
+              },
+              {
+                "value": "GT America mono|500",
+                "label": "GT America mono 500"
+              },
+              {
+                "value": "GT Super Text|400",
+                "label": "GT Super Text 400"
+              },
+              {
+                "value": "GT Super Text|500",
+                "label": "GT Super Text 500"
+              },
+              {
+                "value": "GT America|400",
+                "label": "GT America 400"
+              },
+              {
+                "value": "GT America|500",
+                "label": "GT America 500"
+              },
+              {
+                "value": "GT Super Display|400",
+                "label": "GT Super Display 400"
+              },
+              {
+                "value": "GT Super Display|500",
+                "label": "GT Super Display 500"
+              }
+            ]
+          },
+          {
+            "id": "product_sale_price_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "product_sale_price_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "product_sale_price_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "uppercase",
+                "label": "Uppercase"
+              },
+              {
+                "value": "lowercase",
+                "label": "Lowercase"
+              },
+              {
+                "value": "capitalize",
+                "label": "Capitalize"
+              }
+            ]
+          },
+          {
+            "id": "product_sale_price_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+          },
+          {
+            "id": "product_sale_price_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "normal",
+                "label": "Normal"
+              },
+              {
+                "value": "italic",
+                "label": "Italic"
+              },
+              {
+                "value": "oblique",
+                "label": "Oblique"
+              }
+            ]
+          },
+          {
+            "id": "product_sale_price_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+          },
+          {
+            "id": "product_sale_price_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+          },
+          {
+            "id": "product_sale_price_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "justify",
+                "label": "Justify"
+              }
+            ]
+          },
+          {
+            "id": "product_sale_price_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "justify",
+                "label": "Justify"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Product Discount Percentage"
+          },
+          {
+            "id": "show_discount_percentage",
+            "type": "checkbox",
+            "label": "Show Discount Percentage",
+            "default": false
+          },
+          {
+            "id": "product_discount_percentage_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "GT America mono|400",
+            "options": [
+              {
+                "value": "GT America mono|400",
+                "label": "GT America mono 400"
+              },
+              {
+                "value": "GT America mono|500",
+                "label": "GT America mono 500"
+              },
+              {
+                "value": "GT Super Text|400",
+                "label": "GT Super Text 400"
+              },
+              {
+                "value": "GT Super Text|500",
+                "label": "GT Super Text 500"
+              },
+              {
+                "value": "GT America|400",
+                "label": "GT America 400"
+              },
+              {
+                "value": "GT America|500",
+                "label": "GT America 500"
+              },
+              {
+                "value": "GT Super Display|400",
+                "label": "GT Super Display 400"
+              },
+              {
+                "value": "GT Super Display|500",
+                "label": "GT Super Display 500"
+              }
+            ]
+          },
+          {
+            "id": "product_discount_percentage_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "product_discount_percentage_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "product_discount_percentage_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "uppercase",
+                "label": "Uppercase"
+              },
+              {
+                "value": "lowercase",
+                "label": "Lowercase"
+              },
+              {
+                "value": "capitalize",
+                "label": "Capitalize"
+              }
+            ]
+          },
+          {
+            "id": "product_discount_percentage_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+          },
+          {
+            "id": "product_discount_percentage_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "normal",
+                "label": "Normal"
+              },
+              {
+                "value": "italic",
+                "label": "Italic"
+              },
+              {
+                "value": "oblique",
+                "label": "Oblique"
+              }
+            ]
+          },
+          {
+            "id": "product_discount_percentage_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+          },
+          {
+            "id": "product_discount_percentage_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+          },
+          {
+            "id": "product_discount_percentage_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "justify",
+                "label": "Justify"
+              }
+            ]
+          },
+          {
+            "id": "product_discount_percentage_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "justify",
+                "label": "Justify"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Discount Tag Container"
+          },
+          {
+            "type": "header",
+            "content": "Container Styles (Discount Tag)"
+          },
+          {
+            "id": "discount_tag_container_background_color",
+            "type": "color_background",
+            "label": "Background Color",
+            "default": "transparent"
+          },
+          {
+            "id": "discount_tag_container_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+          },
+          {
+            "id": "discount_tag_container_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 0,
+            "min": -1,
+            "max": 99,
+            "step": 1
+          },
+          {
+            "id": "discount_tag_container_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1,
+            "min": -1,
+            "max": 10,
+            "step": 1
+          },
+          {
+            "id": "discount_tag_container_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "solid",
+                "label": "Solid"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "offer_image",
+        "name": "Offer Image",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Offer Image"
+          },
+          {
+            "type": "header",
+            "content": "Image Content (Offer Image)"
+          },
+          {
+            "id": "offer_image_src_mobile",
+            "type": "image_picker",
+            "label": "Src (Mobile)"
+          },
+          {
+            "id": "offer_image_src_desktop",
+            "type": "image_picker",
+            "label": "Src (Desktop)"
+          },
+          {
+            "id": "offer_image_lazy_loading",
+            "type": "select",
+            "label": "Lazy Loading",
+            "default": "lazy",
+            "options": [
+              {
+                "value": "lazy",
+                "label": "Lazy"
+              },
+              {
+                "value": "eager",
+                "label": "Eager"
+              }
+            ]
+          },
+          {
+            "id": "offer_image_fetch_priority",
+            "type": "select",
+            "label": "Fetch Priority",
+            "default": "auto",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Auto"
+              },
+              {
+                "value": "high",
+                "label": "High"
+              },
+              {
+                "value": "low",
+                "label": "Low"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Image Size (Offer Image)"
+          },
+          {
+            "id": "offer_image_aspect_ratio_mobile",
+            "type": "text",
+            "label": "Aspect Ratio (Mobile)",
+            "default": "auto"
+          },
+          {
+            "id": "offer_image_aspect_ratio_desktop",
+            "type": "text",
+            "label": "Aspect Ratio (Desktop)",
+            "default": "auto"
+          },
+          {
+            "id": "offer_image_object_fit_mobile",
+            "type": "select",
+            "label": "Object Fit (Mobile)",
+            "default": "NA",
+            "options": [
+              {
+                "value": "cover",
+                "label": "Cover"
+              },
+              {
+                "value": "contain",
+                "label": "Contain"
+              },
+              {
+                "value": "NA",
+                "label": "Na"
+              }
+            ]
+          },
+          {
+            "id": "offer_image_object_fit_desktop",
+            "type": "select",
+            "label": "Object Fit (Desktop)",
+            "default": "NA",
+            "options": [
+              {
+                "value": "cover",
+                "label": "Cover"
+              },
+              {
+                "value": "contain",
+                "label": "Contain"
+              },
+              {
+                "value": "NA",
+                "label": "Na"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Image Styles (Offer Image)"
+          },
+          {
+            "id": "offer_image_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+          },
+          {
+            "id": "offer_image_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 0,
+            "min": -1,
+            "max": 99,
+            "step": 1
+          },
+          {
+            "id": "offer_image_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1,
+            "min": -1,
+            "max": 10,
+            "step": 1
+          },
+          {
+            "id": "offer_image_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "solid",
+                "label": "Solid"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Padding And Margin (Offer Image)"
+          },
+          {
+            "id": "offer_image_margin_top",
+            "type": "range",
+            "label": "Margin Top",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "offer_image_margin_bottom",
+            "type": "range",
+            "label": "Margin Bottom",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "offer_image_margin_left",
+            "type": "range",
+            "label": "Margin Left",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "offer_image_margin_right",
+            "type": "range",
+            "label": "Margin Right",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Ada (Offer Image)"
+          },
+          {
+            "id": "offer_image_alt",
+            "type": "text",
+            "label": "Alt",
+            "default": "brand image"
+          }
+        ]
+      },
+      {
+        "type": "text_link",
+        "limit": 1,
+        "name": "Text & Link",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Static Text"
+          },
+          {
+              "id": "static_text_content",
+              "type": "richtext",
+              "label": "Static Text Content",
+              "default": "<p></p>"
+          },
+          {
+            "type": "header",
+            "content": "Static Text Content Styles"
+          },
+          {
+            "id": "static_text_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "GT America|500",
+            "options": [
+              {
+                "value": "GT America|400",
+                "label": "GT America 400"
+              },
+              {
+                "value": "GT America|500",
+                "label": "GT America 500"
+              }
+            ]
+          },
+          {
+            "id": "static_text_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 20,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "static_text_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 28,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Static Text Styles"
+          },
+          {
+            "id": "static_text_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "uppercase",
+                "label": "Uppercase"
+              },
+              {
+                "value": "lowercase",
+                "label": "Lowercase"
+              },
+              {
+                "value": "capitalize",
+                "label": "Capitalize"
+              }
+            ]
+          },
+          {
+            "id": "static_text_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+          },
+          {
+            "id": "static_text_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "normal",
+                "label": "Normal"
+              },
+              {
+                "value": "italic",
+                "label": "Italic"
+              },
+              {
+                "value": "oblique",
+                "label": "Oblique"
+              }
+            ]
+          },
+          {
+            "id": "static_text_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+          },
+          {
+            "id": "static_text_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+          },
+          {
+            "id": "static_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "justify",
+                "label": "Justify"
+              }
+            ]
+          },
+          {
+            "id": "static_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "justify",
+                "label": "Justify"
+              }
+            ]
+          },
+          {
+              "type": "header",
+              "content": "Link Content"
+            },
+            {
+              "id": "link_href",
+              "type": "url",
+              "label": "Href"
+            },
+            {
+              "id": "link_text_content",
+              "type": "richtext",
+              "label": "Text Content",
+              "default": "<p>Click Here</p>"
+            },
+            {
+              "type": "header",
+              "content": "Link Styles"
+            },
+            {
+              "id": "link_text_transform",
+              "type": "select",
+              "label": "Text Transform",
+              "default": "none",
+              "options": [
+                {
+                  "value": "none",
+                  "label": "None"
+                },
+                {
+                  "value": "uppercase",
+                  "label": "Uppercase"
+                },
+                {
+                  "value": "lowercase",
+                  "label": "Lowercase"
+                },
+                {
+                  "value": "capitalize",
+                  "label": "Capitalize"
+                }
+              ]
+            },
+            {
+              "id": "link_text_align_mobile",
+              "type": "select",
+              "label": "Text Align (Mobile)",
+              "default": "left",
+              "options": [
+                {
+                  "value": "left",
+                  "label": "Left"
+                },
+                {
+                  "value": "center",
+                  "label": "Center"
+                },
+                {
+                  "value": "right",
+                  "label": "Right"
+                },
+                {
+                  "value": "justify",
+                  "label": "Justify"
+                }
+              ]
+            },
+            {
+              "id": "link_text_align_desktop",
+              "type": "select",
+              "label": "Text Align (Desktop)",
+              "default": "left",
+              "options": [
+                {
+                  "value": "left",
+                  "label": "Left"
+                },
+                {
+                  "value": "center",
+                  "label": "Center"
+                },
+                {
+                  "value": "right",
+                  "label": "Right"
+                },
+                {
+                  "value": "justify",
+                  "label": "Justify"
+                }
+              ]
+            },
+            {
+              "id": "link_line_height",
+              "type": "text",
+              "label": "Line Height",
+              "default": "normal"
+            },
+            {
+              "id": "link_color",
+              "type": "color",
+              "label": "Color",
+              "default": "#000000"
+            },
+            {
+              "id": "link_font_style",
+              "type": "select",
+              "label": "Font Style",
+              "default": "none",
+              "options": [
+                {
+                  "value": "none",
+                  "label": "None"
+                },
+                {
+                  "value": "normal",
+                  "label": "Normal"
+                },
+                {
+                  "value": "italic",
+                  "label": "Italic"
+                },
+                {
+                  "value": "oblique",
+                  "label": "Oblique"
+                }
+              ]
+            },
+            {
+              "id": "link_underline",
+              "type": "select",
+              "label": "Underline",
+              "default": "hover",
+              "options": [
+                {
+                  "value": "false",
+                  "label": "False"
+                },
+                {
+                  "value": "true",
+                  "label": "True"
+                },
+                {
+                  "value": "hover",
+                  "label": "Hover"
+                }
+              ]
+            },
+            {
+              "id": "link_underline_color",
+              "type": "color",
+              "label": "Underline Color",
+              "default": "#000000"
+            },
+            {
+              "id": "link_letter_spacing",
+              "type": "text",
+              "label": "Letter Spacing",
+              "default": "none"
+            },
+            {
+              "type": "header",
+              "content": "Link Content Styles (Link Block)"
+            },
+            {
+              "id": "link_font_size_mobile",
+              "type": "range",
+              "label": "Font Size (Mobile)",
+              "default": 16.0,
+              "min": 8.0,
+              "max": 80.0,
+              "step": 1.0
+            },
+            {
+              "id": "link_font_size_desktop",
+              "type": "range",
+              "label": "Font Size (Desktop)",
+              "default": 16.0,
+              "min": 8.0,
+              "max": 80.0,
+              "step": 1.0
+            },
+            {
+              "id": "link_font_family_font_weight",
+              "type": "select",
+              "label": "Font Family|Font Weight",
+              "default": "GT America|500",
+              "options": [
+                {
+                  "value": "GT America|400",
+                  "label": "GT America 400"
+                },
+                {
+                  "value": "GT America|500",
+                  "label": "GT America 500"
+                }
+              ]
+            },
+            {
+              "type": "header",
+              "content": "Link Styles Hover (Link Block)"
+            },
+            {
+              "id": "link_color_hover",
+              "type": "color",
+              "label": "Color:Hover",
+              "default": "transparent"
+            }
+        ]
+      },
+      {
+        "type": "badge_text",
+        "limit": 5,
+        "name": "Badge Text",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Badge Text"
+          },
+          {
+            "type": "richtext",
+            "id": "badge_text_content",
+            "label": "Badge text content"
+          },
+          {
+            "id": "badge_text_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "GT America|500",
+            "options": [
+              {
+                "value": "GT America|400",
+                "label": "GT America 400"
+              },
+              {
+                "value": "GT America|500",
+                "label": "GT America 500"
+              }
+            ]
+          },
+          {
+            "id": "badge_text_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 14,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "badge_text_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 14,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "badge_text_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "uppercase",
+                "label": "Uppercase"
+              },
+              {
+                "value": "lowercase",
+                "label": "Lowercase"
+              },
+              {
+                "value": "capitalize",
+                "label": "Capitalize"
+              }
+            ]
+          },
+          {
+            "id": "badge_text_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+          },
+          {
+            "id": "badge_text_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "normal",
+                "label": "Normal"
+              },
+              {
+                "value": "italic",
+                "label": "Italic"
+              },
+              {
+                "value": "oblique",
+                "label": "Oblique"
+              }
+            ]
+          },
+          {
+            "id": "badge_text_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+          },
+          {
+            "id": "badge_text_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+          },
+          {
+            "id": "badge_text_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "justify",
+                "label": "Justify"
+              }
+            ]
+          },
+          {
+            "id": "badge_text_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "justify",
+                "label": "Justify"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Badge Container"
+          },
+          {
+            "type": "header",
+            "content": "Container Styles (Badge)"
+          },
+          {
+            "id": "badge_container_background_color",
+            "type": "color_background",
+            "label": "Background Color",
+            "default": "transparent"
+          },
+          {
+            "id": "badge_container_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+          },
+          {
+            "id": "badge_container_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 0,
+            "min": -1,
+            "max": 99,
+            "step": 1
+          },
+          {
+            "id": "badge_container_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1,
+            "min": -1,
+            "max": 10,
+            "step": 1
+          },
+          {
+            "id": "badge_container_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "solid",
+                "label": "Solid"
+              }
+            ]
+          },
+          {
+            "id": "badge_text_padding_top_mobile",
+            "type": "range",
+            "label": "Padding Top (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98,
+            "step": 1.0
+          },
+          {
+            "id": "badge_text_padding_top_desktop",
+            "type": "range",
+            "label": "Padding Top (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98,
+            "step": 1.0
+          },
+          {
+            "id": "badge_text_padding_bottom_mobile",
+            "type": "range",
+            "label": "Padding Bottom (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98,
+            "step": 1.0
+          },
+          {
+            "id": "badge_text_padding_bottom_desktop",
+            "type": "range",
+            "label": "Padding Bottom (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98,
+            "step": 1.0
+          },
+          {
+            "id": "badge_text_padding_right_mobile",
+            "type": "range",
+            "label": "Padding Right (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98,
+            "step": 1.0
+          },
+          {
+            "id": "badge_text_padding_right_desktop",
+            "type": "range",
+            "label": "Padding Right (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98,
+            "step": 1.0
+          },
+          {
+            "id": "badge_text_padding_left_mobile",
+            "type": "range",
+            "label": "Padding Left (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98,
+            "step": 1.0
+          },
+          {
+            "id": "badge_text_padding_left_desktop",
+            "type": "range",
+            "label": "Padding Left (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98,
+            "step": 1.0
+          },
+          {
+            "id": "badge_container_placement",
+            "type": "select",
+            "label": "Badge Container Placement",
+            "default": "bottom_left",
+            "options": [
+              {
+                "value": "bottom_left",
+                "label": "Bottom Left"
+              },
+              {
+                "value": "bottom_right",
+                "label": "Bottom Right"
+              },
+              {
+                "value": "top_left",
+                "label": "Top Left"
+              },
+              {
+                "value": "top_right",
+                "label": "Top Right"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "dridriss_main_product"
+      }
+    ]
+  }
+{% endschema %}
+  

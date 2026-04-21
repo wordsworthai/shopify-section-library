@@ -1,0 +1,35 @@
+<!-- WWAI_PRODUCT_CONNECTOR: Start -->
+{% if all_products != blank %}
+      
+
+
+    {%- assign product_mapping_str = "
+    liver-cholesterol-bundle-copy:liver-cholesterol-bundle-copy:liver-cholesterol-bundle-copy
+    " -%}
+  
+  
+      
+    {% render 'liquid_static_product_connection_json',
+      product_mapping_str: product_mapping_str,
+      use_mock_subscription: true
+    %}
+  
+    <script src="{{ 'dose_daily_bundle_bfcm_pbp_connect_boilerplate.js' | asset_url }}" defer></script>
+    <script src="{{ 'functionality-generator.js' | asset_url }}" defer></script>
+  {% endif %}
+  <!-- WWAI_PRODUCT_CONNECTOR: End -->
+  
+  {% schema %}
+  {
+    "name": "Empty Section",
+    "class": "empty-section",
+    "settings": [],
+    "blocks": [],
+    "presets": [
+      {
+        "name": "Default",
+        "category": "Custom"
+      }
+    ]
+  }
+{% endschema %}

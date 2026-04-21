@@ -1,0 +1,68 @@
+{% style %}
+  {% render 'base_price_css' %}
+{% endstyle %}
+
+
+<product-custom-price-selector
+    section_id="shopify-section-{{ section.id }}"
+    product_group="{% if product_group != blank %}{{ product_group }}{% else %}{{ product.handle }}{% endif %}"
+    style="display: contents"
+  >
+<div class="wwai-isolated-block">
+    {%- for block in section.blocks -%}
+        {%- case block.type -%}
+        {%- when 'product_price' -%}
+            <div class="product_price_wrapper product_price-{{ block.id }}" {{ block.shopify_attributes }}>
+                {% if block.settings.show_price_from_text %}
+                    {%- if product.has_only_default_variant == false -%}
+                        <span class="price_from_text_block_class">
+                            {{ block.settings.price_from_text }}
+                        </span>
+                    {%- endif -%}
+                {% endif %}
+                <span class="product_compared_price_text_block_class"  data-wwai-price-before-wrapper>
+                    {% if append_price_prefix != blank %}
+                        {{ append_price_prefix }}
+                    {% endif %}
+                    <span class="product_compared_price_text_block_class" data-wwai-product-before-price data-wwai-product-price-label="{% if subscription %}subscription{% else %}one_time{% endif %}">
+                        {{ product_compared_price_content }}
+                    </span>
+                </span>
+                
+                <span class="product_sale_price_text_block_class" data-wwai-price-after-wrapper>
+                    {% if append_price_prefix != blank %}
+                        {{ append_price_prefix }}
+                    {% endif %}
+                    <span data-wwai-product-after-price data-wwai-product-price-label="{% if subscription %}subscription{% else %}one_time{% endif %}">
+                        {{ product_sale_price_content }}
+                    </span>
+                </span>
+                {% if show_discount_percentage == blank %}
+                    {% assign show_discount_percentage = block.settings.show_discount_percentage %}
+                {% endif %}
+                {% if show_discount_percentage %}
+                    {% assign product_discount = 0 %}
+                    {% assign compare_at_price_without_zeros = product.first_available_variant.compare_at_price | times: 1.0 %}
+                    {% assign price_without_zeros = product.first_available_variant.price | times: 1.0 %}
+                    {% assign product_discount = compare_at_price_without_zeros | minus: price_without_zeros |divided_by: compare_at_price_without_zeros | times: 100 | round %}
+                    {% if product_discount > 0 %}
+                        {% if product_discount_tag_text != blank %}
+                            {% assign product_discount = product_discount_tag_text | replace: '$', product_discount  %}
+                        {% else %}
+                            {% assign product_discount_percentage_content =  product_discount | append: '%' | append: ' OFF' %}
+                        {% endif %}
+                        {%- render 'main_text',
+                            text: product_discount_percentage_content,
+                            text_class: 'product_discount_percentage_text_block_class',
+                            heading_level: 'div',
+                            element_id: 'product_discount_percentage',
+                            block_type: 'product_discount_percentage',
+                            block_index: forloop.index0
+                        -%}
+                    {% endif %}
+                {% endif %}
+            </div>
+        {%- endcase -%}
+    {%- endfor -%}
+</div>
+</product-custom-price-selector>

@@ -1,0 +1,106 @@
+<product-variant-selector 
+  section_id="shopify-section-{{ section.id }}"
+  product_group="dose_liver_product_group"
+  product-helper-handle="{{ product.handle }}"
+  wwai-scope="pdp"
+  style="display: contents"
+>
+<div class="main_pdp_variant" {{ block.shopify_attributes }}>
+  {%- if block.settings.label_text_text_content != blank -%}
+    <div class="label_text_text_class_vaiant_picker label_text_text_class_{{ block.id }}_block label_text_text_class_{{ block.id }}_block_custom">
+      {{- block.settings.label_text_text_content -}}
+    </div>
+  {%- endif -%}
+  <div class="pdp-variants-text">
+    <div class="pdp-variant-inner-content">
+      {%- if block.settings.variant_text != blank -%}
+          {{- block.settings.variant_text -}}
+      {%- endif -%}
+    </div>
+    <div class="pdp-variant-inner-text">
+      {%- if block.settings.variant_text_text_content != blank -%}
+          {{- block.settings.variant_text_text_content -}}
+      {%- endif -%}
+    </div>
+  </div>
+
+ {% assign tab_product_1 = '16oz' %}
+  {% assign tab_product_2 = '2oz' %}
+  
+  {% assign tab_variants_for_p_1 = '3 Pack,(for 1x daily) | 6 Pack, (for 2x daily)' | split: '|' %}
+  {% assign tab_variants_for_p_2 = '24 Pack,(for 1x daily)' | split: '|' %}
+
+  <div class="main_product_variant-wrap">
+    <div class="main_product-wrap">
+      <div class="product_input">
+        <input 
+          type="radio" name="product_{{ section.index }}_name" id="product_{{ section.index }}_1" 
+          checked 
+          value="16oz"
+          data-wwai-product-variant-option-type="product"
+          data-wwai-product-label="16oz"
+          data-wwai-product-variant-label=""
+        >
+        <label for="product_{{ section.index }}_1" class="product_name_label option_1_text_text_class_{{ block.id }}_block option_1_text_text_class_{{ block.id }}_block_custom">
+          <span>{{ tab_product_1 }}</span>
+        </label>
+      </div>
+      <div class="product_input">
+        <input 
+          type="radio" name="product_{{ section.index }}_name" id="product_{{ section.index }}_2" 
+          value="2oz"
+          data-wwai-product-variant-option-type="product"
+          data-wwai-product-label="2oz"
+          data-wwai-product-variant-label=""
+        >
+        <label for="product_{{ section.index }}_2" class="product_name_label option_1_text_text_class_{{ block.id }}_block option_1_text_text_class_{{ block.id }}_block_custom">
+          <span>{{ tab_product_2 }}</span>
+          </label>
+      </div>
+    </div>
+    <div class="main_product_options">
+      <div class="main_product_options_label">SIZE</div>
+      <div class="main_product_1_options_wrap">
+        {%- for option in tab_variants_for_p_1 -%}
+          <div class="main_product_options_wrap">
+            <input type="radio" 
+              id="variant_{{ section.index }}_p1_{{ forloop.index }}_size" 
+              name="variat_{{ section.index }}_p1_size" {% if forloop.first %}checked{% endif %}
+              data-wwai-product-variant-option-type="product_variant"
+              data-wwai-product-label="16oz"
+              data-wwai-product-variant-label="{{ option | split: ',' | first }}"
+              data-wwai-product-variant-label-level="option1"
+            >
+            <label for="variant_{{ section.index }}_p1_{{ forloop.index }}_size" class="product_variant_label option_2_text_text_class_{{ block.id }}_block option_2_text_text_class_{{ block.id }}_block_custom">
+              {% assign variable_name =  option | split: ',' | first %}
+              {%- if variable_name == " 6 Pack" -%}
+                <div class="variant_best_value">BEST VALUE</div>
+              {%- endif -%}
+              <span style="font-weight: 600;">{{ option | split: ',' | first }}</span>
+              <span style="font-weight: 400;">{{ option | split: ',' | last }}</span>
+            </label>
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class="main_product_2_options_wrap">
+        {%- for option in tab_variants_for_p_2 -%}
+          <div class="main_product_options_wrap">
+            <input 
+              type="radio" id="variant_{{ section.index }}_p2_{{ forloop.index }}_size" 
+              name="variat_{{ section.index }}_p2_size" {% if forloop.first %}checked{% endif %}
+              data-wwai-product-variant-option-type="product_variant"
+              data-wwai-product-label="2oz"
+              data-wwai-product-variant-label="{{ option | split: ',' | first }}"
+              data-wwai-product-variant-label-level="option1"
+            >
+            <label for="variant_{{ section.index }}_p2_{{ forloop.index }}_size" class="product_variant_label option_2_text_text_class_{{ block.id }}_block option_2_text_text_class_{{ block.id }}_block_custom">
+              <span style="font-weight: 600;">{{- option | split: ',' | first -}}</span>
+              <span style="font-weight: 400;">{{- option | split: ',' | last -}}</span>
+            </label>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+</product-variant-selector>

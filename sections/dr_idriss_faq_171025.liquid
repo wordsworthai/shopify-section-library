@@ -1,0 +1,1115 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+{% style %}
+  {% render 'dr_idriss_faq_171025_css', section: section %}
+{% endstyle %}
+
+{%  style  %}  
+  .section-{{ section.id }} details.accordion .faq_expand_minus_icon_section_class,
+  .section-{{ section.id }} details.accordion[open] .faq_expand_plus_icon_section_class {
+    display: none;
+  }
+  .section-{{ section.id }} details.accordion[open] .faq_expand_minus_icon_section_class {
+    display: block;
+  }
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+  <section class="section-{{ section.id }}">
+    <div class="outer_faq_section_container_section_class">
+      <div class="{% if section.settings.outer_faq_section_container_full_width_layout %}w-full{% else %}container{% endif %} mx-auto">
+        <div class="p-[24px] md:py-[64px]">
+          {% assign text_class_var = 'faq_section_heading_section_class !pb-[8px] md:!pb-[40px]' %}
+          {%- render 'main_text',
+            text: section.settings.faq_section_heading_text_content,
+            text_class: text_class_var,
+            heading_level: section.settings.faq_section_heading_heading_level,
+            element_id: 'faq_section_heading',
+            block_type: 'wwai_base_settings',
+            block_index: -1
+          -%}
+          
+          <div class="md:max-w-[60%] md:mx-auto">
+            {%- for block in section.blocks -%}
+              {%- case block.type -%}
+                {%- when 'faq_question_block' -%}
+                  <details class="faq_question_block-{{ block.id }} accordion border-b border-black pb-[8px] pt-[16px]" {{ block.shopify_attributes }}>
+                    <summary class="accordion_question_container flex flex-col cursor-pointer"> 
+                      <div 
+                        class="faq_question_block_container_section_class faq_question_block_container_faq_question_block_block_class flex items-center justify-between gap-[35px]"
+                        data-wwai-element-id="faq_question_block_container"
+                        data-wwai-block-type="faq_question_block"
+                        data-wwai-block-index={{ forloop.index0 }}
+                      >
+                        {% assign text_class_var = 'faq_question_question_text_section_class faq_question_question_text_faq_question_block_block_class' %}
+                        {%- render 'main_text',
+                          text: block.settings.faq_question_question_text_text_content,
+                          text_class: text_class_var,
+                          heading_level: block.settings.faq_question_question_text_heading_level,
+                          element_id: 'faq_question_question_text',
+                          block_type: 'faq_question_block',
+                          block_index: forloop.index0
+                        -%}
+                        {% assign icon_class_var = 'faq_expand_plus_icon_section_class faq_expand_plus_icon_faq_question_block_block_class' %}
+                        {%- render 'main_icon',
+                          icon_svg_text: block.settings.faq_expand_plus_icon_svg_text,
+                          icon_url: block.settings.faq_expand_plus_icon_url,
+                          icon_width: section.settings.faq_expand_plus_icon_width_mobile,
+                          icon_height: section.settings.faq_expand_plus_icon_height_mobile,
+                          icon_class: icon_class_var,
+                          aria_label: block.settings.faq_expand_plus_icon_alt,
+                          loading: 'lazy',
+                          element_id: 'faq_expand_plus_icon',
+                          block_type: 'faq_question_block',
+                          block_index: forloop.index0
+                        -%}
+                        
+                        {% assign icon_class_var = 'faq_expand_minus_icon_section_class faq_expand_minus_icon_faq_question_block_block_class' %}
+                        {%- render 'main_icon',
+                          icon_svg_text: block.settings.faq_expand_minus_icon_svg_text,
+                          icon_url: block.settings.faq_expand_minus_icon_url,
+                          icon_width: section.settings.faq_expand_minus_icon_width_mobile,
+                          icon_height: section.settings.faq_expand_minus_icon_height_mobile,
+                          icon_class: icon_class_var,
+                          aria_label: block.settings.faq_expand_minus_icon_alt,
+                          loading: 'lazy',
+                          element_id: 'faq_expand_minus_icon',
+                          block_type: 'faq_question_block',
+                          block_index: forloop.index0
+                        -%}
+                      </div>
+                    </summary>
+                    <div class="accordion_answer_container py-[8px]">
+                      {% assign text_class_var = 'faq_question_answer_text_section_class faq_question_answer_text_faq_question_block_block_class' %}
+                      {%- render 'main_text',
+                        text: block.settings.faq_question_answer_text_text_content,
+                        text_class: text_class_var,
+                        heading_level: block.settings.faq_question_answer_text_heading_level,
+                        element_id: 'faq_question_answer_text',
+                        block_type: 'faq_question_block',
+                        block_index: forloop.index0
+                      -%}
+                    </div>
+                  </details>
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Dr-Idriss FAQ",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Outer Faq Section Container"
+    },
+    {
+      "type": "header",
+      "content": "Outer Container Styles (Outer Faq Section Conta..."
+    },
+    {
+      "id": "outer_faq_section_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "outer_faq_section_container_max_width_mobile",
+      "type": "text",
+      "label": "Max Width (Mobile)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_faq_section_container_max_width_desktop",
+      "type": "text",
+      "label": "Max Width (Desktop)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_faq_section_container_full_width_layout",
+      "type": "checkbox",
+      "label": "Full Width Layout",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Faq Section Heading"
+    },
+    {
+      "type": "header",
+      "content": "Text Content (Faq Section Heading)"
+    },
+    {
+      "id": "faq_section_heading_text_content",
+      "type": "richtext",
+      "label": "Text Content",
+      "default": "<p></p>"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Faq Section Heading)"
+    },
+    {
+      "id": "faq_section_heading_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "GT America mono|400",
+      "options": [
+        {
+          "value": "GT America mono|400",
+          "label": "GT America mono 400"
+        },
+        {
+          "value": "GT America mono|500",
+          "label": "GT America mono 500"
+        },
+        {
+          "value": "GT Super Text|400",
+          "label": "GT Super Text 400"
+        },
+        {
+          "value": "GT Super Text|500",
+          "label": "GT Super Text 500"
+        }
+      ]
+    },
+    {
+      "id": "faq_section_heading_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "faq_section_heading_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Faq Section Heading)"
+    },
+    {
+      "id": "faq_section_heading_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "faq_section_heading_color",
+      "type": "color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "id": "faq_section_heading_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "faq_section_heading_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "faq_section_heading_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "faq_section_heading_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "faq_section_heading_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Ada (Faq Section Heading)"
+    },
+    {
+      "id": "faq_section_heading_heading_level",
+      "type": "select",
+      "label": "Heading Level",
+      "default": "div",
+      "options": [
+        {
+          "value": "div",
+          "label": "Div"
+        },
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "p",
+          "label": "P"
+        },
+        {
+          "value": "span",
+          "label": "Span"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Faq Question Block Container"
+    },
+    {
+      "type": "header",
+      "content": "Container Styles (Faq Question Block Container)"
+    },
+    {
+      "id": "faq_question_block_container_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "id": "faq_question_block_container_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "dashed",
+          "label": "Dashed"
+        },
+        {
+          "value": "dotted",
+          "label": "Dotted"
+        },
+        {
+          "value": "double",
+          "label": "Double"
+        }
+      ]
+    },
+    {
+      "id": "faq_question_block_container_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "faq_question_block_container_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": -1,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Faq Question Question Text"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Faq Question Question Text)"
+    },
+    {
+      "id": "faq_question_question_text_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "GT America mono|400",
+      "options": [
+        {
+          "value": "GT America mono|400",
+          "label": "GT America mono 400"
+        },
+        {
+          "value": "GT America mono|500",
+          "label": "GT America mono 500"
+        },
+        {
+          "value": "GT Super Display|400",
+          "label": "GT Super Display 400"
+        },
+        {
+          "value": "GT Super Display|500",
+          "label": "GT Super Display 500"
+        }
+      ]
+    },
+    {
+      "id": "faq_question_question_text_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "faq_question_question_text_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Faq Question Question Text)"
+    },
+    {
+      "id": "faq_question_question_text_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "faq_question_question_text_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "faq_question_question_text_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "faq_question_question_text_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "faq_question_question_text_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "faq_question_question_text_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Faq Question Answer Text"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Faq Question Answer Text)"
+    },
+    {
+      "id": "faq_question_answer_text_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "GT America mono|400",
+      "options": [
+        {
+          "value": "GT America mono|400",
+          "label": "GT America mono 400"
+        },
+        {
+          "value": "GT America mono|500",
+          "label": "GT America mono 500"
+        },
+        {
+          "value": "GT Super Display|400",
+          "label": "GT Super Display 400"
+        },
+        {
+          "value": "GT Super Display|500",
+          "label": "GT Super Display 500"
+        }
+      ]
+    },
+    {
+      "id": "faq_question_answer_text_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "faq_question_answer_text_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Faq Question Answer Text)"
+    },
+    {
+      "id": "faq_question_answer_text_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "faq_question_answer_text_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "faq_question_answer_text_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "faq_question_answer_text_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "faq_question_answer_text_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "faq_question_answer_text_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Faq Expand Plus Icon"
+    },
+    {
+      "type": "header",
+      "content": "Icon Styles (Faq Expand Plus Icon)"
+    },
+    {
+      "id": "faq_expand_plus_icon_width_mobile",
+      "type": "range",
+      "label": "Width (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "faq_expand_plus_icon_width_desktop",
+      "type": "range",
+      "label": "Width (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "faq_expand_plus_icon_height_mobile",
+      "type": "range",
+      "label": "Height (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "faq_expand_plus_icon_height_desktop",
+      "type": "range",
+      "label": "Height (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Faq Expand Minus Icon"
+    },
+    {
+      "type": "header",
+      "content": "Icon Styles (Faq Expand Minus Icon)"
+    },
+    {
+      "id": "faq_expand_minus_icon_width_mobile",
+      "type": "range",
+      "label": "Width (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "faq_expand_minus_icon_width_desktop",
+      "type": "range",
+      "label": "Width (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "faq_expand_minus_icon_height_mobile",
+      "type": "range",
+      "label": "Height (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "faq_expand_minus_icon_height_desktop",
+      "type": "range",
+      "label": "Height (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_question_block",
+      "name": "Faq Question Block",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Faq Question Block Container"
+        },
+        {
+          "type": "header",
+          "content": "Container Styles (Faq Question Block Container)"
+        },
+        {
+          "id": "faq_question_block_container_background_color",
+          "type": "color_background",
+          "label": "Background Color",
+          "default": "transparent"
+        },
+        {
+          "type": "header",
+          "content": "Faq Question Question Text"
+        },
+        {
+          "type": "header",
+          "content": "Text Content (Faq Question Question Text)"
+        },
+        {
+          "id": "faq_question_question_text_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p></p>"
+        },
+        {
+          "type": "header",
+          "content": "Text Styles (Faq Question Question Text)"
+        },
+        {
+          "id": "faq_question_question_text_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Ada (Faq Question Question Text)"
+        },
+        {
+          "id": "faq_question_question_text_heading_level",
+          "type": "select",
+          "label": "Heading Level",
+          "default": "div",
+          "options": [
+            {
+              "value": "div",
+              "label": "Div"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            },
+            {
+              "value": "p",
+              "label": "P"
+            },
+            {
+              "value": "span",
+              "label": "Span"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Faq Question Answer Text"
+        },
+        {
+          "type": "header",
+          "content": "Text Content (Faq Question Answer Text)"
+        },
+        {
+          "id": "faq_question_answer_text_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p></p>"
+        },
+        {
+          "type": "header",
+          "content": "Text Styles (Faq Question Answer Text)"
+        },
+        {
+          "id": "faq_question_answer_text_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Ada (Faq Question Answer Text)"
+        },
+        {
+          "id": "faq_question_answer_text_heading_level",
+          "type": "select",
+          "label": "Heading Level",
+          "default": "div",
+          "options": [
+            {
+              "value": "div",
+              "label": "Div"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            },
+            {
+              "value": "p",
+              "label": "P"
+            },
+            {
+              "value": "span",
+              "label": "Span"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Faq Expand Plus Icon"
+        },
+        {
+          "type": "header",
+          "content": "Icon Content (Faq Expand Plus Icon)"
+        },
+        {
+          "id": "faq_expand_plus_icon_svg_text",
+          "type": "html",
+          "label": "Svg Text"
+        },
+        {
+          "id": "faq_expand_plus_icon_url",
+          "type": "text",
+          "label": "Url"
+        },
+        {
+          "type": "header",
+          "content": "Icon Styles (Faq Expand Plus Icon)"
+        },
+        {
+          "id": "faq_expand_plus_icon_fill",
+          "type": "color",
+          "label": "Fill",
+          "default": "transparent"
+        },
+        {
+          "id": "faq_expand_plus_icon_stroke",
+          "type": "color",
+          "label": "Stroke",
+          "default": "transparent"
+        },
+        {
+          "id": "faq_expand_plus_icon_stroke_width",
+          "type": "range",
+          "label": "Stroke Width",
+          "default": 0,
+          "min": 0,
+          "max": 10,
+          "step": 0.5
+        },
+        {
+          "type": "header",
+          "content": "Ada (Faq Expand Plus Icon)"
+        },
+        {
+          "id": "faq_expand_plus_icon_alt",
+          "type": "text",
+          "label": "Alt",
+          "default": "icon"
+        },
+        {
+          "type": "header",
+          "content": "Faq Expand Minus Icon"
+        },
+        {
+          "type": "header",
+          "content": "Icon Content (Faq Expand Minus Icon)"
+        },
+        {
+          "id": "faq_expand_minus_icon_svg_text",
+          "type": "html",
+          "label": "Svg Text"
+        },
+        {
+          "id": "faq_expand_minus_icon_url",
+          "type": "text",
+          "label": "Url"
+        },
+        {
+          "type": "header",
+          "content": "Icon Styles (Faq Expand Minus Icon)"
+        },
+        {
+          "id": "faq_expand_minus_icon_fill",
+          "type": "color",
+          "label": "Fill",
+          "default": "transparent"
+        },
+        {
+          "id": "faq_expand_minus_icon_stroke",
+          "type": "color",
+          "label": "Stroke",
+          "default": "transparent"
+        },
+        {
+          "id": "faq_expand_minus_icon_stroke_width",
+          "type": "range",
+          "label": "Stroke Width",
+          "default": 0,
+          "min": 0,
+          "max": 10,
+          "step": 0.5
+        },
+        {
+          "type": "header",
+          "content": "Ada (Faq Expand Minus Icon)"
+        },
+        {
+          "id": "faq_expand_minus_icon_alt",
+          "type": "text",
+          "label": "Alt",
+          "default": "icon"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dr-Idriss FAQ"
+    }
+  ]
+}
+{% endschema %}

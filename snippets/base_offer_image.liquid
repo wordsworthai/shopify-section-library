@@ -1,0 +1,28 @@
+{% style %}
+  {% render 'base_offer_image_css' %}
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'offer_image' -%}
+          <div class="offer_image-{{ block.id }}" {{ block.shopify_attributes }}>
+            {%- render 'main_image',
+               desktop_src: block.settings.offer_image_src_desktop,
+               mobile_src: block.settings.offer_image_src_mobile,
+               class: 'offer_image_offer_image_block_class',
+               alt: block.settings.offer_image_alt,
+               loading: block.settings.offer_image_lazy_loading,
+               fetchpriority: block.settings.offer_image_fetch_priority,
+               desktopSize: '50vw',
+               mobileSize: '50vw',
+               decoding: 'async',
+               element_id: 'offer_image',
+               block_type: 'offer_image',
+               block_index: forloop.index0
+            -%}
+          </div>
+      {%- endcase -%}
+    {%- endfor -%}
+</div>
+

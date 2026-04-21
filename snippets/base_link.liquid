@@ -1,0 +1,22 @@
+{% style %}
+  {% render 'base_link_css' %}
+{% endstyle %}
+
+<div class="wwai-isolated-block">
+    {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'link' -%}
+            <div class="link-{{ block.id }}" {{ block.shopify_attributes }}>
+                {%- render 'main_link',
+                    text: block.settings.link_text_content,
+                    url: block.settings.link_href,
+                    underline: block.settings.link_underline,
+                    link_class: 'link_block_class',
+                    aria_label: 'link_aria_label',
+                    element_id: 'link',
+                    block_type: 'link',
+                -%}
+            </div>
+        {%- endcase -%}
+    {%- endfor -%}
+</div>

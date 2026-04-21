@@ -1,0 +1,54 @@
+{% assign swatch_colors = 
+    "Au Naturel:#FFEAE6,
+     Happy Hour:#D8A9A1,
+     Dusty Rose:#BE7E84,
+     Flushed:#E25668,
+     Pinched Cheeks:#DA6C81,
+     Miami Beach:#F55849,
+     Golden Hour:#E18046,
+     Magic Hour:#C68655,
+     Pinky Bronze:#93504A,
+     Bronze:#985E33,
+     Tawny:#973331,
+     Sunkissed:#85382E,
+     Cocoa Bronze:#652E23" 
+     | split: ',' %}
+  
+  <style>
+    {% for item in swatch_colors %}
+      {% assign parts = item | strip | split: ':' %}
+      {% assign name = parts[0] | strip | handleize %}
+      {% assign hex = parts[1] | strip %}
+      .swatch-{{ name }} {
+        background-color: {{ hex }};
+      }
+    {% endfor %}
+  </style>
+  
+  <ul class="product__form-swatches">
+    {% for item in swatch_colors %}
+      {% assign parts = item | strip | split: ':' %}
+      {% assign name = parts[0] | strip %}
+      {% assign handle = name | handleize %}
+      <li class="swatch-item swatch-{{ handle }}">
+        {{ name }}
+      </li>
+    {% endfor %}
+  </ul>
+{% schema %}  
+{
+    "name": "Jones Road PDP",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Jones Road PDP"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Jones Road PDP",
+            "category": "Product"
+        }
+    ]
+}
+{% endschema %}

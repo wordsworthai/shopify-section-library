@@ -1,0 +1,55 @@
+<link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+
+{% assign img = section.settings.preload_desktop_image %}
+{% if img != blank %}
+  {{ img | image_url: width: 600 | preload_tag: as: 'image' }}
+{% endif %}
+
+
+{% assign v = section.settings.preload_video %}
+{% if v and v.sources and v.sources.size > 1 and v.sources[1].url != blank %}
+  <link rel="preload" as="video" href="{{ v.sources[1].url | escape }}" type="video/mp4" crossorigin="anonymous">
+{% endif %}
+
+<link rel="preload" href="https://cdn.shopify.com/s/files/1/0809/9538/5662/files/NeueHaasUnicaPro-UltraLight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.shopify.com/s/files/1/0809/9538/5662/files/NeueHaasUnicaPro-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.shopify.com/s/files/1/0809/9538/5662/files/NeueHaasUnicaPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.shopify.com/s/files/1/0809/9538/5662/files/NeueHaasUnicaPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.shopify.com/s/files/1/0809/9538/5662/files/NeueHaasUnicaPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
+
+
+{{ 'output.css' | asset_url | stylesheet_tag: preload: true }}
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+{{ 'wwai-video-player.css' | asset_url | stylesheet_tag: preload: true }}
+{{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag: preload: true }}
+
+
+
+<script src="{{ 'swiper-bundle.min.js' | asset_url }}" defer></script>
+<script src="{{ 'wwai-fast-video-player.js' | asset_url }}" defer></script>
+
+{% schema %}
+  {
+    "name": "WWAI Performance",
+    "class": "wwai_performance_optimisation",
+    "settings": [
+        {
+            "type": "image_picker",
+            "id": "preload_desktop_image",
+            "label": "Desktop Image"
+        },
+        {
+            "type": "video",
+            "id": "preload_video",
+            "label": "Video"
+        }
+    ],
+    "blocks": [],
+    "presets": [
+      {
+        "name": "WWAI Performance",
+        "category": "Custom"
+      }
+    ]
+  }
+{% endschema %}

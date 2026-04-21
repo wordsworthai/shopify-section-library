@@ -1,0 +1,85 @@
+{% style %}
+  {% render 'base_testimonial_css' %}
+{% endstyle %}
+
+<div class="wwai-isolated-block" {{ block.shopify_attributes }}>
+    {%- for block in section.blocks -%}
+        {%- case block.type -%}
+        {%- when 'testimonial' -%}
+            <div class="testimonial-{{ block.id }}" {{ block.shopify_attributes }}>
+
+                <div class="testimonial_title md:mb-[15px] mb-[10px]">
+                    {%- render 'main_text',
+                        text: block.settings.text_text_content,
+                        text_class: 'text_text_block_class',
+                        heading_level: 'div',
+                        element_id: 'text',
+                        block_type: 'text',
+                        block_index: forloop.index0
+                    -%}
+                </div>
+
+                <div class="flex gap-[10px] flex-row max-md:overflow-x-scroll max-md:pb-[20px]">
+
+                    {% for i in (1..3) %}
+                        <div class="container_block_container_block_class flex gap-[10px] flex-col justify-start items-start md:w-[100%] max-md:min-w-[300px] p-[12px]">
+                            {% assign author_text_id = 'author_text_text_content_' | append: i %}
+                            {% assign star_id = 'testimonial_star_rating_' | append: i %}
+                            {% assign review_text_id = 'review_text_text_content_' | append: i %}
+                            {%- render 'main_text',
+                                text: block.settings[author_text_id],
+                                text_class: 'author_text_block_class',
+                                heading_level: 'div',
+                                element_id: 'author_text',
+                                block_type: 'author_text',
+                                block_index: forloop.index0
+                            -%}
+                            {% if block.settings. author_text_text_content_1 != blank or block.settings. author_text_text_content_2 != blank or  block.settings. author_text_text_content_3 != blank %}
+                                <div class="flex gap-[10px] flex-row">
+                                    {%- render 'main_star',
+                                        star_rating: block.settings[star_id],
+                                        star_id: 'star_block',
+                                        star_class: 'testimonial_star_block_class',
+                                        star_color: block.settings.testimonial_star_fill,
+                                        star_stroke: block.settings.testimonial_star_stroke,
+                                        star_stop_color: block.settings.testimonial_star_stop_fill,
+                                        star_width: block.settings.testimonial_star_width,
+                                        star_height: block.settings.testimonial_star_height,
+                                        custom_svg: block.settings.testimonial_star_custom_svg,
+                                        custom_half_svg: block.settings.testimonial_star_custom_half_svg,
+                                        custom_empty_svg: block.settings.testimonial_star_custom_empty_svg,
+                                        custom_svg_url: block.settings.testimonial_star_custom_svg_url,
+                                        custom_half_svg_url: block.settings.testimonial_star_custom_half_svg_url,
+                                        custom_empty_svg_url: block.settings.testimonial_star_custom_empty_svg_url,
+                                        aria_label: 'star aria label',
+                                        element_id: 'star_block',
+                                        block_type: 'star',
+                                        block_index: forloop.index0
+                                    -%}
+                                    {%- render 'main_text',
+                                        text: block.settings[star_id],
+                                        text_class: 'testimonial_star_count_block_class',
+                                        heading_level: 'div',
+                                        element_id: 'star_count',
+                                        block_type: 'star_count',
+                                        block_index: forloop.index0
+                                    -%}
+                                </div>
+                            {% endif %}
+                        
+                            {%- render 'main_text',
+                                text: block.settings[review_text_id],
+                                text_class: 'review_text_block_class',
+                                heading_level: 'div',
+                                element_id: 'review_text',
+                                block_type: 'review_text',
+                                block_index: forloop.index0
+                            -%}
+                        </div>
+                    {%- endfor -%}
+
+                </div>
+            </div>
+        {%- endcase -%}
+    {%- endfor -%}
+</div>

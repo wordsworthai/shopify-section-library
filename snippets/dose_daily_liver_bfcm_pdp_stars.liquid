@@ -1,0 +1,14 @@
+{%- if block.settings.review_text_text_content != blank -%}
+    <div class="main_pdp_stars_text_wrap" {{ block.shopify_attributes }}>
+        {%- assign star_class = 'stars_star_class_' | append: block.id | append: '_block' -%}
+        {%- render 'main_star_2',
+            star_rating: block.settings.stars_rating,
+            star_radius: 0,
+            star_id: block.id,
+            star_color: block.settings.stars_fill,
+            star_stop_color: block.settings.stars_star_half_fill,
+            star_class: star_class
+            -%} 
+        <div class="review_text_text_class_{{ block.id }}_block">{{- block.settings.review_text_text_content -}}</div>
+    </div>
+{%- endif -%}

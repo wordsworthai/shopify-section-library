@@ -1,0 +1,203 @@
+{% style %}
+  {% render 'base_sticky_pdp_css' %}
+{% endstyle %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() { 
+        const productSection = document.querySelector('.section-{{ section.id }} .product_fixed'); 
+        const parentSection = document.querySelector('.wwai-isolated-block.section-{{ section.id }}');
+
+        if (!productSection || !parentSection) return; 
+        window.addEventListener('scroll', () => {
+            const windowTop = Math.floor(window.scrollY);
+            const parentTop = parentSection.offsetTop;
+            const parentBottom = parentTop + parentSection.offsetHeight;
+    
+            if (windowTop < 200) {
+                productSection.style.display = 'none';
+            } 
+            else {
+                productSection.style.display = 'block';
+            } 
+        });
+    });
+</script>
+    
+<div class="wwai-isolated-block section-{{ section.id }}">
+    {%- for block in section.blocks -%}
+        {%- case block.type -%}
+            {%- when 'sticky_pdp' -%}
+                {% assign product = block.settings.cta_button_product_handle %}
+                <div class="sticky_pdp-{{ block.id }} product_fixed" {{ block.shopify_attributes }}>
+                    <div class="sticky-grid-wrap flex items-center justify-between px-[10px] md:px-[80px] py-[10px] md:py-[20px]">
+                        <div class="product_sticky_details flex items-center justify-start gap-[10px] md:gap-[20px] max-md:hidden">
+                            {% unless no_image %}
+                                <div class="product_sticky_image w-[80px] h-[80px]">
+                                    {% assign image_src_desktop = block.settings.image_src_desktop %}
+                                    {% assign image_src_mobile = block.settings.image_src_mobile %}
+                                    {% if block.settings.image_src_desktop == blank or block.settings.image_src_mobile == blank %}
+                                        {% assign image_src_desktop = product.featured_image | image_url: width: 500 %}
+                                        {% assign image_src_mobile = product.featured_image | image_url: width: 500 %}
+                                    {% endif %}
+                                        {%- render 'main_image',
+                                            desktop_src: image_src_desktop,
+                                            mobile_src: image_src_mobile,
+                                            class: 'image_image_block_class',
+                                            alt: block.settings.image_alt,
+                                            loading: block.settings.image_lazy_loading,
+                                            fetchpriority: block.settings.image_fetch_priority,
+                                            desktopSize: '50vw',
+                                            mobileSize: '50vw',
+                                            decoding: 'async',
+                                            element_id: 'image',
+                                            block_type: 'image',
+                                            block_index: forloop.index0
+                                        -%}
+                                </div>
+                            {% endunless %}
+                          <div class="product_heading_wrap flex flex-col items-start justify-start gap-[5px] md:gap-[10px]">
+                            <div class="product-title-{{ block.id }}">
+                                {%- render 'main_text',
+                                    text: block.settings.text_text_content,
+                                    text_class: 'text_text_block_class',
+                                    heading_level: 'div',
+                                    element_id: 'text',
+                                    block_type: 'wwai_base_settings',
+                                    block_index: -1
+                                 -%}
+                            </div>
+                            <div class="review_star_wrapper flex items-center justify-start gap-[5px]">
+                                {%- render 'main_star',
+                                    star_rating: block.settings.star_rating,
+                                    star_id: block.id,
+                                    star_class: 'product_star_block_class',
+                                    star_color: block.settings.product_star_fill,
+                                    star_stroke: block.settings.product_star_stroke,
+                                    star_stop_color: block.settings.product_star_stop_fill,
+                                    star_width: block.settings.product_star_width,
+                                    star_height: block.settings.product_star_height,
+                                    custom_svg: block.settings.product_star_custom_svg,
+                                    custom_half_svg: block.settings.product_star_custom_half_svg,
+                                    custom_empty_svg: block.settings.product_star_custom_empty_svg,
+                                    custom_svg_url: block.settings.product_star_custom_svg_url,
+                                    custom_half_svg_url: block.settings.product_star_custom_half_svg_url,
+                                    custom_empty_svg_url: block.settings.product_star_custom_empty_svg_url,
+                                    aria_label: 'star aria label',
+                                    element_id: 'star_block',
+                                    block_type: 'star',
+                                    block_index: forloop.index0
+                                -%}
+                                {%- render 'main_text',
+                                  text: block.settings.product_star_count_text_content,
+                                  text_class: 'product_star_count_text_block_class',
+                                  heading_level: 'div',
+                                  element_id: 'product_star_count_text',
+                                  block_type: 'product_star_count_text',
+                                  block_index: forloop.index0
+                                -%}
+                            </div>
+                          </div>
+                        </div>
+                      
+                        <div class="sticky_button max-md:w-[100%]">
+                            {% if block.settings.cta_button_href == blank and block.settings.cta_button_product_handle != blank  %}
+                                <product-custom-submit-interceptor
+                                    section_id="shopify-section-{{ section.id }}"
+                                    product_group="{{ product.handle }}"
+                                    style="display: contents"
+                                >
+                                    <product-custom-add-to-cart-button-selector
+                                    section_id="shopify-section-{{ section.id }}" 
+                                    product_group="{{ product.handle }}"
+                                    style="display: contents"
+                                    >
+                                    {% form 'product', product %}
+                                        <input type="hidden" name="id" id="product-variant-id" value="{{ product.selected_or_first_available_variant.id }}">
+                                        <input type="hidden" name="selling_plan" value="">
+
+                                        <div class="button-{{ block.id }}" {{ block.shopify_attributes }}>
+                                            {%- liquid
+                                                assign btn_text = block.settings.button_block_text_content
+                                                assign btn_underline = block.settings.button_block_underline
+                                                assign btn_class = 'button_block_class'
+                                                assign btn_aria_label = 'button_aria_label'
+                                                assign btn_element_id = 'button_block'
+                                                assign btn_block_type = 'button'
+                                                assign btn_block_index = forloop.index0
+                                            -%}
+                                            <button  class="flex items-center justify-center gap-[5px] md:gap-[10px]{% if btn_underline == 'true' %} wwai-underline-always {% elsif btn_underline == 'hover' %} wwai-underline-hover {% else %} wwai-underline-none {% endif %} {{ btn_class }}"
+                                                {% if btn_aria_label %}aria-label="{{ btn_aria_label }}"{% endif %}
+                                                {% if btn_element_id != blank %}
+                                                    data-wwai-element-id="{{ btn_element_id }}"
+                                                {% endif %}
+                                                {% if btn_block_type != blank %}
+                                                    data-wwai-block-type="{{ btn_block_type }}"
+                                                {% endif %}
+                                                {% if btn_block_index != blank %}
+                                                    data-wwai-block-index="{{ btn_block_index }}"
+                                                {% endif %}>
+                                                <span>{{ btn_text }}</span>
+                                                {% if show_price %}
+                                                    <span> - </span>
+                                                    <product-custom-price-selector
+                                                        section_id="shopify-section-{{ section.id }}"
+                                                        product_group="{% if product_group != blank %}{{ product_group }}{% else %}{{ product.handle }}{% endif %}"
+                                                        style="display: contents">
+                                                        <span style="display: none;" data-wwai-price-before-wrapper>
+                                                            <span class="product_compared_price_text_block_class" data-wwai-product-before-price data-wwai-product-price-label="one_time">
+                                                                {{ product_compared_price_content }}
+                                                            </span>
+                                                        </span>
+                                                        <span class="product_sale_price_text_block_class" data-wwai-price-after-wrapper>
+                                                            {% if append_price_prefix != blank %}
+                                                                {{ append_price_prefix }}
+                                                            {% endif %}
+                                                            <span data-wwai-product-after-price data-wwai-product-price-label="one_time">
+                                                                {{ block.settings.product_sale_price_text }}
+                                                            </span>
+                                                        </span>
+                                                    </product-custom-price-selector>
+                                                {% endif %}
+                                            </button>
+                                        </div>
+                                    {% endform %}
+                                </product-custom-add-to-cart-button-selector>
+                                </product-custom-submit-interceptor>
+                            {% else %}
+                                {%- liquid
+                                    assign btn_text = block.settings.button_block_text_content
+                                    assign btn_underline = block.settings.button_block_underline
+                                    assign btn_class = 'button_block_class'
+                                    assign btn_aria_label = 'button_aria_label'
+                                    assign btn_element_id = 'button_block'
+                                    assign btn_block_type = 'button'
+                                    assign btn_block_index = forloop.index0
+                                -%}
+                                <a href="{{ block.settings.cta_button_href }}" class="flex items-center justify-center gap-[5px] md:gap-[10px]{% if btn_underline == 'true' %} wwai-underline-always {% elsif btn_underline == 'hover' %} wwai-underline-hover {% else %} wwai-underline-none {% endif %} {{ btn_class }}"
+                                    {% if btn_aria_label %}aria-label="{{ btn_aria_label }}"{% endif %}
+                                    {% if btn_element_id != blank %}
+                                        data-wwai-element-id="{{ btn_element_id }}"
+                                    {% endif %}
+                                    {% if btn_block_type != blank %}
+                                        data-wwai-block-type="{{ btn_block_type }}"
+                                    {% endif %}
+                                    {% if btn_block_index != blank %}
+                                        data-wwai-block-index="{{ btn_block_index }}"
+                                    {% endif %}>
+                                    <span>{{ btn_text }}</span>
+                                    <span> - </span>
+                                    {%- render 'main_text',
+                                        text: block.settings.product_sale_price_text,
+                                        text_class: 'product_sale_price_text_block_class',
+                                        heading_level: 'div',
+                                        element_id: 'product_sale_price',
+                                        block_type: 'product_sale_price',
+                                        block_index: forloop.index0
+                                      -%}    
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+        {%- endcase -%}
+    {%- endfor -%}
+</div>

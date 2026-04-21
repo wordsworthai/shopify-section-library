@@ -1,0 +1,216 @@
+{% style %}
+  {% render 'base_variant_selector_css' %}
+{% endstyle %}
+
+<div class="wwai-isolated-block">
+    {%- for block in section.blocks -%}
+        {%- case block.type -%}
+        {%- when 'variant_selector' -%}
+            {% assign section_id = section.id %}
+            {% assign picker_type = 'button' %}
+            <div class="variant_selector-{{ block.id }} product_price-{{ block.id }} variant_selector_block" {{ block.shopify_attributes }}>
+                {%- if product.has_only_default_variant == false and show_default_variant == blank -%}
+                    <product-variant-selector
+                        section_id="shopify-section-{{ section.id }}"
+                        product_group="{{ product.handle }}"
+                        product-helper-handle="{{ product.handle }}"
+                        wwai-scope="pdp"
+                        style="display: contents"> 
+                        <input 
+                            class="hidden"
+                            type="radio" 
+                            name="product_{{ section.id }}_{{ product_uid }}_name"
+                            id="product_{{ section.index }}_1" 
+                            checked
+                            value="{{ product.handle }}"
+                            data-wwai-product-variant-option-type="product"
+                            data-wwai-product-label="{{ product.handle }}"
+                            data-wwai-product-variant-label=""
+                            style="display: none"
+                            aria-label="{{ product.handle }}"
+                        />
+                        <static-variant-radio id="variant-radios-{{ section_id }} flex flex-col gap-[6px]">
+                            {%- for option in product.options_with_values -%}
+                                <fieldset class="js product-form__input flex flex-wrap gap-[6px]">
+                                    <legend class="form__label capitalize flex items-center justify-start gap-[3px] mb-[5px]">
+                                        <span class="color_label_text_block_class">{%- if block.settings.product_color_label_text_content != blank -%}{{- block.settings.product_color_label_text_content | strip_html | escape -}}:{%- else -%}{{- option.name -}}:{%- endif -%}</span> 
+                                        <span data-wwai-element-id="option-selected-value" class="option-selected-value selected-value select_variant_text_block_class" data-option="{{ option.name }}">{{ option.selected_value }}</span>
+                                    </legend>
+                                    {%- liquid
+                                        assign picker_type = picker_type
+                                        assign variants_available_arr = product.variants | map: 'available'
+                                        assign variants_option1_arr = product.variants | map: 'option1'
+                                        assign variants_option2_arr = product.variants | map: 'option2'
+                                        assign variants_option3_arr = product.variants | map: 'option3'
+                                        assign section_id = section_id | default: section.id
+                                        
+                                        assign downcased_option_name = option.name | downcase 
+                                        
+                                        if downcased_option_name contains 'color' or downcased_option_name contains 'colour'
+                                            assign is_color_option = true
+                                        endif
+                                    -%}
+                                    
+                                    {%- for value in option.values -%}
+                                        {%- liquid
+                                            assign option_disabled = true
+                                        
+                                            for option1_name in variants_option1_arr
+                                            case option.position
+                                                when 1
+                                                if variants_option1_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+                                                    assign option_disabled = false
+                                                endif
+                                                when 2
+                                                if option1_name == product.selected_or_first_available_variant.option1 and variants_option2_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+                                                    assign option_disabled = false
+                                                endif
+                                                when 3
+                                                if option1_name == product.selected_or_first_available_variant.option1 and variants_option2_arr[forloop.index0] == product.selected_or_first_available_variant.option2 and variants_option3_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+                                                    assign option_disabled = false
+                                                endif
+                                            endcase
+                                            endfor
+                                        -%}
+
+                                        {% assign variant_save_text_map_value = '' %}
+                                        {% assign variant_title = value | handleize %}
+                                        {% for i in (1..6) %}
+                                            {% assign variant_save_text_map_key = 'variant_save_text_map_' | append: i %}
+                                            {% assign variant_save_text_key = 'variant_save_text_' | append: i %}
+
+                                            {% assign variant_save_text_map = block.settings[variant_save_text_map_key] | handleize %}
+                                            {% assign variant_save_text = block.settings[variant_save_text_key] %}
+                                            {% if variant_title == variant_save_text_map %}
+                                                {% assign variant_save_text_map_value = variant_save_text %}
+                                                {% break %}
+                                            {% endif %}
+                                        {% endfor %}
+                                    
+                                        <div data-value="{{ value }}" class="option-value variant_container_block_class">
+                                            {%- if picker_type == 'button' -%}
+                                                <input
+                                                    class="hidden"
+                                                    type="radio" 
+                                                    data-option="{{ option.name }}" 
+                                                    id="option-{{ option.name }}-{{ value }}-{{ product_uid }}" 
+                                                    name="option-{{ option.name }}-{{ product_uid }}" 
+                                                    value="{{ value }}" {% if forloop.first %}checked{% endif %}
+                                                    data-wwai-product-variant-option-type="product_variant"
+                                                    data-wwai-product-label="{{ product.handle }}"
+                                                    data-wwai-product-variant-label-key="{{ option.name }}"
+                                                    data-wwai-product-variant-label="{{ value }}"
+                                                    data-wwai-product-variant-label-level="option{{ option.position }}"
+                                                >
+                                                {% if is_color_option == true and variant_image_url %}    
+                                                        {% assign variant_img = value | handleize | capitalize | append: '.png' %}
+                                                        <label class="custom-label display-block cursor-pointer !p-0 !rounded-full" for="option-{{ option.name }}-{{ value }}-{{ product_uid }}">
+                                                            <img src="{{ variant_img | file_url }}" alt="{{ value }}" width="16" height="16" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">  
+                                                            <svg style="display: none;" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                                                <path fill-rule="evenodd" d="M2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10S2 17.523 2 12Zm13.707-1.293a1 1 0 0 0-1.414-1.414L11 12.586l-1.793-1.793a1 1 0 0 0-1.414 1.414l2.5 2.5a1 1 0 0 0 1.414 0l4-4Z" clip-rule="evenodd"/>
+                                                            </svg>
+                                                        </label>
+                                                {% elsif block.settings.show_custom_color_block == true %}
+                                                    {%  assign variant_color = '' %}
+                                                    {%- for i in (1..4) -%}
+                                                        {% assign name = 'pdp_color_name_' | append: i %}
+                                                        {% assign name = block.settings[name] | handleize %}
+                                                        {% assign color = 'pdp_color_' | append: i %}
+                                                        {% assign color = block.settings[color] %}
+                                                        {% assign variant_title = value | handleize %}
+                                                        {% if variant_title == name %}
+                                                            {% assign variant_color = color %}
+                                                            {%  break %}
+                                                        {% endif %}
+                                                    {% endfor %}
+                                                    <label class="custom-label block cursor-pointer !p-0 !rounded-full" for="option-{{ option.name }}-{{ value }}-{{ product_uid }}">
+                                                        <span class="container_block_class block !rounded-full" style="--color: {{ variant_color }};"></span>
+                                                    </label>
+                                                {% else %}  
+                                                    <label data-value-label="{{ value }}" class="custom-label cursor-pointer py-[6px] px-[12px] flex flex-row gap-[5px] items-center justify-between" for="option-{{ option.name }}-{{ value }}-{{ product_uid }}">
+                                                        <span class="block variant_text_block_class">
+                                                            {{ value -}}
+                                                        </span>
+                                                        {% if variant_save_text_map_value != blank %}
+                                                            <span class="variant_save_text_text_block_class variant_save_text_container_block_class">
+                                                                {{ variant_save_text_map_value }}
+                                                            </span>
+                                                        {% endif %}
+                                                    </label>
+                                                {% endif %}
+                                            {%- elsif picker_type == 'dropdown' -%}
+                                                <option
+                                                value="{{ value | escape }}"
+                                                {% if option.selected_value == value %}
+                                                    selected="selected"
+                                                {% endif %}
+                                                >
+                                                {% if option_disabled -%}
+                                                    {{- value | append: ' - Unavailable' -}}
+                                                {%- else -%}
+                                                    {{- value -}}
+                                                {%- endif %}
+                                                </option>
+                                            {%- endif -%}
+                                        </div>
+                                    {%- endfor -%}
+                                </fieldset>
+                            {%- endfor -%}
+                        </static-variant-radio>
+                    </product-variant-selector>
+                
+                {%- else -%}
+                    <product-variant-selector
+                        section_id="shopify-section-{{ section.id }}"
+                        product_group="{{ product.handle }}"
+                        product-helper-handle="{{ product.handle }}"
+                        wwai-scope="pdp"
+                        style="display: contents"
+                    >
+                    <div style="display: none">
+                        <!-- Base product selector (hidden) -->
+                      <fieldset>
+                        <legend style="display:none;"></legend>
+                        <input 
+                            type="radio" 
+                            name="product_{{ section.id }}_{{ product_uid }}_name"
+                            id="product_{{ section.index }}_1"
+                            aria-labelledby="product_{{ section.index }}_1"
+                            checked
+                            value="{{ product.handle }}"
+                            data-wwai-product-variant-option-type="product"
+                            data-wwai-product-label="{{ product.handle }}"
+                            data-wwai-product-variant-label=""
+                            style="display: none"
+                        />
+                      </fieldset>
+                        <!-- Loop over each option set (option1, option2, ...) -->
+                        {%- for product_option in product.options_with_values -%}
+                        {%- assign parent_index = forloop.index -%}
+                        {%- for value in product_option.values -%}
+                          <fieldset>
+                            <legend style="display:none;"></legend>
+                            <input 
+                            type="radio" 
+                            name="variant-{{ section.id }}_{{ product_uid }}_{{ product_option.name | handleize }}" 
+                            id="variant-{{ product_option.name | handleize }}-{{ forloop.index }}-{{ block_index }}" 
+                            value="{{ value | escape }}"
+                            aria-labelledby="variant-{{ product_option.name | handleize }}-{{ forloop.index }}-{{ block_index }}"
+                            {% if product_option.selected_value == value %}checked{% endif %}
+                            data-wwai-product-variant-option-type="product_variant"
+                            data-wwai-product-label="{{ product.handle }}"
+                            data-wwai-product-variant-label-key="{{ product_option.name }}"
+                            data-wwai-product-variant-label="{{ value }}"
+                            data-wwai-product-variant-label-level="option{{ parent_index }}"
+                            >
+                          </fieldset>
+                        {%- endfor -%}
+                        {%- endfor -%}
+                    </div>
+                    </product-variant-selector>                    
+                {%- endif -%}
+            </div>
+        {%- endcase -%}
+    {%- endfor -%}
+</div>
+    

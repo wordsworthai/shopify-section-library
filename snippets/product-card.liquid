@@ -1,0 +1,365 @@
+{% comment %}
+  Renders a product card
+
+    Accepts:
+  - product: {Object} Product Liquid object (optional)
+  - show_quick_view: {Boolean} Show the quick add button.
+  
+  Usage : {% render 'product-card', product: product %}
+  
+{% endcomment %}
+{%- liquid
+    assign current_variant = product.selected_or_first_available_variant
+    assign price = current_variant.price
+    assign compare_at_price = current_variant.compare_at_price    
+    assign available = current_variant.available | default: false
+    assign featured_media = product.featured_media
+    assign horizontal_quick_add = horizontal_quick_add | default: true
+    assign hide_add_to_card_button = hide_add_to_card_button | default: false 
+    if current_variant.image != nil
+      assign featured_media = current_variant.image
+    endif
+  -%}
+  
+  {% assign sectionId = section.id | default: sectionId %}
+  {% assign product_form_id = 'product-form--' | append: sectionId | append: '--' | append: product.id %}
+  
+  <wwai-product-card
+    data-selector="wwai-product-card"
+    data-section-id="{{ sectionId }}"  
+    class="product-card" 
+    data-page="{{ product_on_page }}" 
+    id="{{ product.id }}" 
+    data-product-handle="{{product.handle}}"
+  >
+    <div class="wwai-product-card__media relative mb-[16px]">
+      
+      <a href="{{ product.url }}" class="wwai-media">
+        {% render 'main_image', 
+          desktop_src: featured_media, 
+          mobile_src: featured_media,
+          class: image_class,
+          alt: product.title,
+          fallback_alt: product.title,
+          longdesc: product.title,
+          loading: image_loading,
+          fetchpriority: image_fetchpriority,
+          desktopSize: '50vw',
+          mobileSize: '50vw',
+          decoding: 'async',
+          element_id: 'product_image',
+          block_type: 'product_cards',
+          block_index: forloop.index0,
+          is_decorative: false
+        %}
+      </a>
+
+      {% if show_product_tags and product_top_tag_text != blank %}
+        <div class="product-card__badges-top">
+          <div class="{{ product_top_tag_container_class }} p-[6px] inline-block absolute top-0 left-0 badge_right_trapezium"
+            data-wwai-element-id="product_top_tag_container"
+            data-wwai-block-type="product_card_block"
+            data-wwai-block-index={{ forloop.index0 }}>
+            {%- render 'main_text',
+              text: product_top_tag_text,
+              text_class: product_top_tag_text_class,
+              heading_level: 'div',
+              element_id: 'product_top_tag_text',
+              block_type: 'product_card_block',
+              block_index: forloop.index0
+          -%}
+          </div>
+        </div>
+      {% endif %}
+      
+      {% if show_product_tags and product_badge_tag_text != blank %}
+        <div class="product-card__badges-bottom">
+          <div class="{{ product_badge_tag_container_class}} p-[6px] inline-block absolute bottom-[10px] left-[10px]"
+            data-wwai-element-id="product_badge_tag_container"
+            data-wwai-block-type="product_card_block"
+            data-wwai-block-index={{ forloop.index0 }}>
+              {%- render 'main_text',
+                text: product_badge_tag_text,
+                text_class: product_badge_tag_text_class,
+                heading_level: 'div',
+                element_id: 'product_badge_tag_text',
+                block_type: 'product_card_block',
+                block_index: forloop.index0
+            -%}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+    
+    <div class="product-card__info tw-relative flex flex-col gap-[16px]">
+      {% if isComplementary %}
+        {% unless product.selected_or_first_available_variant.available %}
+          {% assign class= 'hidden' %}
+        {% endunless %}
+        <input type="checkbox" product-complementary="true" data-price="{{ price }}" checked class="{{ class }} tw-absolute tw-bottom-0 tw-right-0" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      {% endif %}
+
+      {% if show_product_info_container and product_info_text != blank %}
+        <div class="wwai_product_info">
+          <a href="{{ product_info_text_link }}" class="{{ product_info_container_class }} px-[6px] py-[10px] flex items-center justify-between"
+            data-wwai-element-id="product_info_container"
+            data-wwai-block-type="product_card_block"
+            data-wwai-block-index={{ forloop.index0 }}>
+              {%- render 'main_text',
+                text: product_info_text,
+                text_class: product_info_text_class,
+                heading_level: 'div',
+                element_id: 'product_info_text',
+                block_type: 'product_card_block',
+                block_index: forloop.index0
+            -%}
+            {% if show_info_link_arrow %}
+              <div class="wwai-product-card__info-arrow">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill="{% if product_info_text_color != blank %}{{ product_info_text_color }}{% else %}#1F365D{% endif %}" d="M5.33335 0.666626V8.78329L1.60002 5.04996L0.666687 5.99996L6.00002 11.3333L11.3334 5.99996L10.4 5.04996L6.66669 8.78329V0.666626H5.33335Z" />
+                </svg>
+              </div>
+            {% endif %}
+          </a>
+        </div>
+      {% endif %}
+
+      <div class="wwai_product_title_review">
+        <a href="{{ product.url }}" class="wwai-product-card__title">
+          {%- render 'main_text',
+            text: product.title,
+            text_class: product_title_class,
+            heading_level: 'div',
+            element_id: 'product_title',
+            block_type: 'product_card_block',
+            block_index: forloop.index0
+        -%}
+        </a>
+        {% if show_product_review %}
+          <div class="wwai_product_review flex mt-[5px] gap-[5px] items-center">
+            <div class="wwai_product_review_star">
+              {%- render 'main_star',
+                star_rating: star_rating,
+                star_class: star_class,
+                star_color: star_color,
+                star_stroke: star_stroke,
+                star_stop_color: star_stop_color,
+                star_width: star_width,
+                star_height: star_height,
+                custom_svg: custom_svg,
+                custom_half_svg: custom_half_svg,
+                custom_empty_svg: custom_empty_svg,
+                custom_svg_url: custom_svg_url,
+                custom_half_svg_url: custom_half_svg_url,
+                custom_empty_svg_url: custom_empty_svg_url,
+                aria_label: 'star aria label',
+                element_id: 'product_star_rating',
+                block_type: 'product_card_block',
+                block_index: forloop.index0
+            -%}
+            </div>
+            <div class="wwai_product_review_count">
+              {%- render 'main_text',
+                text: product_review_count,
+                text_class: product_review_count_class,
+                heading_level: 'div',
+                element_id: 'product_review_count',
+                block_type: 'product_card_block',
+                block_index: forloop.index0
+            -%}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+
+      {% if show_product_description %}
+        <div class="wwai_product_description">
+          {%- render 'main_text',
+            text: product_description_text_content,
+            text_class: product_description_text_class,
+            heading_level: 'div',
+            element_id: 'product_description_text',
+            block_type: 'product_card_block',
+            block_index: forloop.index0
+        -%}
+        </div>
+      {% endif %}
+
+      {% if show_variant_picker %}
+        {% render 'wwai-product-variant-picker', product: product, picker_type: 'button', sectionId: sectionId, block: block,
+          variant_image_url: variant_image_url,
+          product_color_label_text_content: product_color_label_text_content,
+          product_color_label_text_class: product_color_label_text_class
+         %}
+      {% endif %}
+      
+      <div id="price--{{ sectionId }}--{{ product.id }}" class="wwai_product_card_price_container flex gap-[10px] items-center {{ product_price_parent_class }} justify-start flex-wrap">  
+        {% assign price_without_zeros = price | money_without_trailing_zeros %}
+        {% assign compare_at_price_without_zeros = compare_at_price | money_without_trailing_zeros %}
+        <span class="wwai_product_card_price {% if compare_at_price > price %} tw-font-bold{% endif %}">
+          {%- render 'main_text',
+            text: price_without_zeros,
+            text_class: product_price_class,
+            heading_level: 'span',
+            element_id: 'product_price',
+            block_type: 'product_cards',
+            block_index: forloop.index0
+          -%}
+        </span>            
+        <span class="wwai_product_card_compared_price line-through {% unless compare_at_price > price %} hidden{% endunless %}">
+          {%- render 'main_text',
+            text: compare_at_price_without_zeros,
+            text_class: product_compared_price_class,
+            heading_level: 'span',
+            element_id: 'product_compare_price',
+            block_type: 'product_card_block',
+            block_index: forloop.index0
+          -%}
+        </span>
+
+        {% if show_product_discount_tag and compare_at_price > price %}
+          <div class="wwai_product_card_discount_tag {{ product_discount_tag_container_class }} p-[4px] h-full"
+            data-wwai-element-id="product_discount_tag_container"
+            data-wwai-block-type="product_card_block"
+            data-wwai-block-index={{ forloop.index0 }}>
+            {% assign product_discount = 0 %}
+              {% assign compare_at_price_without_zeros = compare_at_price | times: 1.0 %}
+              {% assign price_without_zeros = price | times: 1.0 %}
+              {% assign product_discount = compare_at_price_without_zeros | minus: price_without_zeros |divided_by: compare_at_price_without_zeros | times: 100 | round %}
+            {% if product_discount > 0 %}
+              {% if product_discount_tag_text != blank %}
+                {% assign product_discount = product_discount_tag_text | replace: '$', product_discount  %}
+              {% else %}
+                {% assign product_discount = 'Save ' | append: product_discount | append: '%' | append: ' today' %}
+              {% endif %}
+              {%- render 'main_text',
+                text: product_discount,
+                text_class: product_discount_tag_text_class,
+                heading_level: 'div',
+                element_id: 'product_discount_tag_text',
+                block_type: 'product_card_block',
+                block_index: forloop.index0
+              -%}
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+
+      {% capture add_to_cart_form %}      
+        <product-form>
+          {%- form 'product',
+            product,
+            id: product_form_id,
+            class: 'form',
+            novalidate: 'novalidate',
+            data-type: 'add-to-cart-form'
+          -%}
+            <input
+              type="hidden"
+              name="id"
+              value="{{ product.selected_or_first_available_variant.id }}"
+              disabled
+            >
+            <button
+              id="{{ product_form_id }}-submit"
+              type="submit"
+              name="add"
+              class="quick-add__submit w-full {{ product_atc_button_class }} [&.loading>.atc-text]:hidden"
+              aria-haspopup="dialog"
+              aria-labelledby="{{ product_form_id }}-submit title-{{ section_id }}-{{ product.id }}"
+              aria-live="polite"
+              {% if product.selected_or_first_available_variant.available == false %}
+                disabled
+              {% endif %}
+              data-wwai-element-id="product_atc_button"
+              data-wwai-block-type="product_card_block"
+              data-wwai-block-index="{{ forloop.index0 }}"
+            >
+              <span class="atc-text" data-wwai-element-id="product_atc_button_text">
+                {%- if product.selected_or_first_available_variant.available -%}
+                  {{ block.settings.add_to_cart_button_text_content | default: 'Add to Cart' }}
+                {%- else -%}
+                  Sold Out
+                {%- endif -%}
+              </span>
+              <div class="loading-overlay__spinner hidden min-w-[30px]">
+                <svg aria-hidden="true" focusable="false" class="w-[21px] h-[24px] mx-auto animate-[spin_1s_linear_infinite]" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                  <circle fill="none" stroke="#e5e7eb" stroke-width="4" cx="33" cy="33" r="30"></circle>
+                  <circle fill="none" stroke="url(#gradient)" stroke-width="4" stroke-linecap="round" cx="33" cy="33" r="30" stroke-dasharray="47 141" stroke-dashoffset="0"></circle>
+                  <defs>
+                      <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                          <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:0.3" />
+                      </linearGradient>
+                  </defs>
+              </svg>
+              </div>
+            </button>
+          {%- endform -%}
+        </product-form>
+      {% endcapture %}
+  
+      {{ add_to_cart_form }}
+
+      {% comment %} Not included in the currect version for quick view popup {% endcomment %}
+      {% comment %} {%- if show_quick_view -%}
+        <div class="quick-add no-js-hidden">
+          {%- liquid
+            assign product_form_id = 'quick-add-' | append: section_id | append: product.id
+            assign qty_rules = false
+            if product.selected_or_first_available_variant.quantity_rule.min > 1 or product.selected_or_first_available_variant.quantity_rule.max != null or product.selected_or_first_available_variant.quantity_rule.increment > 1
+              assign qty_rules = true
+            endif
+          -%}
+          {%- if product.variants.size > 1 or qty_rules -%}
+            <modal-opener data-modal="#QuickAdd-{{ product.id }}">
+              <button
+                id="{{ product_form_id }}-submit"
+                type="submit"
+                name="add"
+                class="quick-add__submit button button--full-width button--secondary{% if horizontal_quick_add %} card--horizontal__quick-add animate-arrow{% endif %}"
+                aria-haspopup="dialog"
+                aria-labelledby="{{ product_form_id }}-submit title-{{ section_id }}-{{ product.id }}"
+                data-product-url="{{ product.url }}"
+              >
+                Choose Options
+                {%- if horizontal_quick_add -%}
+                  <span class="icon-wrap">></span>
+                {%- endif -%}
+                <div class="loading-overlay__spinner hidden">
+                  <svg aria-hidden="true" focusable="false" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                  >
+                    <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                  </svg>
+                </div>
+              </button>
+            </modal-opener>
+            <quick-add-modal id="QuickAdd-{{ product.id }}" class="quick-add-modal">
+              <div
+                role="dialog"
+                aria-label="Choose options for {{ product.title | escape }}"
+                aria-modal="true"
+                class="quick-add-modal__content global-settings-popup"
+                tabindex="-1"
+              >
+                <button
+                  id="ModalClose-{{ product.id }}"
+                  type="button"
+                  class="quick-add-modal__toggle"
+                  aria-label="Close"
+                >
+                  {% render 'icon-close' %}
+                </button>
+                <div id="QuickAddInfo-{{ product.id }}" class="quick-add-modal__content-info"></div>
+              </div>
+            </quick-add-modal>
+          {%- else -%}
+            {{ add_to_cart_form }}
+          {%- endif -%}
+        </div>
+      {%- elsif hide_add_to_card_button == false -%}
+        {{ add_to_cart_form }}
+      {%- endif -%} {% endcomment %}
+    </div>
+  
+  </wwai-product-card>

@@ -1,0 +1,50 @@
+<!-- WWAI_PRODUCT_CONNECTOR: Start -->
+{% if all_products != blank %}
+   
+    {% comment %} {%- assign product_mapping_str = "
+        natural-laundry-stain-remover-wwai-1:natural-laundry-stain-remover-wwai-1:natural-laundry-stain-remover-wwai-1
+      " -%} {% endcomment %}
+
+      {% comment %} {%- assign product_mapping_str = "
+        dose-for-your-liver-copy:16oz:dose-for-cholesterol-16oz,
+        dose-for-your-liver-copy:2oz:dose-for-cholesterol
+      " -%}  {% endcomment %}
+
+      
+    {%- assign product_mapping_str = "
+      spf-undereye-corrector-fair:Fair:spf-undereye-corrector-fair,
+      spf-undereye-corrector-fair:Medium:spf-undereye-corrector-medium,
+      spf-undereye-corrector-fair:Tan:spf-undereye-corrector-tan,
+      spf-undereye-corrector-fair:Deep:spf-undereye-corrector-deep
+    " -%}
+      
+        
+  
+    {% render 'liquid_static_product_connection_json',
+      product_mapping_str: product_mapping_str,
+      use_mock_subscription: true
+    %}
+  
+    {% comment %} <script src="{{ 'pdp_connect_boilerplate.js' | asset_url }}" defer></script>   {% endcomment %}
+    
+    {% comment %} <script src="{{ 'pdp_connect_boilerplate_dose.js' | asset_url }}" defer></script>   {% endcomment %}
+    <script src="{{ 'pdp_connect_boilerplate_drmtlgy.js' | asset_url }}" defer></script>  
+
+    <script src="{{ 'functionality-generator.js' | asset_url }}" defer></script>
+  {% endif %}
+  <!-- WWAI_PRODUCT_CONNECTOR: End -->
+  
+  {% schema %}
+  {
+    "name": "Empty Section",
+    "class": "empty-section",
+    "settings": [],
+    "blocks": [],
+    "presets": [
+      {
+        "name": "Default",
+        "category": "Custom"
+      }
+    ]
+  }
+{% endschema %}

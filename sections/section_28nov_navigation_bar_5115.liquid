@@ -1,0 +1,966 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'section_28nov_navigation_bar_5115_css', section: section %}
+{% endstyle %}
+
+{% style %}
+    .section-{{ section.id }} .navbar_outer_container_section_class {
+        box-shadow: 0 2px 20px 0 rgba(0, 0, 0, 0.10);
+    }
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+    <section class="section-{{ section.id }}">
+        <div class="navbar_outer_container_section_class {% if section.settings.navbar_outer_container_full_width_layout %} wwai-w-full{% else %} wwai-page-width{% endif %} wwai-mx-auto md:p-[24px] p-[0]">
+            <div class="navbar_inner_container_section_class flex items-center justify-between p-[16px] md:px-[24px]"
+                data-wwai-element-id="navbar_inner_container"
+                data-wwai-block-type="wwai_base_settings"
+                data-wwai-block-index="-1"
+            >
+                <div class="navbar_logo_brand_container flex items-center gap-[8px] md:gap-[12px]">
+                    {%- assign class_var = 'navbar_logo_image_section_class !w-[32px] !h-[32px] !object-cover' -%}
+                    {%- render 'main_image',
+                        desktop_src: section.settings.navbar_logo_image_src_desktop,
+                        mobile_src: section.settings.navbar_logo_image_src_mobile,
+                        class: class_var,
+                        alt: section.settings.navbar_logo_image_alt,
+                        loading: section.settings.navbar_logo_image_lazy_loading,
+                        fetchpriority: section.settings.navbar_logo_image_fetch_priority,
+                        desktopSize: '50vw',
+                        mobileSize: '50vw',
+                        decoding: 'async',
+                        element_id: 'navbar_logo_image',
+                        block_type: 'wwai_base_settings',
+                        block_index: -1
+                    -%}
+
+                    {%- assign text_class_var = 'navbar_brand_text_section_class' -%}
+                    {%- render 'main_text',
+                        text: section.settings.navbar_brand_text_text_content,
+                        text_class: text_class_var,
+                        heading_level: section.settings.navbar_brand_text_heading_level,
+                        element_id: 'navbar_brand_text',
+                        block_type: 'wwai_base_settings',
+                        block_index: -1
+                    -%}
+                </div>
+                
+                <div class="navbar_menu_container hidden md:flex items-center gap-[24px]">
+                    {%- for block in section.blocks -%}
+                        {%- case block.type -%}
+                            {%- when 'navbar_menu_items' -%}
+                                <div class="navbar_menu_items-{{ block.id }}" {{ block.shopify_attributes }}>
+                                    {%- assign text_class_var = 'navbar_menu_item_section_class navbar_menu_item_navbar_menu_items_block_class' -%}
+                                    {%- render 'main_text',
+                                        text: block.settings.navbar_menu_item_text_content,
+                                        text_class: text_class_var,
+                                        heading_level: block.settings.navbar_menu_item_heading_level,
+                                        element_id: 'navbar_menu_item',
+                                        block_type: 'navbar_menu_items',
+                                        block_index: forloop.index0
+                                    -%}
+                                </div>
+                        {%- endcase -%}
+                    {%- endfor -%}
+                </div>
+
+                <div class="md:hidden">
+                    {%- assign icon_class_var = 'navbar_hamburger_icon_section_class' -%}
+                    {%- render 'main_icon',
+                        icon_svg_text: section.settings.navbar_hamburger_icon_svg_text,
+                        icon_url: section.settings.navbar_hamburger_icon_url,
+                        icon_width: section.settings.navbar_hamburger_icon_width_mobile,
+                        icon_height: section.settings.navbar_hamburger_icon_height_mobile,
+                        icon_class: icon_class_var,
+                        aria_label: section.settings.navbar_hamburger_icon_alt,
+                        loading: 'lazy',
+                        element_id: 'navbar_hamburger_icon',
+                        block_type: 'wwai_base_settings',
+                        block_index: -1
+                    -%}
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+{% schema %}
+{
+    "name": "Navigation Bar",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Navbar Outer Container"
+        },
+        {
+            "type": "header",
+            "content": "Outer Container Styles (Navbar Outer Container)"
+        },
+        {
+            "id": "navbar_outer_container_background_color",
+            "type": "color_background",
+            "label": "Background Color",
+            "default": "transparent"
+        },
+        {
+            "id": "navbar_outer_container_max_width_mobile",
+            "type": "text",
+            "label": "Max Width (Mobile)",
+            "default": "NA"
+        },
+        {
+            "id": "navbar_outer_container_max_width_desktop",
+            "type": "text",
+            "label": "Max Width (Desktop)",
+            "default": "NA"
+        },
+        {
+            "id": "navbar_outer_container_full_width_layout",
+            "type": "checkbox",
+            "label": "Full Width Layout",
+            "default": true
+        },
+        {
+            "type": "header",
+            "content": "Navbar Inner Container"
+        },
+        {
+            "type": "header",
+            "content": "Container Styles (Navbar Inner Container)"
+        },
+        {
+            "id": "navbar_inner_container_background_color",
+            "type": "color_background",
+            "label": "Background Color",
+            "default": "transparent"
+        },
+        {
+            "id": "navbar_inner_container_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 20.0,
+            "step": 1.0
+        },
+        {
+            "id": "navbar_inner_container_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "solid",
+                    "label": "Solid"
+                },
+                {
+                    "value": "dashed",
+                    "label": "Dashed"
+                },
+                {
+                    "value": "dotted",
+                    "label": "Dotted"
+                },
+                {
+                    "value": "double",
+                    "label": "Double"
+                }
+            ]
+        },
+        {
+            "id": "navbar_inner_container_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+        },
+        {
+            "id": "navbar_inner_container_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 99.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Navbar Logo Image"
+        },
+        {
+            "type": "header",
+            "content": "Image Content (Navbar Logo Image)"
+        },
+        {
+            "id": "navbar_logo_image_src_mobile",
+            "type": "image_picker",
+            "label": "Src (Mobile)"
+        },
+        {
+            "id": "navbar_logo_image_src_desktop",
+            "type": "image_picker",
+            "label": "Src (Desktop)"
+        },
+        {
+            "id": "navbar_logo_image_lazy_loading",
+            "type": "select",
+            "label": "Lazy Loading",
+            "default": "lazy",
+            "options": [
+                {
+                    "value": "lazy",
+                    "label": "Lazy"
+                },
+                {
+                    "value": "eager",
+                    "label": "Eager"
+                }
+            ]
+        },
+        {
+            "id": "navbar_logo_image_fetch_priority",
+            "type": "select",
+            "label": "Fetch Priority",
+            "default": "auto",
+            "options": [
+                {
+                    "value": "auto",
+                    "label": "Auto"
+                },
+                {
+                    "value": "high",
+                    "label": "High"
+                },
+                {
+                    "value": "low",
+                    "label": "Low"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Image Size (Navbar Logo Image)"
+        },
+        {
+            "id": "navbar_logo_image_aspect_ratio_mobile",
+            "type": "text",
+            "label": "Aspect Ratio (Mobile)",
+            "default": "auto"
+        },
+        {
+            "id": "navbar_logo_image_aspect_ratio_desktop",
+            "type": "text",
+            "label": "Aspect Ratio (Desktop)",
+            "default": "auto"
+        },
+        {
+            "id": "navbar_logo_image_object_fit_mobile",
+            "type": "select",
+            "label": "Object Fit (Mobile)",
+            "default": "NA",
+            "options": [
+                {
+                    "value": "cover",
+                    "label": "Cover"
+                },
+                {
+                    "value": "contain",
+                    "label": "Contain"
+                },
+                {
+                    "value": "NA",
+                    "label": "Na"
+                }
+            ]
+        },
+        {
+            "id": "navbar_logo_image_object_fit_desktop",
+            "type": "select",
+            "label": "Object Fit (Desktop)",
+            "default": "NA",
+            "options": [
+                {
+                    "value": "cover",
+                    "label": "Cover"
+                },
+                {
+                    "value": "contain",
+                    "label": "Contain"
+                },
+                {
+                    "value": "NA",
+                    "label": "Na"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Image Styles (Navbar Logo Image)"
+        },
+        {
+            "id": "navbar_logo_image_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+        },
+        {
+            "id": "navbar_logo_image_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 0.0,
+            "min": -1.0,
+            "max": 99.0,
+            "step": 1.0
+        },
+        {
+            "id": "navbar_logo_image_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 10.0,
+            "step": 1.0
+        },
+        {
+            "id": "navbar_logo_image_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "solid",
+                    "label": "Solid"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Padding And Margin (Navbar Logo Image)"
+        },
+        {
+            "id": "navbar_logo_image_margin_top",
+            "type": "range",
+            "label": "Margin Top",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "navbar_logo_image_margin_bottom",
+            "type": "range",
+            "label": "Margin Bottom",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "navbar_logo_image_margin_left",
+            "type": "range",
+            "label": "Margin Left",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "navbar_logo_image_margin_right",
+            "type": "range",
+            "label": "Margin Right",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Ada (Navbar Logo Image)"
+        },
+        {
+            "id": "navbar_logo_image_alt",
+            "type": "text",
+            "label": "Alt",
+            "default": "brand image"
+        },
+        {
+            "type": "header",
+            "content": "Navbar Brand Text"
+        },
+        {
+            "type": "header",
+            "content": "Text Content (Navbar Brand Text)"
+        },
+        {
+            "id": "navbar_brand_text_text_content",
+            "type": "richtext",
+            "label": "Text Content",
+            "default": "<p></p>"
+        },
+        {
+            "type": "header",
+            "content": "Text Content Styles (Navbar Brand Text)"
+        },
+        {
+            "id": "navbar_brand_text_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+                {
+                    "value": "Roboto|400",
+                    "label": "Roboto 400"
+                },
+                {
+                    "value": "Roboto|700",
+                    "label": "Roboto 700"
+                },
+                {
+                    "value": "Arial|400",
+                    "label": "Arial 400"
+                },
+                {
+                    "value": "Georgia|400",
+                    "label": "Georgia 400"
+                },
+                {
+                    "value": "Georgia|700",
+                    "label": "Georgia 700"
+                }
+            ]
+        },
+        {
+            "id": "navbar_brand_text_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "navbar_brand_text_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Text Styles (Navbar Brand Text)"
+        },
+        {
+            "id": "navbar_brand_text_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "uppercase",
+                    "label": "Uppercase"
+                },
+                {
+                    "value": "lowercase",
+                    "label": "Lowercase"
+                },
+                {
+                    "value": "capitalize",
+                    "label": "Capitalize"
+                }
+            ]
+        },
+        {
+            "id": "navbar_brand_text_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+        },
+        {
+            "id": "navbar_brand_text_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "normal",
+                    "label": "Normal"
+                },
+                {
+                    "value": "italic",
+                    "label": "Italic"
+                },
+                {
+                    "value": "oblique",
+                    "label": "Oblique"
+                }
+            ]
+        },
+        {
+            "id": "navbar_brand_text_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+        },
+        {
+            "id": "navbar_brand_text_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+        },
+        {
+            "id": "navbar_brand_text_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "id": "navbar_brand_text_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Ada (Navbar Brand Text)"
+        },
+        {
+            "id": "navbar_brand_text_heading_level",
+            "type": "select",
+            "label": "Heading Level",
+            "default": "div",
+            "options": [
+                {
+                    "value": "div",
+                    "label": "Div"
+                },
+                {
+                    "value": "h1",
+                    "label": "H1"
+                },
+                {
+                    "value": "h2",
+                    "label": "H2"
+                },
+                {
+                    "value": "h3",
+                    "label": "H3"
+                },
+                {
+                    "value": "h4",
+                    "label": "H4"
+                },
+                {
+                    "value": "h5",
+                    "label": "H5"
+                },
+                {
+                    "value": "h6",
+                    "label": "H6"
+                },
+                {
+                    "value": "p",
+                    "label": "P"
+                },
+                {
+                    "value": "span",
+                    "label": "Span"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Navbar Menu Item"
+        },
+        {
+            "type": "header",
+            "content": "Text Content Styles (Navbar Menu Item)"
+        },
+        {
+            "id": "navbar_menu_item_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+                {
+                    "value": "Roboto|400",
+                    "label": "Roboto 400"
+                },
+                {
+                    "value": "Roboto|700",
+                    "label": "Roboto 700"
+                },
+                {
+                    "value": "Arial|400",
+                    "label": "Arial 400"
+                },
+                {
+                    "value": "Georgia|400",
+                    "label": "Georgia 400"
+                },
+                {
+                    "value": "Georgia|700",
+                    "label": "Georgia 700"
+                }
+            ]
+        },
+        {
+            "id": "navbar_menu_item_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "navbar_menu_item_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Text Styles (Navbar Menu Item)"
+        },
+        {
+            "id": "navbar_menu_item_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "uppercase",
+                    "label": "Uppercase"
+                },
+                {
+                    "value": "lowercase",
+                    "label": "Lowercase"
+                },
+                {
+                    "value": "capitalize",
+                    "label": "Capitalize"
+                }
+            ]
+        },
+        {
+            "id": "navbar_menu_item_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "normal",
+                    "label": "Normal"
+                },
+                {
+                    "value": "italic",
+                    "label": "Italic"
+                },
+                {
+                    "value": "oblique",
+                    "label": "Oblique"
+                }
+            ]
+        },
+        {
+            "id": "navbar_menu_item_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+        },
+        {
+            "id": "navbar_menu_item_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+        },
+        {
+            "id": "navbar_menu_item_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "id": "navbar_menu_item_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Navbar Hamburger Icon"
+        },
+        {
+            "type": "header",
+            "content": "Icon Content (Navbar Hamburger Icon)"
+        },
+        {
+            "id": "navbar_hamburger_icon_svg_text",
+            "type": "html",
+            "label": "Svg Text"
+        },
+        {
+            "id": "navbar_hamburger_icon_url",
+            "type": "text",
+            "label": "Url"
+        },
+        {
+            "type": "header",
+            "content": "Icon Styles (Navbar Hamburger Icon)"
+        },
+        {
+            "id": "navbar_hamburger_icon_fill",
+            "type": "color",
+            "label": "Fill",
+            "default": "transparent"
+        },
+        {
+            "id": "navbar_hamburger_icon_stroke",
+            "type": "color",
+            "label": "Stroke",
+            "default": "transparent"
+        },
+        {
+            "id": "navbar_hamburger_icon_stroke_width",
+            "type": "range",
+            "label": "Stroke Width",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 10.0,
+            "step": 0.5
+        },
+        {
+            "id": "navbar_hamburger_icon_width_mobile",
+            "type": "range",
+            "label": "Width (Mobile)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 100.0,
+            "step": 1.0
+        },
+        {
+            "id": "navbar_hamburger_icon_width_desktop",
+            "type": "range",
+            "label": "Width (Desktop)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 100.0,
+            "step": 1.0
+        },
+        {
+            "id": "navbar_hamburger_icon_height_mobile",
+            "type": "range",
+            "label": "Height (Mobile)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 100.0,
+            "step": 1.0
+        },
+        {
+            "id": "navbar_hamburger_icon_height_desktop",
+            "type": "range",
+            "label": "Height (Desktop)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 100.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Ada (Navbar Hamburger Icon)"
+        },
+        {
+            "id": "navbar_hamburger_icon_alt",
+            "type": "text",
+            "label": "Alt",
+            "default": "icon"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "navbar_menu_items",
+            "name": "Navbar Menu Items",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Navbar Menu Item"
+                },
+                {
+                    "type": "header",
+                    "content": "Text Content (Navbar Menu Item)"
+                },
+                {
+                    "id": "navbar_menu_item_text_content",
+                    "type": "richtext",
+                    "label": "Text Content",
+                    "default": "<p></p>"
+                },
+                {
+                    "type": "header",
+                    "content": "Text Styles (Navbar Menu Item)"
+                },
+                {
+                    "id": "navbar_menu_item_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#000000"
+                },
+                {
+                    "type": "header",
+                    "content": "Ada (Navbar Menu Item)"
+                },
+                {
+                    "id": "navbar_menu_item_heading_level",
+                    "type": "select",
+                    "label": "Heading Level",
+                    "default": "div",
+                    "options": [
+                        {
+                            "value": "div",
+                            "label": "Div"
+                        },
+                        {
+                            "value": "h1",
+                            "label": "H1"
+                        },
+                        {
+                            "value": "h2",
+                            "label": "H2"
+                        },
+                        {
+                            "value": "h3",
+                            "label": "H3"
+                        },
+                        {
+                            "value": "h4",
+                            "label": "H4"
+                        },
+                        {
+                            "value": "h5",
+                            "label": "H5"
+                        },
+                        {
+                            "value": "h6",
+                            "label": "H6"
+                        },
+                        {
+                            "value": "p",
+                            "label": "P"
+                        },
+                        {
+                            "value": "span",
+                            "label": "Span"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Navigation Bar"
+        }
+    ]
+}
+{% endschema %}

@@ -1,0 +1,1081 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'section_15oct_review_carousel_c3c5_css', section: section %}
+{% endstyle %}
+
+{{ 'wwai-video-player.css' | asset_url | stylesheet_tag }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+{% style %} 
+ .section-{{ section.id }} .swiper-pagination .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    border: 1px solid #000;
+    background: transparent;
+    opacity: 1;
+  }
+  .section-{{ section.id }} .swiper-pagination .swiper-pagination-bullet-active {
+    background: #000;
+  }
+  .section-{{ section.id }} .video_icon_section_class svg path:last-child {
+    fill: #fff;
+  }
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+  <section class="section-{{ section.id }}">
+    <div class="flausfam_outer_container_section_class {% if section.settings.flausfam_outer_container_full_width_layout %} wwai-w-full{% else %} wwai-page-width{% endif %} wwai-mx-auto p-[24px] md:py-[64px] md:max-w-[1140px] md:mx-auto">
+        {% assign class_var = 'section_heading_section_class text-center mb-[32px]' %}
+        {%- render 'main_text',
+            text: section.settings.section_heading_text_content,
+            text_class: class_var,
+            heading_level: section.settings.section_heading_heading_level,
+            element_id: 'section_heading',
+            block_type: 'wwai_base_settings',
+            block_index: -1
+        -%}
+      <div class="ugc_videos_block_container_section_class swiper relative"
+          data-wwai-element-id="ugc_videos_block_container"
+          data-wwai-block-type="wwai_base_settings"
+          data-wwai-block-index="-1"
+      >
+        <div class="swiper-wrapper flex">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'ugc_videos_block' -%}
+                <div class="ugc_videos_block-{{ block.id }} swiper-slide w-[280px] md:w-[290px] flex-shrink-0" {{ block.shopify_attributes }}>
+                  <div class="ugc_video_container_ugc_videos_block_block_class ugc_video_container_section_class rounded-[20px] md:rounded-[24px] overflow-hidden"
+                    data-wwai-element-id="ugc_video_container"
+                    data-wwai-block-type="ugc_videos_block"
+                    data-wwai-block-index={{ forloop.index0 }}>
+                    {% assign id_var = 'ugc_video_media' | append: '-' | append: block.id %}
+                    {%- assign class_var = 'ugc_video_media_section_class ugc_video_media_ugc_videos_block_block_class w-full h-full object-cover' -%}
+                    {% assign custom_play_icon = section.settings.video_icon_svg_text | prepend: '<span class="video_icon_section_class" data-wwai-element-id="video_icon" data-wwai-block-type="wwai_base_settings" data-wwai-block-index="-1">' | append: '</span>' %}
+                    {% assign play_icon_container_section_class = 'play_icon_container_section_class' %}
+                    {%- render 'main_video',
+                        video: block.settings.ugc_video_media_src_desktop,
+                        mobile_video: block.settings.ugc_video_media_src_mobile,
+                        poster: block.settings.ugc_video_media_poster_desktop,
+                        mobile_poster: block.settings.ugc_video_media_poster_mobile,
+                        custom_play_icon: custom_play_icon,
+                        custom_play_icon_container_class: play_icon_container_section_class,
+                        click: block.settings.ugc_video_media_default_click,
+                        autoplay: block.settings.ugc_video_media_autoplay,
+                        loop: block.settings.ugc_video_media_default_loop,
+                        mute: block.settings.ugc_video_media_default_mute,
+                        controls: block.settings.ugc_video_media_show_controls,
+                        vid_class: class_var,
+                        aria_label: block.settings.ugc_video_media_aria_label,
+                        preload: 'metadata',
+                        id: id_var,
+                        element_id: 'ugc_video_media',
+                        block_type: 'ugc_videos_block',
+                        block_index: forloop.index0
+                    -%}
+                  </div>
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      </div>
+      
+      <div class="carousel_controls_container_section_class flex items-center justify-center gap-[24px] mt-[30px]"
+        data-wwai-element-id="carousel_controls_container"
+        data-wwai-block-type="wwai_base_settings"
+        data-wwai-block-index="-1"
+      >
+        {%- assign class_var = 'carousel_left_arrow_icon_section_class cursor-pointer' -%}
+        {%- render 'main_icon',
+            icon_svg_text: section.settings.carousel_left_arrow_icon_svg_text,
+            icon_url: section.settings.carousel_left_arrow_icon_url,
+            icon_width: section.settings.carousel_left_arrow_icon_width_mobile,
+            icon_height: section.settings.carousel_left_arrow_icon_height_mobile,
+            icon_class: class_var,
+            aria_label: section.settings.carousel_left_arrow_icon_alt,
+            loading: 'lazy',
+            element_id: 'carousel_left_arrow_icon',
+            block_type: 'wwai_base_settings',
+            block_index: -1
+        -%}
+        <div class="swiper-pagination flex items-center gap-[8px] !relative !top-auto !bottom-auto !left-auto !right-auto !mt-[0] !w-fit"></div>
+        {%- assign class_var = 'carousel_right_arrow_icon_section_class cursor-pointer' -%}
+        {%- render 'main_icon',
+            icon_svg_text: section.settings.carousel_right_arrow_icon_svg_text,
+            icon_url: section.settings.carousel_right_arrow_icon_url,
+            icon_width: section.settings.carousel_right_arrow_icon_width_mobile,
+            icon_height: section.settings.carousel_right_arrow_icon_height_mobile,
+            icon_class: class_var,
+            aria_label: section.settings.carousel_right_arrow_icon_alt,
+            loading: 'lazy',
+            element_id: 'carousel_right_arrow_icon',
+            block_type: 'wwai_base_settings',
+            block_index: -1
+        -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="{{ 'wwai-video-player.js' | asset_url }}" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const swiperSection = document.querySelector('.section-{{ section.id }} .ugc_videos_block_container_section_class');
+  
+  if (swiperSection) {
+    const swiper = new Swiper(swiperSection, {
+      slidesPerView: 2,
+      spaceBetween: 20,
+      centeredSlides: false,
+      navigation: {
+        nextEl: '.section-{{ section.id }} .carousel_right_arrow_icon_section_class',
+        prevEl: '.section-{{ section.id }} .carousel_left_arrow_icon_section_class',
+      },
+      pagination: {
+        el: '.section-{{ section.id }} .swiper-pagination',
+        clickable: true,
+        type: 'bullets',
+      },
+      breakpoints: {
+        768: {
+          slidesPerView: 4,
+          spaceBetween: 24,
+        }
+      }
+    });
+  }
+});
+</script>
+
+{% schema %}
+{
+  "name": "Social Proof Review",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Flausfam Outer Container"
+    },
+    {
+      "type": "header",
+      "content": "Outer Container Styles (Flausfam Outer Container)"
+    },
+    {
+      "id": "flausfam_outer_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "flausfam_outer_container_max_width_mobile",
+      "type": "text",
+      "label": "Max Width (Mobile)",
+      "default": "NA"
+    },
+    {
+      "id": "flausfam_outer_container_max_width_desktop",
+      "type": "text",
+      "label": "Max Width (Desktop)",
+      "default": "NA"
+    },
+    {
+      "id": "flausfam_outer_container_full_width_layout",
+      "type": "checkbox",
+      "label": "Full Width Layout",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section Heading"
+    },
+    {
+      "type": "header",
+      "content": "Text Content (Section Heading)"
+    },
+    {
+      "id": "section_heading_text_content",
+      "type": "richtext",
+      "label": "Text Content",
+      "default": "<p></p>"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Section Heading)"
+    },
+    {
+      "id": "section_heading_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "Arial|400",
+      "options": [
+        {
+          "value": "Roboto|400",
+          "label": "Roboto 400"
+        },
+        {
+          "value": "Roboto|700",
+          "label": "Roboto 700"
+        },
+        {
+          "value": "Arial|400",
+          "label": "Arial 400"
+        },
+        {
+          "value": "Georgia|400",
+          "label": "Georgia 400"
+        },
+        {
+          "value": "Georgia|700",
+          "label": "Georgia 700"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "section_heading_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Section Heading)"
+    },
+    {
+      "id": "section_heading_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_color",
+      "type": "color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "id": "section_heading_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "section_heading_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "section_heading_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Ada (Section Heading)"
+    },
+    {
+      "id": "section_heading_heading_level",
+      "type": "select",
+      "label": "Heading Level",
+      "default": "div",
+      "options": [
+        {
+          "value": "div",
+          "label": "Div"
+        },
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "p",
+          "label": "P"
+        },
+        {
+          "value": "span",
+          "label": "Span"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Ugc Videos Block Container"
+    },
+    {
+      "type": "header",
+      "content": "Container Styles (Ugc Videos Block Container)"
+    },
+    {
+      "id": "ugc_videos_block_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "ugc_videos_block_container_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "id": "ugc_videos_block_container_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "dashed",
+          "label": "Dashed"
+        },
+        {
+          "value": "dotted",
+          "label": "Dotted"
+        },
+        {
+          "value": "double",
+          "label": "Double"
+        }
+      ]
+    },
+    {
+      "id": "ugc_videos_block_container_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "ugc_videos_block_container_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": -1,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Ugc Video Container"
+    },
+    {
+      "type": "header",
+      "content": "Container Styles (Ugc Video Container)"
+    },
+    {
+      "id": "ugc_video_container_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "id": "ugc_video_container_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "dashed",
+          "label": "Dashed"
+        },
+        {
+          "value": "dotted",
+          "label": "Dotted"
+        },
+        {
+          "value": "double",
+          "label": "Double"
+        }
+      ]
+    },
+    {
+      "id": "ugc_video_container_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "ugc_video_container_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": -1,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Ugc Video Media"
+    },
+    {
+      "type": "header",
+      "content": "Video Styles (Ugc Video Media)"
+    },
+    {
+      "id": "ugc_video_media_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        }
+      ]
+    },
+    {
+      "id": "ugc_video_media_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "ugc_video_media_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": 0,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "id": "ugc_video_media_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Padding And Margin (Ugc Video Media)"
+    },
+    {
+      "id": "ugc_video_media_margin_top",
+      "type": "range",
+      "label": "Margin Top",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "ugc_video_media_margin_bottom",
+      "type": "range",
+      "label": "Margin Bottom",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "ugc_video_media_margin_left",
+      "type": "range",
+      "label": "Margin Left",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "ugc_video_media_margin_right",
+      "type": "range",
+      "label": "Margin Right",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Carousel Controls Container"
+    },
+    {
+      "type": "header",
+      "content": "Container Styles (Carousel Controls Container)"
+    },
+    {
+      "id": "carousel_controls_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "carousel_controls_container_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "id": "carousel_controls_container_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "dashed",
+          "label": "Dashed"
+        },
+        {
+          "value": "dotted",
+          "label": "Dotted"
+        },
+        {
+          "value": "double",
+          "label": "Double"
+        }
+      ]
+    },
+    {
+      "id": "carousel_controls_container_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "carousel_controls_container_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": -1,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Carousel Left Arrow Icon"
+    },
+    {
+      "type": "header",
+      "content": "Icon Content (Carousel Left Arrow Icon)"
+    },
+    {
+      "id": "carousel_left_arrow_icon_svg_text",
+      "type": "html",
+      "label": "Svg Text"
+    },
+    {
+      "id": "carousel_left_arrow_icon_url",
+      "type": "text",
+      "label": "Url"
+    },
+    {
+      "type": "header",
+      "content": "Icon Styles (Carousel Left Arrow Icon)"
+    },
+    {
+      "id": "carousel_left_arrow_icon_fill",
+      "type": "color",
+      "label": "Fill",
+      "default": "transparent"
+    },
+    {
+      "id": "carousel_left_arrow_icon_stroke",
+      "type": "color",
+      "label": "Stroke",
+      "default": "transparent"
+    },
+    {
+      "id": "carousel_left_arrow_icon_stroke_width",
+      "type": "range",
+      "label": "Stroke Width",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "step": 0.5
+    },
+    {
+      "id": "carousel_left_arrow_icon_width_mobile",
+      "type": "range",
+      "label": "Width (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "carousel_left_arrow_icon_width_desktop",
+      "type": "range",
+      "label": "Width (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "carousel_left_arrow_icon_height_mobile",
+      "type": "range",
+      "label": "Height (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "carousel_left_arrow_icon_height_desktop",
+      "type": "range",
+      "label": "Height (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Ada (Carousel Left Arrow Icon)"
+    },
+    {
+      "id": "carousel_left_arrow_icon_alt",
+      "type": "text",
+      "label": "Alt",
+      "default": "icon"
+    },
+    {
+      "type": "header",
+      "content": "Carousel Right Arrow Icon"
+    },
+    {
+      "type": "header",
+      "content": "Icon Content (Carousel Right Arrow Icon)"
+    },
+    {
+      "id": "carousel_right_arrow_icon_svg_text",
+      "type": "html",
+      "label": "Svg Text"
+    },
+    {
+      "id": "carousel_right_arrow_icon_url",
+      "type": "text",
+      "label": "Url"
+    },
+    {
+      "type": "header",
+      "content": "Icon Styles (Carousel Right Arrow Icon)"
+    },
+    {
+      "id": "carousel_right_arrow_icon_fill",
+      "type": "color",
+      "label": "Fill",
+      "default": "transparent"
+    },
+    {
+      "id": "carousel_right_arrow_icon_stroke",
+      "type": "color",
+      "label": "Stroke",
+      "default": "transparent"
+    },
+    {
+      "id": "carousel_right_arrow_icon_stroke_width",
+      "type": "range",
+      "label": "Stroke Width",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "step": 0.5
+    },
+    {
+      "id": "carousel_right_arrow_icon_width_mobile",
+      "type": "range",
+      "label": "Width (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "carousel_right_arrow_icon_width_desktop",
+      "type": "range",
+      "label": "Width (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "carousel_right_arrow_icon_height_mobile",
+      "type": "range",
+      "label": "Height (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "carousel_right_arrow_icon_height_desktop",
+      "type": "range",
+      "label": "Height (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Ada (Carousel Right Arrow Icon)"
+    },
+    {
+      "id": "carousel_right_arrow_icon_alt",
+      "type": "text",
+      "label": "Alt",
+      "default": "icon"
+    },
+    {
+      "type": "header",
+      "content": "Video Icon"
+    },
+    {
+      "type": "header",
+      "content": "Icon Content (Video Icon)"
+    },
+    {
+      "id": "video_icon_svg_text",
+      "type": "html",
+      "label": "Svg Text"
+    },
+    {
+      "id": "video_icon_url",
+      "type": "text",
+      "label": "Url"
+    },
+    {
+      "type": "header",
+      "content": "Icon Styles (Video Icon)"
+    },
+    {
+      "id": "video_icon_fill",
+      "type": "color",
+      "label": "Fill",
+      "default": "transparent"
+    },
+    {
+      "id": "video_icon_stroke",
+      "type": "color",
+      "label": "Stroke",
+      "default": "transparent"
+    },
+    {
+      "id": "video_icon_stroke_width",
+      "type": "range",
+      "label": "Stroke Width",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "step": 0.5
+    },
+    {
+      "id": "video_icon_width_mobile",
+      "type": "range",
+      "label": "Width (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "video_icon_width_desktop",
+      "type": "range",
+      "label": "Width (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "video_icon_height_mobile",
+      "type": "range",
+      "label": "Height (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "video_icon_height_desktop",
+      "type": "range",
+      "label": "Height (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Ada (Video Icon)"
+    },
+    {
+      "id": "video_icon_alt",
+      "type": "text",
+      "label": "Alt",
+      "default": "icon"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ugc_videos_block",
+      "name": "Ugc Videos Block",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Ugc Video Container"
+        },
+        {
+          "type": "header",
+          "content": "Container Styles (Ugc Video Container)"
+        },
+        {
+          "id": "ugc_video_container_background_color",
+          "type": "color_background",
+          "label": "Background Color",
+          "default": "transparent"
+        },
+        {
+          "type": "header",
+          "content": "Ugc Video Media"
+        },
+        {
+          "type": "header",
+          "content": "Video Content (Ugc Video Media)"
+        },
+        {
+          "id": "ugc_video_media_src_desktop",
+          "type": "video",
+          "label": "Src Desktop"
+        },
+        {
+          "id": "ugc_video_media_src_mobile",
+          "type": "video",
+          "label": "Src Mobile"
+        },
+        {
+          "id": "ugc_video_media_poster_desktop",
+          "type": "image_picker",
+          "label": "Poster Desktop"
+        },
+        {
+          "id": "ugc_video_media_poster_mobile",
+          "type": "image_picker",
+          "label": "Poster Mobile"
+        },
+        {
+          "type": "header",
+          "content": "Video Size (Ugc Video Media)"
+        },
+        {
+          "id": "ugc_video_media_aspect_ratio_mobile",
+          "type": "text",
+          "label": "Aspect Ratio (Mobile)",
+          "default": "auto"
+        },
+        {
+          "id": "ugc_video_media_aspect_ratio_desktop",
+          "type": "text",
+          "label": "Aspect Ratio (Desktop)",
+          "default": "auto"
+        },
+        {
+          "type": "header",
+          "content": "Video Controls (Ugc Video Media)"
+        },
+        {
+          "id": "ugc_video_media_autoplay",
+          "type": "checkbox",
+          "label": "Autoplay",
+          "default": true
+        },
+        {
+          "id": "ugc_video_media_show_controls",
+          "type": "checkbox",
+          "label": "Show Controls",
+          "default": true
+        },
+        {
+          "id": "ugc_video_media_default_mute",
+          "type": "checkbox",
+          "label": "Default Mute",
+          "default": true
+        },
+        {
+          "id": "ugc_video_media_default_loop",
+          "type": "checkbox",
+          "label": "Default Loop",
+          "default": true
+        },
+        {
+          "id": "ugc_video_media_default_click",
+          "type": "checkbox",
+          "label": "Default Click",
+          "default": true
+        },
+        {
+          "type": "header",
+          "content": "Ada (Ugc Video Media)"
+        },
+        {
+          "id": "ugc_video_media_aria_label",
+          "type": "text",
+          "label": "Aria Label",
+          "default": "video"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Social Proof Review"
+    }
+  ]
+}
+{% endschema %}

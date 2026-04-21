@@ -1,0 +1,2491 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+{% style %}
+  {% render 'section_01sep_key_features_7c0c_css', section: section %}
+{% endstyle %}
+
+{{ 'wwai-video-player.css' | asset_url | stylesheet_tag }}
+
+
+{% style %}  
+    .section-{{ section.id }} .ingredients_container_section_class .ingredient_overlay {
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0,0,0,0) 40%);
+    }
+    .section-{{ section.id }} .ingredients_container_section_class .ingredients_block_container_section_class.open .ingredient_overlay {
+      background: rgba(0,0,0,0.65);
+    }
+    .section-{{ section.id }} .ingredients_container_section_class .ingredient_icon_exp_container {
+      display: none;
+    }
+    .section-{{ section.id }} .ingredients_container_section_class .ingredients_block_container_section_class.open .ingredient_icon_exp_container {
+      display: flex;
+    }
+    .section-{{ section.id }} .ingredients_container_section_class .ingredients_block_container_section_class.open .ingredient_title_container {
+      display: none;
+    }
+    .section-{{ section.id }} .product_highlight_media_container picture,
+    .section-{{ section.id }} .ingredients_container_section_class .ingredient_overlay_media_container picture {
+      height: 100%;
+    }
+    .section-{{ section.id }} .ingredients_container_section_class img.ingredient_image_ingredient_block_block_class {
+      height: auto;
+    }
+    @media and (max-width: 768px) {
+      .section-{{ section.id }} .ingredients_container_section_class .ingredients_block_container_section_class.open img.ingredient_image_ingredient_block_block_class {
+        height: 242px;
+      }
+    }
+{% endstyle %}
+
+
+<div class="wwai-isolated-section">
+  <section class="section-{{ section.id }}">
+      <div class="outer_container_section_class {% if section.settings.outer_container_full_width_layout %} wwai-w-full{% else %} wwai-page-width{% endif %} wwai-mx-auto px-8 pt-14 pb-9.5 md:px-20.5 md:pt-30.5 md:pb-19.25">
+          
+        {% comment %} mobile layout {% endcomment %}
+        <div 
+          class="overflow-hidden main_content_container_section_class md:hidden" 
+          data-wwai-element-id="main_content_container"
+          data-wwai-block-type="wwai_base_settings"
+          data-wwai-block-index="-1"
+        >
+          <div class="product_highlight_heading_container  py-3.75 md:px-4.5 md:pt-5.25 md:py-4 border-b border-[#57665C]">
+            {%- render 'main_text',
+              text: section.settings.section_heading_text_content,
+              text_class: 'section_heading_section_class',
+              heading_level: section.settings.section_heading_heading_level,
+              element_id: 'section_heading',
+              block_type: 'wwai_base_settings',
+              block_index: -1
+            -%}
+          </div>
+
+          <div class="product_highlight_media_container h-92 flex items-center">
+            {% case section.settings.show_image_or_video %}
+              {% when 'image' %}
+                {% assign class_var = 'product_image_section_classh-full !h-full object-cover object-bottom' %}
+                {%- render 'main_image',
+                    desktop_src: section.settings.product_image_src_desktop,
+                    mobile_src: section.settings.product_image_src_mobile,
+                    class: class_var,
+                    alt: section.settings.product_image_alt,
+                    loading: section.settings.product_image_lazy_loading,
+                    fetchpriority: section.settings.product_image_fetch_priority,
+                    desktopSize: '50vw',
+                    mobileSize: '50vw',
+                    decoding: 'async',
+                    element_id: 'product_image',
+                    block_type: 'wwai_base_settings',
+                    block_index: -1
+                -%}
+              {% when 'video' %}
+                {% assign id_var = 'product_video' | append: '-' | append: section.id %}
+                {%- render 'main_video',
+                  video: section.settings.product_video_src_desktop,
+                  mobile_video: section.settings.product_video_src_mobile,
+                  poster: section.settings.product_video_poster_desktop,
+                  mobile_poster: section.settings.product_video_poster_mobile,
+                  click: section.settings.product_video_default_click,
+                  autoplay: section.settings.product_video_autoplay,
+                  loop: section.settings.product_video_default_loop,
+                  mute: section.settings.product_video_default_mute,
+                  controls: section.settings.product_video_show_controls,
+                  vid_class: 'product_video_section_class',
+                  aria_label: section.settings.product_video_aria_label,
+                  preload: 'metadata',
+                  id: id_var,
+                  element_id: 'product_video',
+                  block_type: 'wwai_base_settings',
+                  block_index: -1
+                -%}
+            {% endcase %}
+          </div>
+            
+          <div 
+            class="ingredients_container_section_class flex flex-col h-full"
+            data-wwai-element-id="ingredients_container"
+            data-wwai-block-type="wwai_base_settings"
+            data-wwai-block-index="-1"
+          >
+            {%- for block in section.blocks -%}
+              {%- case block.type -%}
+                {%- when 'ingredients_block' -%}
+                  <div class="ingredients_block-{{ block.id }} flex-1" {{ block.shopify_attributes }}>
+                    <div 
+                      class="relative ingredients_block_container_section_class ingredients_block_container_ingredients_block_block_class"
+                      data-wwai-element-id="ingredients_block_container"
+                      data-wwai-block-type="ingredients_block"
+                      data-wwai-block-index={{ forloop.index0 }}
+                    >
+                      <div class="ingredient_overlay_media_container h-full">
+                        {% assign class_var = 'ingredient_image_ingredients_block_block_class ingredient_image_section_class md:!max-w-106.25 md:!w-106.25 !h-full object-cover'  %}
+                        {%- render 'main_image',
+                          desktop_src: block.settings.ingredient_image_src_desktop,
+                          mobile_src: block.settings.ingredient_image_src_mobile,
+                          class: class_var,
+                          alt: block.settings.ingredient_image_alt,
+                          loading: block.settings.ingredient_image_lazy_loading,
+                          fetchpriority: block.settings.ingredient_image_fetch_priority,
+                          desktopSize: '50vw',
+                          mobileSize: '50vw',
+                          decoding: 'async',
+                          element_id: 'ingredient_image',
+                          block_type: 'ingredients_block',
+                          block_index: forloop.index0
+                        -%}
+                          <div class="ingredient_overlay absolute top-0 right-0 left-0 bottom-0"></div>
+                      </div>
+                              
+                      <div class="ingredient_title_container absolute left-4 bottom-3 right-3.5 flex items-center justify-between z-1">
+                        {% assign text_class_var = 'ingredient_name_section_class ingredient_name_ingredients_block_block_class' %}
+                        {%- render 'main_text',
+                          text: block.settings.ingredient_name_text_content,
+                          text_class: text_class_var,
+                          heading_level: block.settings.ingredient_name_heading_level,
+                          element_id: 'ingredient_name',
+                          block_type: 'ingredients_block',
+                          block_index: forloop.index0
+                        -%}
+
+                        {% assign icon_class_var = 'ingredient_expand_icon_section_class ingredient_expand_icon_ingredients_block_block_class' %}
+                        {%- render 'main_icon',
+                          icon_svg_text: block.settings.ingredient_expand_icon_svg_text,
+                          icon_url: block.settings.ingredient_expand_icon_url,
+                          icon_width: section.settings.ingredient_expand_icon_width_mobile,
+                          icon_height: section.settings.ingredient_expand_icon_height_mobile,
+                          icon_class: icon_class_var,
+                          aria_label: block.settings.ingredient_expand_icon_alt,
+                          loading: 'lazy',
+                          element_id: 'ingredient_expand_icon',
+                          block_type: 'ingredients_block',
+                          block_index: forloop.index0
+                        -%}
+                      </div>
+                              
+                      <div class="ingredient_icon_exp_container absolute top-0 bottom-0 left-0 right-0">
+                          <div class="pl-6.25 mr-4 my-auto">
+                              {% assign text_class_var = 'ingredient_name_expand_ingredients_block_block_class ingredient_name_expand_section_class' %}
+                              {%- render 'main_text',
+                                text: block.settings.ingredient_name_expand_text_content,
+                                text_class: text_class_var,
+                                heading_level: block.settings.ingredient_name_expand_heading_level,
+                                element_id: 'ingredient_name_expand',
+                                block_type: 'ingredients_block',
+                                block_index: forloop.index0
+                              -%}
+
+                              {% assign text_class_var = 'ingredient_description_expand_section_class ingredient_description_expand_ingredients_block_block_class' %}
+                              {%- render 'main_text',
+                                text: block.settings.ingredient_description_expand_text_content,
+                                text_class: text_class_var,
+                                heading_level: block.settings.ingredient_description_expand_heading_level,
+                                element_id: 'ingredient_description_expand',
+                                block_type: 'ingredients_block',
+                                block_index: forloop.index0
+                              -%}
+                          </div>
+                          {% assign icon_class_var = 'ingredient_close_icon_ingredients_block_block_class ingredient_close_icon_section_class flex justify-end absolute right-2.75 bottom-2.5' %}
+                          {%- render 'main_icon',
+                            icon_svg_text: block.settings.ingredient_close_icon_svg_text,
+                            icon_url: block.settings.ingredient_close_icon_url,
+                            icon_width: section.settings.ingredient_close_icon_width_mobile,
+                            icon_height: section.settings.ingredient_close_icon_height_mobile,
+                            icon_class: icon_class_var,
+                            aria_label: block.settings.ingredient_close_icon_alt,
+                            loading: 'lazy',
+                            element_id: 'ingredient_close_icon',
+                            block_type: 'ingredients_block',
+                            block_index: forloop.index0
+                          -%}
+                      </div>
+                    </div>
+                  </div>
+            {%- endcase -%}
+            {%- endfor -%}
+          </div>
+        </div>
+
+        {% comment %} desktop layout {% endcomment %}
+        <div 
+          class="overflow-hidden main_content_container_section_class hidden md:block"
+          data-wwai-element-id="main_content_container"
+          data-wwai-block-type="wwai_base_settings"
+          data-wwai-block-index="-1"
+        >
+          <div class="product_highlight_heading_container py-3.75 md:px-4.5 md:pt-5.25 md:py-4 border-b border-[#57665C]">
+            {%- render 'main_text',
+              text: section.settings.section_heading_text_content,
+              text_class: 'section_heading_section_class',
+              heading_level: section.settings.section_heading_heading_level,
+              element_id: 'section_heading',
+              block_type: 'wwai_base_settings',
+              block_index: -1
+            -%}
+          </div>
+          <div class="flex justify-between">
+              <div>
+                  <div 
+                    class="ingredients_container_section_class flex flex-col h-full"
+                    data-wwai-element-id="ingredients_container"
+                    data-wwai-block-type="wwai_base_settings"
+                    data-wwai-block-index="-1"
+                  >
+                      {% assign block_size = section.blocks.size %}  <!-- or your actual array size -->
+                      {% assign show_count = block_size | divided_by: 2 %}
+
+                      {%- for block in section.blocks -%}
+                          {% if forloop.index <= show_count %}
+                              {%- case block.type -%}
+                                  {%- when 'ingredients_block' -%}
+                                      <div class="ingredients_block-{{ block.id }} flex-1" {{ block.shopify_attributes }}>
+                                          <div 
+                                            class="relative ingredients_block_container_section_class ingredients_block_container_ingredients_block_block_class h-full"
+                                            data-wwai-element-id="ingredients_block_container"
+                                            data-wwai-block-type="ingredients_block"
+                                            data-wwai-block-index={{ forloop.index0 }}
+                                          >
+                                              <div class="ingredient_overlay_media_container h-full">
+                                                {% assign class_var = 'ingredient_image_ingredients_block_block_class ingredient_image_section_class md:!max-w-106.25 md:!w-106.25 !h-full object-cover'  %}
+                                                {%- render 'main_image',
+                                                  desktop_src: block.settings.ingredient_image_src_desktop,
+                                                  mobile_src: block.settings.ingredient_image_src_mobile,
+                                                  class: class_var,
+                                                  alt: block.settings.ingredient_image_alt,
+                                                  loading: block.settings.ingredient_image_lazy_loading,
+                                                  fetchpriority: block.settings.ingredient_image_fetch_priority,
+                                                  desktopSize: '50vw',
+                                                  mobileSize: '50vw',
+                                                  decoding: 'async',
+                                                  element_id: 'ingredient_image',
+                                                  block_type: 'ingredients_block',
+                                                  block_index: forloop.index0
+                                                -%}
+                                                  <div class="ingredient_overlay absolute top-0 right-0 left-0 bottom-0"></div>
+                                              </div>
+                                                      
+                                              <div class="ingredient_title_container absolute left-4 bottom-3 right-3.5 flex items-center justify-between z-1">
+                                                {% assign text_class_var = 'ingredient_name_section_class ingredient_name_ingredients_block_block_class' %}
+                                                {%- render 'main_text',
+                                                  text: block.settings.ingredient_name_text_content,
+                                                  text_class: text_class_var,
+                                                  heading_level: block.settings.ingredient_name_heading_level,
+                                                  element_id: 'ingredient_name',
+                                                  block_type: 'ingredients_block',
+                                                  block_index: forloop.index0
+                                                -%}
+
+                                                {% assign icon_class_var = 'ingredient_expand_icon_section_class ingredient_expand_icon_ingredients_block_block_class' %}
+                                                {%- render 'main_icon',
+                                                  icon_svg_text: block.settings.ingredient_expand_icon_svg_text,
+                                                  icon_url: block.settings.ingredient_expand_icon_url,
+                                                  icon_width: section.settings.ingredient_expand_icon_width_mobile,
+                                                  icon_height: section.settings.ingredient_expand_icon_height_mobile,
+                                                  icon_class: icon_class_var,
+                                                  aria_label: block.settings.ingredient_expand_icon_alt,
+                                                  loading: 'lazy',
+                                                  element_id: 'ingredient_expand_icon',
+                                                  block_type: 'ingredients_block',
+                                                  block_index: forloop.index0
+                                                -%}
+                                              </div>
+                                                      
+                                              <div class="ingredient_icon_exp_container absolute top-0 bottom-0 left-0 right-0">
+                                                  <div class="pl-6.25 mr-4 my-auto">
+                                                      {% assign text_class_var = 'ingredient_name_section_class ingredient_name_ingredient_block_block_class mb-3' %}
+                                                      {%- render 'main_text',
+                                                        text: block.settings.ingredient_name_expand_text_content,
+                                                        text_class: 'ingredient_name_expand_ingredients_block_block_class ingredient_name_expand_section_class',
+                                                        heading_level: block.settings.ingredient_name_expand_heading_level,
+                                                        element_id: 'ingredient_name_expand',
+                                                        block_type: 'ingredients_block',
+                                                        block_index: forloop.index0
+                                                      -%}
+
+                                                      {% assign text_class_var = 'ingredient_description_expand_section_class ingredient_description_expand_ingredients_block_block_class' %}
+                                                      {%- render 'main_text',
+                                                        text: block.settings.ingredient_description_expand_text_content,
+                                                        text_class: text_class_var,
+                                                        heading_level: block.settings.ingredient_description_expand_heading_level,
+                                                        element_id: 'ingredient_description_expand',
+                                                        block_type: 'ingredients_block',
+                                                        block_index: forloop.index0
+                                                      -%}
+                                                  </div>
+                                                  {% assign icon_class_var = 'ingredient_close_icon_ingredients_block_block_class ingredient_close_icon_section_class flex justify-end absolute right-2.75 bottom-2.5' %}
+                                                  {%- render 'main_icon',
+                                                    icon_svg_text: block.settings.ingredient_close_icon_svg_text,
+                                                    icon_url: block.settings.ingredient_close_icon_url,
+                                                    icon_width: section.settings.ingredient_close_icon_width_mobile,
+                                                    icon_height: section.settings.ingredient_close_icon_height_mobile,
+                                                    icon_class: icon_class_var,
+                                                    aria_label: block.settings.ingredient_close_icon_alt,
+                                                    loading: 'lazy',
+                                                    element_id: 'ingredient_close_icon',
+                                                    block_type: 'ingredients_block',
+                                                    block_index: forloop.index0
+                                                  -%}
+                                              </div>
+                                          </div>
+                                      </div>
+                              {%- endcase -%}
+                          {% endif %}
+                      {%- endfor -%}
+                  </div>
+              </div>
+
+              <div>
+                  <div class="product_highlight_media_container h-full flex items-center">
+                      {% case section.settings.show_image_or_video %}
+                          {% when 'image' %}
+                              {% assign class_var = 'product_image_section_class !h-full object-cover' %}
+                              {%- render 'main_image',
+                                desktop_src: section.settings.product_image_src_desktop,
+                                mobile_src: section.settings.product_image_src_mobile,
+                                class: class_var,
+                                alt: section.settings.product_image_alt,
+                                loading: section.settings.product_image_lazy_loading,
+                                fetchpriority: section.settings.product_image_fetch_priority,
+                                desktopSize: '50vw',
+                                mobileSize: '50vw',
+                                decoding: 'async',
+                                element_id: 'product_image',
+                                block_type: 'wwai_base_settings',
+                                block_index: -1
+                              -%}
+                          {% when 'video' %}
+                            {% assign id_var = 'product_video' | append: '-' | append: section.id %}
+                            {%- render 'main_video',
+                              video: section.settings.product_video_src_desktop,
+                              mobile_video: section.settings.product_video_src_mobile,
+                              poster: section.settings.product_video_poster_desktop,
+                              mobile_poster: section.settings.product_video_poster_mobile,
+                              click: section.settings.product_video_default_click,
+                              autoplay: section.settings.product_video_autoplay,
+                              loop: section.settings.product_video_default_loop,
+                              mute: section.settings.product_video_default_mute,
+                              controls: section.settings.product_video_show_controls,
+                              vid_class: 'product_video_section_class',
+                              aria_label: section.settings.product_video_aria_label,
+                              preload: 'metadata',
+                              id: id_var,
+                              element_id: 'product_video',
+                              block_type: 'wwai_base_settings',
+                              block_index: -1
+                            -%}
+                      {% endcase %}
+                  </div>
+              </div>
+
+              <div>
+                  <div class="ingredients_container_section_class flex flex-col h-full"
+                      data-wwai-element-id="ingredients_container"
+                      data-wwai-block-type="wwai_base_settings"
+                      data-wwai-block-index="-1"
+                  >
+                      {%- for block in section.blocks -%}
+                          {% if forloop.index > show_count %}
+                              {%- case block.type -%}
+                                  {%- when 'ingredients_block' -%}
+                                      <div class="ingredients_block-{{ block.id }} flex-1" {{ block.shopify_attributes }}>
+                                        <div 
+                                          class="relative ingredients_block_container_section_class ingredients_block_container_ingredients_block_block_class h-full"
+                                          data-wwai-element-id="ingredients_block_container"
+                                          data-wwai-block-type="ingredients_block"
+                                          data-wwai-block-index={{ forloop.index0 }}
+                                        >
+                                          <div class="ingredient_overlay_media_container h-full">
+                                            {% assign class_var = 'ingredient_image_ingredients_block_block_class ingredient_image_section_class md:!max-w-106.25 md:!w-106.25 !h-full object-cover w-full'  %}
+                                            {%- render 'main_image',
+                                              desktop_src: block.settings.ingredient_image_src_desktop,
+                                              mobile_src: block.settings.ingredient_image_src_mobile,
+                                              class: class_var,
+                                              alt: block.settings.ingredient_image_alt,
+                                              loading: block.settings.ingredient_image_lazy_loading,
+                                              fetchpriority: block.settings.ingredient_image_fetch_priority,
+                                              desktopSize: '50vw',
+                                              mobileSize: '50vw',
+                                              decoding: 'async',
+                                              element_id: 'ingredient_image',
+                                              block_type: 'ingredients_block',
+                                              block_index: forloop.index0
+                                            -%}
+                                              <div class="ingredient_overlay absolute top-0 right-0 left-0 bottom-0"></div>
+                                          </div>
+                                                  
+                                          <div class="ingredient_title_container absolute left-4 bottom-3 right-3.5 flex items-center justify-between z-1">
+                                            {% assign text_class_var = 'ingredient_name_section_class ingredient_name_ingredients_block_block_class' %}
+                                              {%- render 'main_text',
+                                                text: block.settings.ingredient_name_text_content,
+                                                text_class: text_class_var,
+                                                heading_level: block.settings.ingredient_name_heading_level,
+                                                element_id: 'ingredient_name',
+                                                block_type: 'ingredients_block',
+                                                block_index: forloop.index0
+                                              -%}
+
+                                              {% assign icon_class_var = 'ingredient_expand_icon_section_class ingredient_expand_icon_ingredients_block_block_class' %}
+                                              {%- render 'main_icon',
+                                                icon_svg_text: block.settings.ingredient_expand_icon_svg_text,
+                                                icon_url: block.settings.ingredient_expand_icon_url,
+                                                icon_width: section.settings.ingredient_expand_icon_width_mobile,
+                                                icon_height: section.settings.ingredient_expand_icon_height_mobile,
+                                                icon_class: icon_class_var,
+                                                aria_label: block.settings.ingredient_expand_icon_alt,
+                                                loading: 'lazy',
+                                                element_id: 'ingredient_expand_icon',
+                                                block_type: 'ingredients_block',
+                                                block_index: forloop.index0
+                                              -%}
+                                          </div>
+                                                  
+                                          <div class="ingredient_icon_exp_container absolute top-0 bottom-0 left-0 right-0">
+                                              <div class="pl-6.25 mr-4 my-auto">
+                                                  {% assign text_class_var = 'ingredient_name_expand_ingredients_block_block_class ingredient_name_expand_section_class mb-3' %}
+                                                  {%- render 'main_text',
+                                                    text: block.settings.ingredient_name_expand_text_content,
+                                                    text_class: text_class_var,
+                                                    heading_level: block.settings.ingredient_name_expand_heading_level,
+                                                    element_id: 'ingredient_name_expand',
+                                                    block_type: 'ingredients_block',
+                                                    block_index: forloop.index0
+                                                  -%}
+                                                  {% assign text_class_var = 'ingredient_description_expand_section_class ingredient_description_expand_ingredients_block_block_class' %}
+                                                  {%- render 'main_text',
+                                                    text: block.settings.ingredient_description_expand_text_content,
+                                                    text_class: text_class_var,
+                                                    heading_level: block.settings.ingredient_description_expand_heading_level,
+                                                    element_id: 'ingredient_description_expand',
+                                                    block_type: 'ingredients_block',
+                                                    block_index: forloop.index0
+                                                  -%}
+                                              </div>
+                                              {% assign icon_class_var = 'ingredient_close_icon_ingredients_block_block_class ingredient_close_icon_section_class flex justify-end absolute right-2.75 bottom-2.5' %}
+                                              {%- render 'main_icon',
+                                                icon_svg_text: block.settings.ingredient_close_icon_svg_text,
+                                                icon_url: block.settings.ingredient_close_icon_url,
+                                                icon_width: section.settings.ingredient_close_icon_width_mobile,
+                                                icon_height: section.settings.ingredient_close_icon_height_mobile,
+                                                icon_class: icon_class_var,
+                                                aria_label: block.settings.ingredient_close_icon_alt,
+                                                loading: 'lazy',
+                                                element_id: 'ingredient_close_icon',
+                                                block_type: 'ingredients_block',
+                                                block_index: forloop.index0
+                                              -%}
+                                          </div>
+                                      </div>
+                                      </div>
+                              {%- endcase -%}
+                          {% endif %}
+                      {%- endfor -%}
+                  </div>
+              </div>
+          </div>
+        </div>
+      </div>
+  </section>
+</div>
+
+<script src="{{ 'wwai-video-player.js' | asset_url }}" defer></script>
+
+<script>
+  const blocks = document.querySelectorAll('.ingredients_block_container_section_class');
+
+  blocks.forEach((block)=> {
+      block.addEventListener('click', (e)=> {
+          if(block.classList.contains('open')) {
+              block.classList.remove('open');
+          } else {
+              block.classList.add('open');
+          }
+      })
+  })
+</script>
+
+<script src="{{ 'wwai-video-player.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Product Highlights_7c0c",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Outer Container"
+    },
+    {
+      "type": "header",
+      "content": "Outer Container Styles (Outer Container)"
+    },
+    {
+      "id": "outer_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "outer_container_max_width_mobile",
+      "type": "text",
+      "label": "Max Width (Mobile)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_container_max_width_desktop",
+      "type": "text",
+      "label": "Max Width (Desktop)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_container_full_width_layout",
+      "type": "checkbox",
+      "label": "Full Width Layout",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Main Content Container"
+    },
+    {
+      "type": "header",
+      "content": "Container Styles (Main Content Container)"
+    },
+    {
+      "id": "main_content_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "main_content_container_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "id": "main_content_container_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "dashed",
+          "label": "Dashed"
+        },
+        {
+          "value": "dotted",
+          "label": "Dotted"
+        },
+        {
+          "value": "double",
+          "label": "Double"
+        }
+      ]
+    },
+    {
+      "id": "main_content_container_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "main_content_container_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": -1,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Section Heading"
+    },
+    {
+      "type": "header",
+      "content": "Text Content (Section Heading)"
+    },
+    {
+      "id": "section_heading_text_content",
+      "type": "richtext",
+      "label": "Text Content",
+      "default": "<p></p>"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Section Heading)"
+    },
+    {
+      "id": "section_heading_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "Arial|400",
+      "options": [
+        {
+          "value": "Roboto|400",
+          "label": "Roboto 400"
+        },
+        {
+          "value": "Roboto|700",
+          "label": "Roboto 700"
+        },
+        {
+          "value": "Arial|400",
+          "label": "Arial 400"
+        },
+        {
+          "value": "Maison Neue|300",
+          "label": "Maison Neue 300"
+        },
+        {
+          "value": "Maison Neue|400",
+          "label": "Maison Neue 400"
+        },
+        {
+          "value": "Maison Neue|600",
+          "label": "Maison Neue 600"
+        },
+        {
+          "value": "Georgia|400",
+          "label": "Georgia 400"
+        },
+        {
+          "value": "Georgia|700",
+          "label": "Georgia 700"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "section_heading_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Section Heading)"
+    },
+    {
+      "id": "section_heading_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_color",
+      "type": "color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "id": "section_heading_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "section_heading_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "section_heading_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "section_heading_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Ada (Section Heading)"
+    },
+    {
+      "id": "section_heading_heading_level",
+      "type": "select",
+      "label": "Heading Level",
+      "default": "div",
+      "options": [
+        {
+          "value": "div",
+          "label": "Div"
+        },
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "p",
+          "label": "P"
+        },
+        {
+          "value": "span",
+          "label": "Span"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Ingredients Block Container"
+    },
+    {
+      "type": "header",
+      "content": "Container Styles (Ingredients Block Container)"
+    },
+    {
+      "id": "ingredients_block_container_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "id": "ingredients_block_container_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "dashed",
+          "label": "Dashed"
+        },
+        {
+          "value": "dotted",
+          "label": "Dotted"
+        },
+        {
+          "value": "double",
+          "label": "Double"
+        }
+      ]
+    },
+    {
+      "id": "ingredients_block_container_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "ingredients_block_container_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": -1,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Ingredient Image"
+    },
+    {
+      "type": "header",
+      "content": "Image Styles (Ingredient Image)"
+    },
+    {
+      "id": "ingredient_image_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": 0,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "id": "ingredient_image_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "id": "ingredient_image_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Padding And Margin (Ingredient Image)"
+    },
+    {
+      "id": "ingredient_image_margin_top",
+      "type": "range",
+      "label": "Margin Top",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "ingredient_image_margin_bottom",
+      "type": "range",
+      "label": "Margin Bottom",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "ingredient_image_margin_left",
+      "type": "range",
+      "label": "Margin Left",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "ingredient_image_margin_right",
+      "type": "range",
+      "label": "Margin Right",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Ingredient Name"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Ingredient Name)"
+    },
+    {
+      "id": "ingredient_name_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "Arial|400",
+      "options": [
+        {
+          "value": "Roboto|400",
+          "label": "Roboto 400"
+        },
+        {
+          "value": "Roboto|700",
+          "label": "Roboto 700"
+        },
+        {
+          "value": "Arial|400",
+          "label": "Arial 400"
+        },
+        {
+          "value": "Maison Neue|300",
+          "label": "Maison Neue 300"
+        },
+        {
+          "value": "Maison Neue|400",
+          "label": "Maison Neue 400"
+        },
+        {
+          "value": "Maison Neue|600",
+          "label": "Maison Neue 600"
+        },
+        {
+          "value": "Georgia|400",
+          "label": "Georgia 400"
+        },
+        {
+          "value": "Georgia|700",
+          "label": "Georgia 700"
+        }
+      ]
+    },
+    {
+      "id": "ingredient_name_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "ingredient_name_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Ingredient Name)"
+    },
+    {
+      "id": "ingredient_name_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "ingredient_name_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "ingredient_name_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "ingredient_name_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "ingredient_name_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "ingredient_name_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Ingredient Expand Icon"
+    },
+    {
+      "type": "header",
+      "content": "Icon Styles (Ingredient Expand Icon)"
+    },
+    {
+      "id": "ingredient_expand_icon_width_mobile",
+      "type": "range",
+      "label": "Width (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "ingredient_expand_icon_width_desktop",
+      "type": "range",
+      "label": "Width (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "ingredient_expand_icon_height_mobile",
+      "type": "range",
+      "label": "Height (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "ingredient_expand_icon_height_desktop",
+      "type": "range",
+      "label": "Height (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Ingredient Name Expand"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Ingredient Name Expand)"
+    },
+    {
+      "id": "ingredient_name_expand_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "Arial|400",
+      "options": [
+        {
+          "value": "Roboto|400",
+          "label": "Roboto 400"
+        },
+        {
+          "value": "Roboto|700",
+          "label": "Roboto 700"
+        },
+        {
+          "value": "Arial|400",
+          "label": "Arial 400"
+        },
+        {
+          "value": "Maison Neue|300",
+          "label": "Maison Neue 300"
+        },
+        {
+          "value": "Maison Neue|400",
+          "label": "Maison Neue 400"
+        },
+        {
+          "value": "Maison Neue|600",
+          "label": "Maison Neue 600"
+        },
+        {
+          "value": "Georgia|400",
+          "label": "Georgia 400"
+        },
+        {
+          "value": "Georgia|700",
+          "label": "Georgia 700"
+        }
+      ]
+    },
+    {
+      "id": "ingredient_name_expand_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "ingredient_name_expand_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Ingredient Name Expand)"
+    },
+    {
+      "id": "ingredient_name_expand_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "ingredient_name_expand_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "ingredient_name_expand_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "ingredient_name_expand_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "ingredient_name_expand_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "ingredient_name_expand_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Ingredient Description Expand"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Ingredient Description Exp..."
+    },
+    {
+      "id": "ingredient_description_expand_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "Arial|400",
+      "options": [
+        {
+          "value": "Roboto|400",
+          "label": "Roboto 400"
+        },
+        {
+          "value": "Roboto|700",
+          "label": "Roboto 700"
+        },
+        {
+          "value": "Arial|400",
+          "label": "Arial 400"
+        },
+        {
+          "value": "Maison Neue|300",
+          "label": "Maison Neue 300"
+        },
+        {
+          "value": "Maison Neue|400",
+          "label": "Maison Neue 400"
+        },
+        {
+          "value": "Maison Neue|600",
+          "label": "Maison Neue 600"
+        },
+        {
+          "value": "Georgia|400",
+          "label": "Georgia 400"
+        },
+        {
+          "value": "Georgia|700",
+          "label": "Georgia 700"
+        }
+      ]
+    },
+    {
+      "id": "ingredient_description_expand_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "ingredient_description_expand_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Ingredient Description Expand)"
+    },
+    {
+      "id": "ingredient_description_expand_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "ingredient_description_expand_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "ingredient_description_expand_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "ingredient_description_expand_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "ingredient_description_expand_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "ingredient_description_expand_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Ingredient Close Icon"
+    },
+    {
+      "type": "header",
+      "content": "Icon Styles (Ingredient Close Icon)"
+    },
+    {
+      "id": "ingredient_close_icon_width_mobile",
+      "type": "range",
+      "label": "Width (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "ingredient_close_icon_width_desktop",
+      "type": "range",
+      "label": "Width (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "ingredient_close_icon_height_mobile",
+      "type": "range",
+      "label": "Height (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "ingredient_close_icon_height_desktop",
+      "type": "range",
+      "label": "Height (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Show Image Or Video"
+    },
+    {
+      "type": "select",
+      "id": "show_image_or_video",
+      "label": "switch_between_elements",
+      "options": [
+        {
+          "value": "image",
+          "label": "Image"
+        },
+        {
+          "value": "video",
+          "label": "Video"
+        }
+      ],
+      "default": "image"
+    },
+    {
+      "type": "header",
+      "content": "Product Image"
+    },
+    {
+      "type": "header",
+      "content": "Image Content (Product Image)"
+    },
+    {
+      "id": "product_image_src_mobile",
+      "type": "image_picker",
+      "label": "Src (Mobile)"
+    },
+    {
+      "id": "product_image_src_desktop",
+      "type": "image_picker",
+      "label": "Src (Desktop)"
+    },
+    {
+      "id": "product_image_lazy_loading",
+      "type": "select",
+      "label": "Lazy Loading",
+      "default": "lazy",
+      "options": [
+        {
+          "value": "lazy",
+          "label": "Lazy"
+        },
+        {
+          "value": "eager",
+          "label": "Eager"
+        }
+      ]
+    },
+    {
+      "id": "product_image_fetch_priority",
+      "type": "select",
+      "label": "Fetch Priority",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Auto"
+        },
+        {
+          "value": "high",
+          "label": "High"
+        },
+        {
+          "value": "low",
+          "label": "Low"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Image Size (Product Image)"
+    },
+    {
+      "id": "product_image_aspect_ratio_mobile",
+      "type": "text",
+      "label": "Aspect Ratio (Mobile)",
+      "default": "auto"
+    },
+    {
+      "id": "product_image_aspect_ratio_desktop",
+      "type": "text",
+      "label": "Aspect Ratio (Desktop)",
+      "default": "auto"
+    },
+    {
+      "id": "product_image_object_fit_mobile",
+      "type": "select",
+      "label": "Object Fit (Mobile)",
+      "default": "NA",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        },
+        {
+          "value": "NA",
+          "label": "Na"
+        }
+      ]
+    },
+    {
+      "id": "product_image_object_fit_desktop",
+      "type": "select",
+      "label": "Object Fit (Desktop)",
+      "default": "NA",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        },
+        {
+          "value": "NA",
+          "label": "Na"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Image Styles (Product Image)"
+    },
+    {
+      "id": "product_image_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "product_image_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": 0,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "id": "product_image_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "id": "product_image_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Padding And Margin (Product Image)"
+    },
+    {
+      "id": "product_image_margin_top",
+      "type": "range",
+      "label": "Margin Top",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "product_image_margin_bottom",
+      "type": "range",
+      "label": "Margin Bottom",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "product_image_margin_left",
+      "type": "range",
+      "label": "Margin Left",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "product_image_margin_right",
+      "type": "range",
+      "label": "Margin Right",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Ada (Product Image)"
+    },
+    {
+      "id": "product_image_alt",
+      "type": "text",
+      "label": "Alt",
+      "default": "brand image"
+    },
+    {
+      "type": "header",
+      "content": "Product Video"
+    },
+    {
+      "type": "header",
+      "content": "Video Content (Product Video)"
+    },
+    {
+      "id": "product_video_src_desktop",
+      "type": "video",
+      "label": "Src Desktop"
+    },
+    {
+      "id": "product_video_src_mobile",
+      "type": "video",
+      "label": "Src Mobile"
+    },
+    {
+      "id": "product_video_poster_desktop",
+      "type": "image_picker",
+      "label": "Poster Desktop"
+    },
+    {
+      "id": "product_video_poster_mobile",
+      "type": "image_picker",
+      "label": "Poster Mobile"
+    },
+    {
+      "type": "header",
+      "content": "Video Size (Product Video)"
+    },
+    {
+      "id": "product_video_aspect_ratio_mobile",
+      "type": "text",
+      "label": "Aspect Ratio (Mobile)",
+      "default": "auto"
+    },
+    {
+      "id": "product_video_aspect_ratio_desktop",
+      "type": "text",
+      "label": "Aspect Ratio (Desktop)",
+      "default": "auto"
+    },
+    {
+      "type": "header",
+      "content": "Video Controls (Product Video)"
+    },
+    {
+      "id": "product_video_autoplay",
+      "type": "checkbox",
+      "label": "Autoplay",
+      "default": true
+    },
+    {
+      "id": "product_video_show_controls",
+      "type": "checkbox",
+      "label": "Show Controls",
+      "default": true
+    },
+    {
+      "id": "product_video_default_mute",
+      "type": "checkbox",
+      "label": "Default Mute",
+      "default": true
+    },
+    {
+      "id": "product_video_default_loop",
+      "type": "checkbox",
+      "label": "Default Loop",
+      "default": true
+    },
+    {
+      "id": "product_video_default_click",
+      "type": "checkbox",
+      "label": "Default Click",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Video Styles (Product Video)"
+    },
+    {
+      "id": "product_video_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        }
+      ]
+    },
+    {
+      "id": "product_video_border_color",
+      "type": "color",
+      "label": "Border Color",
+      "default": "transparent"
+    },
+    {
+      "id": "product_video_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": 0,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "id": "product_video_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Padding And Margin (Product Video)"
+    },
+    {
+      "id": "product_video_margin_top",
+      "type": "range",
+      "label": "Margin Top",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "product_video_margin_bottom",
+      "type": "range",
+      "label": "Margin Bottom",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "product_video_margin_left",
+      "type": "range",
+      "label": "Margin Left",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "product_video_margin_right",
+      "type": "range",
+      "label": "Margin Right",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Ada (Product Video)"
+    },
+    {
+      "id": "product_video_aria_label",
+      "type": "text",
+      "label": "Aria Label",
+      "default": "video"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ingredients_block",
+      "name": "Ingredients Block",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Ingredients Block Container"
+        },
+        {
+          "type": "header",
+          "content": "Container Styles (Ingredients Block Container)"
+        },
+        {
+          "id": "ingredients_block_container_background_color",
+          "type": "color_background",
+          "label": "Background Color",
+          "default": "transparent"
+        },
+        {
+          "type": "header",
+          "content": "Ingredient Image"
+        },
+        {
+          "type": "header",
+          "content": "Image Content (Ingredient Image)"
+        },
+        {
+          "id": "ingredient_image_src_mobile",
+          "type": "image_picker",
+          "label": "Src (Mobile)"
+        },
+        {
+          "id": "ingredient_image_src_desktop",
+          "type": "image_picker",
+          "label": "Src (Desktop)"
+        },
+        {
+          "id": "ingredient_image_lazy_loading",
+          "type": "select",
+          "label": "Lazy Loading",
+          "default": "lazy",
+          "options": [
+            {
+              "value": "lazy",
+              "label": "Lazy"
+            },
+            {
+              "value": "eager",
+              "label": "Eager"
+            }
+          ]
+        },
+        {
+          "id": "ingredient_image_fetch_priority",
+          "type": "select",
+          "label": "Fetch Priority",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Image Size (Ingredient Image)"
+        },
+        {
+          "id": "ingredient_image_aspect_ratio_mobile",
+          "type": "text",
+          "label": "Aspect Ratio (Mobile)",
+          "default": "auto"
+        },
+        {
+          "id": "ingredient_image_aspect_ratio_desktop",
+          "type": "text",
+          "label": "Aspect Ratio (Desktop)",
+          "default": "auto"
+        },
+        {
+          "id": "ingredient_image_object_fit_mobile",
+          "type": "select",
+          "label": "Object Fit (Mobile)",
+          "default": "NA",
+          "options": [
+            {
+              "value": "cover",
+              "label": "Cover"
+            },
+            {
+              "value": "contain",
+              "label": "Contain"
+            },
+            {
+              "value": "NA",
+              "label": "Na"
+            }
+          ]
+        },
+        {
+          "id": "ingredient_image_object_fit_desktop",
+          "type": "select",
+          "label": "Object Fit (Desktop)",
+          "default": "NA",
+          "options": [
+            {
+              "value": "cover",
+              "label": "Cover"
+            },
+            {
+              "value": "contain",
+              "label": "Contain"
+            },
+            {
+              "value": "NA",
+              "label": "Na"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Image Styles (Ingredient Image)"
+        },
+        {
+          "id": "ingredient_image_border_color",
+          "type": "color",
+          "label": "Border Color",
+          "default": "transparent"
+        },
+        {
+          "type": "header",
+          "content": "Ada (Ingredient Image)"
+        },
+        {
+          "id": "ingredient_image_alt",
+          "type": "text",
+          "label": "Alt",
+          "default": "brand image"
+        },
+        {
+          "type": "header",
+          "content": "Ingredient Name"
+        },
+        {
+          "type": "header",
+          "content": "Text Content (Ingredient Name)"
+        },
+        {
+          "id": "ingredient_name_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p></p>"
+        },
+        {
+          "type": "header",
+          "content": "Text Styles (Ingredient Name)"
+        },
+        {
+          "id": "ingredient_name_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Ada (Ingredient Name)"
+        },
+        {
+          "id": "ingredient_name_heading_level",
+          "type": "select",
+          "label": "Heading Level",
+          "default": "div",
+          "options": [
+            {
+              "value": "div",
+              "label": "Div"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            },
+            {
+              "value": "p",
+              "label": "P"
+            },
+            {
+              "value": "span",
+              "label": "Span"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Ingredient Expand Icon"
+        },
+        {
+          "type": "header",
+          "content": "Icon Content (Ingredient Expand Icon)"
+        },
+        {
+          "id": "ingredient_expand_icon_svg_text",
+          "type": "html",
+          "label": "Svg Text"
+        },
+        {
+          "id": "ingredient_expand_icon_url",
+          "type": "text",
+          "label": "Url"
+        },
+        {
+          "type": "header",
+          "content": "Icon Styles (Ingredient Expand Icon)"
+        },
+        {
+          "id": "ingredient_expand_icon_fill",
+          "type": "color",
+          "label": "Fill",
+          "default": "transparent"
+        },
+        {
+          "id": "ingredient_expand_icon_stroke",
+          "type": "color",
+          "label": "Stroke",
+          "default": "transparent"
+        },
+        {
+          "id": "ingredient_expand_icon_stroke_width",
+          "type": "range",
+          "label": "Stroke Width",
+          "default": 0,
+          "min": 0,
+          "max": 10,
+          "step": 0.5
+        },
+        {
+          "type": "header",
+          "content": "Ada (Ingredient Expand Icon)"
+        },
+        {
+          "id": "ingredient_expand_icon_alt",
+          "type": "text",
+          "label": "Alt",
+          "default": "icon"
+        },
+        {
+          "type": "header",
+          "content": "Ingredient Name Expand"
+        },
+        {
+          "type": "header",
+          "content": "Text Content (Ingredient Name Expand)"
+        },
+        {
+          "id": "ingredient_name_expand_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p></p>"
+        },
+        {
+          "type": "header",
+          "content": "Text Styles (Ingredient Name Expand)"
+        },
+        {
+          "id": "ingredient_name_expand_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Ada (Ingredient Name Expand)"
+        },
+        {
+          "id": "ingredient_name_expand_heading_level",
+          "type": "select",
+          "label": "Heading Level",
+          "default": "div",
+          "options": [
+            {
+              "value": "div",
+              "label": "Div"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            },
+            {
+              "value": "p",
+              "label": "P"
+            },
+            {
+              "value": "span",
+              "label": "Span"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Ingredient Description Expand"
+        },
+        {
+          "type": "header",
+          "content": "Text Content (Ingredient Description Expand)"
+        },
+        {
+          "id": "ingredient_description_expand_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p></p>"
+        },
+        {
+          "type": "header",
+          "content": "Text Styles (Ingredient Description Expand)"
+        },
+        {
+          "id": "ingredient_description_expand_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Ada (Ingredient Description Expand)"
+        },
+        {
+          "id": "ingredient_description_expand_heading_level",
+          "type": "select",
+          "label": "Heading Level",
+          "default": "div",
+          "options": [
+            {
+              "value": "div",
+              "label": "Div"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            },
+            {
+              "value": "p",
+              "label": "P"
+            },
+            {
+              "value": "span",
+              "label": "Span"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Ingredient Close Icon"
+        },
+        {
+          "type": "header",
+          "content": "Icon Content (Ingredient Close Icon)"
+        },
+        {
+          "id": "ingredient_close_icon_svg_text",
+          "type": "html",
+          "label": "Svg Text"
+        },
+        {
+          "id": "ingredient_close_icon_url",
+          "type": "text",
+          "label": "Url"
+        },
+        {
+          "type": "header",
+          "content": "Icon Styles (Ingredient Close Icon)"
+        },
+        {
+          "id": "ingredient_close_icon_fill",
+          "type": "color",
+          "label": "Fill",
+          "default": "transparent"
+        },
+        {
+          "id": "ingredient_close_icon_stroke",
+          "type": "color",
+          "label": "Stroke",
+          "default": "transparent"
+        },
+        {
+          "id": "ingredient_close_icon_stroke_width",
+          "type": "range",
+          "label": "Stroke Width",
+          "default": 0,
+          "min": 0,
+          "max": 10,
+          "step": 0.5
+        },
+        {
+          "type": "header",
+          "content": "Ada (Ingredient Close Icon)"
+        },
+        {
+          "id": "ingredient_close_icon_alt",
+          "type": "text",
+          "label": "Alt",
+          "default": "icon"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Highlights_7c0c"
+    }
+  ]
+}
+{% endschema %}

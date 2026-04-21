@@ -1,0 +1,41 @@
+<!-- WWAI_PRODUCT_CONNECTOR: Start -->
+{% if all_products != blank %}
+   
+
+
+  {%- assign product_mapping_str = "
+    g-fusion-7-teton-edge-santoku:g-fusion-7-teton-edge-santoku:g-fusion-7-teton-edge-santoku,
+    g-fusion-steak-knife:g-fusion-steak-knife:g-fusion-steak-knife,
+    g-fusion-3-paring-knife:g-fusion-3-paring-knife:g-fusion-3-paring-knife,
+    8-chef-knife:8-chef-knife:8-chef-knife
+  " -%}
+    
+    
+        
+          
+    
+      {% render 'liquid_static_product_connection_json',
+        product_mapping_str: product_mapping_str,
+        use_mock_subscription: true
+      %}
+    
+      <script src="{{ 'pdp_connect_boilerplate_nwkw_2.js' | asset_url }}" defer></script>  
+  
+      <script src="{{ 'functionality-generator.js' | asset_url }}" defer></script>
+    {% endif %}
+    <!-- WWAI_PRODUCT_CONNECTOR: End -->
+    
+    {% schema %}
+    {
+      "name": "Empty Section",
+      "class": "empty-section",
+      "settings": [],
+      "blocks": [],
+      "presets": [
+        {
+          "name": "Default",
+          "category": "Custom"
+        }
+      ]
+    }
+  {% endschema %}

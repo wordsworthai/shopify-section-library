@@ -1,0 +1,2021 @@
+{% style %}
+{%  render 'ada_boka_sticky_atc_css', section: section %}
+{% endstyle %}
+
+
+{% style %}
+  .section-{{ section.id }} .product_heading_wrap {
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+  }
+
+  .section-{{ section.id }} .sticky-grid-wrap {
+      padding: 10px;
+  }
+
+  @media (min-width: 769px) {
+      .section-{{ section.id }} .sticky-grid-wrap {
+          padding: 10px 60px;
+      }
+  }
+
+  .section-{{ section.id }} .amazon_cta_logo_section_class svg {
+          margin-top: 10px;
+      }
+
+  @media (min-width: 769px) {
+
+      .section-{{ section.id }} .amazon_cta_logo_section_class svg {
+          margin-top: 13px;
+      }
+  }
+
+  .section-{{ section.id }} .amazon_cta_button_section_class {
+    white-space: nowrap;
+  }
+  @media (max-width: 769px) {
+    .section-{{ section.id }} .button_block_class,
+    .section-{{ section.id }} .amazon_cta_button_section_class {
+      width: calc(50% - 5px);
+      min-width: calc(50% - 5px);
+      max-width: calc(50% - 5px);
+        
+    }
+  }
+{% endstyle %}
+
+{% assign no_image = true %}
+{% assign show_price = false %}
+
+    
+<div class="wwai-isolated-block section-{{ section.id }}">
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- when 'sticky_pdp' -%}
+        {% assign product = block.settings.cta_button_product_handle %}
+        <div class="sticky_pdp-{{ block.id }} product_fixed" {{ block.shopify_attributes }}>
+            <div class="sticky-grid-wrap flex items-center justify-between px-[10px] md:px-[80px] py-[10px] md:py-[20px]">
+                <div class="product_sticky_details flex items-center justify-start gap-[10px] md:gap-[20px] max-md:hidden">
+                    {% unless no_image %}
+                        <div class="product_sticky_image w-[80px] h-[80px]">
+                            {% assign image_src_desktop = block.settings.image_src_desktop %}
+                            {% assign image_src_mobile = block.settings.image_src_mobile %}
+                            {% if block.settings.image_src_desktop == blank or block.settings.image_src_mobile == blank %}
+                                {% assign image_src_desktop = product.featured_image | image_url: width: 500 %}
+                                {% assign image_src_mobile = product.featured_image | image_url: width: 500 %}
+                            {% endif %}
+                                {%- render 'main_image',
+                                    desktop_src: image_src_desktop,
+                                    mobile_src: image_src_mobile,
+                                    class: 'image_image_block_class',
+                                    alt: block.settings.image_alt,
+                                    loading: block.settings.image_lazy_loading,
+                                    fetchpriority: block.settings.image_fetch_priority,
+                                    desktopSize: '50vw',
+                                    mobileSize: '50vw',
+                                    decoding: 'async',
+                                    element_id: 'image',
+                                    block_type: 'image',
+                                    block_index: forloop.index0
+                                -%}
+                        </div>
+                    {% endunless %}
+                  <div class="product_heading_wrap flex flex-col items-start justify-start gap-[5px] md:gap-[10px]">
+                    <div class="product-title-{{ block.id }}">
+                        {%- render 'main_text',
+                            text: block.settings.text_text_content,
+                            text_class: 'text_text_block_class',
+                            heading_level: 'div',
+                            element_id: 'text',
+                            block_type: 'wwai_base_settings',
+                            block_index: -1
+                          -%}
+                    </div>
+                    <div class="review_star_wrapper flex items-center justify-start gap-[5px]">
+                        {%- render 'main_star',
+                            star_rating: block.settings.star_rating,
+                            star_id: block.id,
+                            star_class: 'product_star_block_class',
+                            star_color: block.settings.product_star_fill,
+                            star_stroke: block.settings.product_star_stroke,
+                            star_stop_color: block.settings.product_star_stop_fill,
+                            star_width: block.settings.product_star_width,
+                            star_height: block.settings.product_star_height,
+                            custom_svg: block.settings.product_star_custom_svg,
+                            custom_half_svg: block.settings.product_star_custom_half_svg,
+                            custom_empty_svg: block.settings.product_star_custom_empty_svg,
+                            custom_svg_url: block.settings.product_star_custom_svg_url,
+                            custom_half_svg_url: block.settings.product_star_custom_half_svg_url,
+                            custom_empty_svg_url: block.settings.product_star_custom_empty_svg_url,
+                            aria_label: 'star aria label',
+                            element_id: 'star_block',
+                            block_type: 'star',
+                            block_index: forloop.index0
+                        -%}
+                        {%- render 'main_text',
+                          text: block.settings.product_star_count_text_content,
+                          text_class: 'product_star_count_text_block_class',
+                          heading_level: 'div',
+                          element_id: 'product_star_count_text',
+                          block_type: 'product_star_count_text',
+                          block_index: forloop.index0
+                        -%}
+                    </div>
+                  </div>
+                </div>
+              
+                <div class="sticky_button max-md:w-[100%] flex gap-[10px] flex-row items-center">
+                    {% if block.settings.cta_button_href == blank and block.settings.cta_button_product_handle != blank  %}
+                        <product-custom-submit-interceptor
+                            section_id="shopify-section-{{ section.id }}"
+                            product_group="{{ product.handle }}"
+                            style="display: contents"
+                        >
+                            <product-custom-add-to-cart-button-selector
+                            section_id="shopify-section-{{ section.id }}" 
+                            product_group="{{ product.handle }}"
+                            style="display: contents"
+                            >
+                            {% form 'product', product %}
+                                <input type="hidden" name="id" id="product-variant-id" value="{{ product.selected_or_first_available_variant.id }}">
+                                <input type="hidden" name="selling_plan" value="">
+
+                                <div class="button-{{ block.id }}" {{ block.shopify_attributes }}>
+                                    {%- liquid
+                                        assign btn_text = block.settings.button_block_text_content
+                                        assign btn_underline = block.settings.button_block_underline
+                                        assign btn_class = 'button_block_class'
+                                        assign btn_aria_label = 'button_aria_label'
+                                        assign btn_element_id = 'button_block'
+                                        assign btn_block_type = 'button'
+                                        assign btn_block_index = forloop.index0
+                                    -%}
+                                    <button  class="flex items-center justify-center gap-[5px] md:gap-[10px]{% if btn_underline == 'true' %} wwai-underline-always {% elsif btn_underline == 'hover' %} wwai-underline-hover {% else %} wwai-underline-none {% endif %} {{ btn_class }}"
+                                        {% if btn_aria_label %}aria-label="{{ btn_aria_label }}"{% endif %}
+                                        {% if btn_element_id != blank %}
+                                            data-wwai-element-id="{{ btn_element_id }}"
+                                        {% endif %}
+                                        {% if btn_block_type != blank %}
+                                            data-wwai-block-type="{{ btn_block_type }}"
+                                        {% endif %}
+                                        {% if btn_block_index != blank %}
+                                            data-wwai-block-index="{{ btn_block_index }}"
+                                        {% endif %}>
+                                        <span>{{ btn_text }}</span>
+                                        {% if show_price %}
+                                            <span> - </span>
+                                            <product-custom-price-selector
+                                                section_id="shopify-section-{{ section.id }}"
+                                                product_group="{% if product_group != blank %}{{ product_group }}{% else %}{{ product.handle }}{% endif %}"
+                                                style="display: contents">
+                                                <span style="display: none;" data-wwai-price-before-wrapper>
+                                                    <span class="product_compared_price_text_block_class" data-wwai-product-before-price data-wwai-product-price-label="one_time">
+                                                        {{ product_compared_price_content }}
+                                                    </span>
+                                                </span>
+                                                <span class="product_sale_price_text_block_class" data-wwai-price-after-wrapper>
+                                                    {% if append_price_prefix != blank %}
+                                                        {{ append_price_prefix }}
+                                                    {% endif %}
+                                                    <span data-wwai-product-after-price data-wwai-product-price-label="one_time">
+                                                        {{ block.settings.product_sale_price_text }}
+                                                    </span>
+                                                </span>
+                                            </product-custom-price-selector>
+                                        {% endif %}
+                                    </button>
+
+                                </div>
+                            {% endform %}
+                        </product-custom-add-to-cart-button-selector>
+                        </product-custom-submit-interceptor>
+                    {% else %}
+                        {%- liquid
+                            assign btn_text = block.settings.button_block_text_content
+                            assign btn_underline = block.settings.button_block_underline
+                            assign btn_class = 'button_block_class'
+                            assign btn_aria_label = 'button_aria_label'
+                            assign btn_element_id = 'button_block'
+                            assign btn_block_type = 'button'
+                            assign btn_block_index = forloop.index0
+                        -%}
+                        <a href="{{ block.settings.cta_button_href }}" class="flex items-center justify-center gap-[5px] md:gap-[10px]{% if btn_underline == 'true' %} wwai-underline-always {% elsif btn_underline == 'hover' %} wwai-underline-hover {% else %} wwai-underline-none {% endif %} {{ btn_class }}"
+                            {% if btn_aria_label %}aria-label="{{ btn_aria_label }}"{% endif %}
+                            {% if btn_element_id != blank %}
+                                data-wwai-element-id="{{ btn_element_id }}"
+                            {% endif %}
+                            {% if btn_block_type != blank %}
+                                data-wwai-block-type="{{ btn_block_type }}"
+                            {% endif %}
+                            {% if btn_block_index != blank %}
+                                data-wwai-block-index="{{ btn_block_index }}"
+                            {% endif %}>
+                              <span>{{ btn_text | strip_html }}</span>
+                            {% if show_price %}
+                              <span> - </span>
+                              {%- render 'main_text',
+                                  text: block.settings.product_sale_price_text,
+                                  text_class: 'product_sale_price_text_block_class',
+                                  heading_level: 'div',
+                                  element_id: 'product_sale_price',
+                                  block_type: 'product_sale_price',
+                                  block_index: forloop.index0
+                                -%}    
+                            {% endif %}
+                        </a>
+                    {% endif %}
+                  {%- liquid 
+                    assign text = block.settings.amazon_cta_button_text_content
+                    assign link = block.settings.amazon_cta_button_href
+                    assign class = 'amazon_cta_button_section_class'
+                    assign aria_label = block.settings.amazon_cta_button_aria_label
+                    assign element_id = 'amazon_cta_button'
+                    assign block_type = 'wwai_base_settings'
+                    assign block_index = forloop.index0
+                  -%}
+                  {%- if link != blank and text != blank -%}
+                      <a
+                        href="{{- link -}}"
+                        data-wwai-btn
+                        class="{{ class }} wwai_main_button !flex items-center gap-[5px] justify-center"
+                        role="button"
+                    
+                        {%- if element_id != blank -%}
+                          data-wwai-element-id="{{ element_id }}"
+                        {%- endif -%}
+                    
+                        {%- if block_type != blank -%}
+                          data-wwai-block-type="{{ block_type }}"
+                        {%- endif -%}
+                    
+                        {%- if block_index != blank -%}
+                          data-wwai-block-index="{{ block_index }}"
+                        {%- endif -%}
+                    
+                        {% if aria_label != blank %}
+                          aria-label="{{ aria_label }}"
+                        {% endif %}
+                        {% if new_window %}
+                          target="_blank"
+                          rel="noopener"
+                          aria-label="{{ text }} (opens in a new window)"
+                        {% endif %}
+                        {% if aria_expanded != blank %}
+                          aria-expanded="{{ aria_expanded }}"
+                        {% endif %}
+                        {% if aria_controls != blank %}
+                          aria-controls="{{ aria_controls }}"
+                        {% endif %}
+                        {% if aria_attributes != blank %}
+                          {{- aria_attributes -}}
+                        {% endif %}
+                      >
+                          <span>{{- text | strip_html -}}</span>
+                          <span>
+                              {%- render 'main_icon',
+                                  icon_svg_text: block.settings.amazon_cta_logo_svg_text,
+                                  icon_url: block.settings.amazon_cta_logo_url,
+                                  icon_width: block.settings.amazon_cta_logo_width_mobile,
+                                  icon_height: block.settings.amazon_cta_logo_height_mobile,
+                                  icon_class: 'amazon_cta_logo_section_class',
+                                  aria_label: block.settings.amazon_cta_logo_alt,
+                                  loading: 'lazy',
+                                  element_id: 'amazon_cta_logo',
+                                  block_type: 'wwai_base_settings',
+                                  block_index: forloop.index0
+                              -%}
+                          </span>
+                    
+                        {% if new_window %}
+                          <span class="visually-hidden"> (opens in a new window)</span>
+                        {% endif %}
+                      </a>
+                  {%- endif -%}
+                </div>
+            </div>
+        </div>
+    {%- endcase -%}
+  {%- endfor -%}
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() { 
+    const productSection = document.querySelector('.section-{{ section.id }} .product_fixed'); 
+    const parentSection = document.querySelector('.wwai-isolated-block.section-{{ section.id }}');
+    const mainProduct = document.querySelector('#boka_ada_main_product');
+
+    if (!productSection || !parentSection) return; 
+
+    function isInViewport(el) {
+        const rect = el.getBoundingClientRect();
+        return (
+            rect.top < window.innerHeight &&
+            rect.bottom > 0
+        );
+    }
+
+    window.addEventListener('scroll', () => {
+        const windowTop = Math.floor(window.scrollY);
+
+        if (windowTop < 200 || (mainProduct && isInViewport(mainProduct))) {
+            productSection.style.display = 'none';
+        } else {
+            productSection.style.display = 'block';
+        }
+    });
+  });
+</script>
+
+
+{% schema %}
+{
+    "name": "ada_boka_sticky_pdp",
+    "settings": [],
+    "blocks": [
+        {
+            "type": "sticky_pdp",
+            "name": "Sticky PDP button",
+            "limit":1,
+            "settings":[
+                {
+                "id": "background_color",
+                "type": "color",
+                "label": "Background Color",
+                "default": "transparent"
+                },
+                {
+                    "type": "header",
+                    "content": "Button Text Content (Cta Button)"
+                  },
+                  {
+                    "id": "cta_button_product_handle",
+                    "type": "product",
+                    "label": "Product"
+                  },
+                  {
+                    "id": "cta_button_href",
+                    "type": "url",
+                    "label": "Href"
+                  },
+                {
+                    "type": "header",
+                    "content": "Image"
+                },
+                {
+                    "type": "header",
+                    "content": "Image Content (Image)"
+                },
+                {
+                    "id": "image_src_mobile",
+                    "type": "image_picker",
+                    "label": "Src (Mobile)"
+                },
+                {
+                    "id": "image_src_desktop",
+                    "type": "image_picker",
+                    "label": "Src (Desktop)"
+                },
+                {
+                    "id": "image_lazy_loading",
+                    "type": "select",
+                    "label": "Lazy Loading",
+                    "default": "lazy",
+                    "options": [
+                        {
+                            "value": "lazy",
+                            "label": "Lazy"
+                        },
+                        {
+                            "value": "eager",
+                            "label": "Eager"
+                        }
+                    ]
+                },
+                {
+                    "id": "image_fetch_priority",
+                    "type": "select",
+                    "label": "Fetch Priority",
+                    "default": "auto",
+                    "options": [
+                        {
+                            "value": "auto",
+                            "label": "Auto"
+                        },
+                        {
+                            "value": "high",
+                            "label": "High"
+                        },
+                        {
+                            "value": "low",
+                            "label": "Low"
+                        }
+                    ]
+                },
+                {
+                    "id": "image_alt",
+                    "type": "text",
+                    "label": "Alt",
+                    "default": "brand image"
+                },
+                {
+                    "type": "header",
+                    "content": "Image Size (Image)"
+                },
+                {
+                    "id": "image_aspect_ratio_mobile",
+                    "type": "text",
+                    "label": "Aspect Ratio (Mobile)",
+                    "default": "auto"
+                },
+                {
+                    "id": "image_aspect_ratio_desktop",
+                    "type": "text",
+                    "label": "Aspect Ratio (Desktop)",
+                    "default": "auto"
+                },
+                {
+                    "id": "image_object_fit_mobile",
+                    "type": "select",
+                    "label": "Object Fit (Mobile)",
+                    "default": "NA",
+                    "options": [
+                        {
+                            "value": "cover",
+                            "label": "Cover"
+                        },
+                        {
+                            "value": "contain",
+                            "label": "Contain"
+                        },
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "NA",
+                            "label": "Na"
+                        }
+                    ]
+                },
+                {
+                    "id": "image_object_fit_desktop",
+                    "type": "select",
+                    "label": "Object Fit (Desktop)",
+                    "default": "NA",
+                    "options": [
+                        {
+                            "value": "cover",
+                            "label": "Cover"
+                        },
+                        {
+                            "value": "contain",
+                            "label": "Contain"
+                        },
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "NA",
+                            "label": "Na"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Image Styles (Image)"
+                },
+                {
+                    "id": "image_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "transparent"
+                },
+                {
+                    "id": "image_border_radius",
+                    "type": "range",
+                    "label": "Border Radius",
+                    "default": 0.0,
+                    "min": -1.0,
+                    "max": 99.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "image_border_width",
+                    "type": "range",
+                    "label": "Border Width",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 10.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "image_border_style",
+                    "type": "select",
+                    "label": "Border Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "solid",
+                            "label": "Solid"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Padding And Margin (Image)"
+                },
+                {
+                    "id": "image_margin_top",
+                    "type": "range",
+                    "label": "Margin Top",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 50.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "image_margin_bottom",
+                    "type": "range",
+                    "label": "Margin Bottom",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 50.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "image_margin_left",
+                    "type": "range",
+                    "label": "Margin Left",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 50.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "image_margin_right",
+                    "type": "range",
+                    "label": "Margin Right",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 50.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Text"
+                },
+                {
+                    "type": "header",
+                    "content": "Heading Text Content (Text)"
+                },
+                {
+                    "id": "text_text_content",
+                    "type": "richtext",
+                    "label": "Heading Text Content",
+                    "default": "<p></p>"
+                },
+                {
+                    "type": "header",
+                    "content": "Text Content Styles (Text)"
+                },
+                {
+                    "id": "text_font_family_font_weight",
+                    "type": "select",
+                    "label": "Font Family|Font Weight",
+                    "default": "Arial|400",
+                    "options": [
+                        {
+                            "value": "Roboto|400",
+                            "label": "Roboto 400"
+                        },
+                        {
+                            "value": "Roboto|700",
+                            "label": "Roboto 700"
+                        },
+                        {
+                            "value": "Arial|400",
+                            "label": "Arial 400"
+                        },
+                        {
+                            "value": "Georgia|400",
+                            "label": "Georgia 400"
+                        },
+                        {
+                            "value": "Georgia|700",
+                            "label": "Georgia 700"
+                        },
+                        {
+                          "value":"Neue Haas Unica Pro|300",
+                          "label":"Neue Haas Unica Pro 300"
+                        },
+                        {
+                          "value":"Neue Haas Unica Pro|400",
+                          "label":"Neue Haas Unica Pro 400"
+                        },
+                        {
+                          "value":"Neue Haas Unica Pro|500",
+                          "label":"Neue Haas Unica Pro 500"
+                        },
+                        {
+                          "value":"Neue Haas Unica Pro|700",
+                          "label":"Neue Haas Unica Pro 700"
+                        }
+                    ]
+                },
+                {
+                    "id": "text_font_size_mobile",
+                    "type": "range",
+                    "label": "Font Size (Mobile)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "text_font_size_desktop",
+                    "type": "range",
+                    "label": "Font Size (Desktop)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Heading Text Styles (Text)"
+                },
+                {
+                    "id": "text_text_transform",
+                    "type": "select",
+                    "label": "Text Transform",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "uppercase",
+                            "label": "Uppercase"
+                        },
+                        {
+                            "value": "lowercase",
+                            "label": "Lowercase"
+                        },
+                        {
+                            "value": "capitalize",
+                            "label": "Capitalize"
+                        }
+                    ]
+                },
+                {
+                    "id": "text_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#000000"
+                },
+                {
+                    "id": "text_font_style",
+                    "type": "select",
+                    "label": "Font Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "normal",
+                            "label": "Normal"
+                        },
+                        {
+                            "value": "italic",
+                            "label": "Italic"
+                        },
+                        {
+                            "value": "oblique",
+                            "label": "Oblique"
+                        }
+                    ]
+                },
+                {
+                    "id": "text_letter_spacing",
+                    "type": "text",
+                    "label": "Letter Spacing",
+                    "default": "none"
+                },
+                {
+                    "id": "text_line_height",
+                    "type": "text",
+                    "label": "Line Height",
+                    "default": "normal"
+                },
+                {
+                    "id": "text_text_align_mobile",
+                    "type": "select",
+                    "label": "Text Align (Mobile)",
+                    "default": "left",
+                    "options": [
+                        {
+                            "value": "left",
+                            "label": "Left"
+                        },
+                        {
+                            "value": "center",
+                            "label": "Center"
+                        },
+                        {
+                            "value": "right",
+                            "label": "Right"
+                        },
+                        {
+                            "value": "justify",
+                            "label": "Justify"
+                        }
+                    ]
+                },
+                {
+                    "id": "text_text_align_desktop",
+                    "type": "select",
+                    "label": "Text Align (Desktop)",
+                    "default": "left",
+                    "options": [
+                        {
+                            "value": "left",
+                            "label": "Left"
+                        },
+                        {
+                            "value": "center",
+                            "label": "Center"
+                        },
+                        {
+                            "value": "right",
+                            "label": "Right"
+                        },
+                        {
+                            "value": "justify",
+                            "label": "Justify"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Product Star"
+                  },
+                  {
+                    "id": "star_rating",
+                    "type": "range",
+                    "label": "Rating",
+                    "default": 5,
+                    "min": 0,
+                    "max": 5,
+                    "step": 0.1
+                  },
+                  {
+                    "type": "header",
+                    "content": "Icon Content (Product Star)"
+                  },
+                  {
+                    "id": "product_star_custom_svg",
+                    "type": "html",
+                    "label": "Custom Svg"
+                  },
+                  {
+                    "id": "product_star_custom_svg_url",
+                    "type": "text",
+                    "label": "Custom Svg Url"
+                  },
+                  {
+                    "id": "product_star_custom_half_svg",
+                    "type": "html",
+                    "label": "Custom Half Svg"
+                  },
+                  {
+                    "id": "product_star_custom_half_svg_url",
+                    "type": "text",
+                    "label": "Custom Half Svg Url"
+                  },
+                  {
+                    "id": "product_star_custom_empty_svg",
+                    "type": "html",
+                    "label": "Custom Empty Svg"
+                  },
+                  {
+                    "id": "product_star_custom_empty_svg_url",
+                    "type": "text",
+                    "label": "Custom Empty Svg Url"
+                  },
+                  {
+                    "type": "header",
+                    "content": "Star Styles (Product Star Block)"
+                  },
+                  {
+                    "id": "product_star_fill",
+                    "type": "color",
+                    "label": "Fill",
+                    "default": "transparent"
+                  },
+                  {
+                    "id": "product_star_stroke",
+                    "type": "color",
+                    "label": "Stroke",
+                    "default": "transparent"
+                  },
+                  {
+                    "id": "product_star_width",
+                    "type": "range",
+                    "label": "Width",
+                    "default": 24,
+                    "min": 5,
+                    "max": 48,
+                    "step": 1
+                  },
+                  {
+                    "id": "product_star_height",
+                    "type": "range",
+                    "label": "Height",
+                    "default": 24,
+                    "min": 8,
+                    "max": 48,
+                    "step": 1
+                  },
+                  {
+                    "id": "product_star_stop_fill",
+                    "type": "color",
+                    "label": "Stop Fill",
+                    "default": "transparent"
+                  },
+                  {
+                    "type": "header",
+                    "content": "Product Star Count Text"
+                  },
+                  {
+                    "type": "header",
+                    "content": "Product Star Count Text Content Styles"
+                  },
+                  {
+                    "id": "product_star_count_text_content",
+                    "type": "richtext",
+                    "label": "Text"
+                  },
+                  {
+                    "id": "product_star_count_font_family_font_weight",
+                    "type": "select",
+                    "label": "Font Family|Font Weight",
+                    "default": "Arial|400",
+                    "options": [
+                      {
+                        "value": "Roboto|400",
+                        "label": "Roboto 400"
+                      },
+                      {
+                        "value": "Roboto|700",
+                        "label": "Roboto 700"
+                      },
+                      {
+                        "value": "Arial|400",
+                        "label": "Arial 400"
+                      },
+                      {
+                        "value": "Georgia|400",
+                        "label": "Georgia 400"
+                      },
+                      {
+                        "value": "Georgia|700",
+                        "label": "Georgia 700"
+                      },
+                      {
+                        "value":"Neue Haas Unica Pro|300",
+                        "label":"Neue Haas Unica Pro 300"
+                      },
+                      {
+                        "value":"Neue Haas Unica Pro|400",
+                        "label":"Neue Haas Unica Pro 400"
+                      },
+                      {
+                        "value":"Neue Haas Unica Pro|500",
+                        "label":"Neue Haas Unica Pro 500"
+                      },
+                      {
+                        "value":"Neue Haas Unica Pro|700",
+                        "label":"Neue Haas Unica Pro 700"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "product_star_count_font_size_mobile",
+                    "type": "range",
+                    "label": "Font Size (Mobile)",
+                    "default": 14,
+                    "min": 8,
+                    "max": 80,
+                    "step": 1
+                  },
+                  {
+                    "id": "product_star_count_font_size_desktop",
+                    "type": "range",
+                    "label": "Font Size (Desktop)",
+                    "default": 14,
+                    "min": 8,
+                    "max": 80,
+                    "step": 1
+                  },
+                  {
+                    "type": "header",
+                    "content": "Product Star Count Text Styles"
+                  },
+                  {
+                    "id": "product_star_count_text_transform",
+                    "type": "select",
+                    "label": "Text Transform",
+                    "default": "none",
+                    "options": [
+                      {
+                        "value": "none",
+                        "label": "None"
+                      },
+                      {
+                        "value": "uppercase",
+                        "label": "Uppercase"
+                      },
+                      {
+                        "value": "lowercase",
+                        "label": "Lowercase"
+                      },
+                      {
+                        "value": "capitalize",
+                        "label": "Capitalize"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "product_star_count_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#000000"
+                  },
+                  {
+                    "id": "product_star_count_font_style",
+                    "type": "select",
+                    "label": "Font Style",
+                    "default": "normal",
+                    "options": [
+                      {
+                        "value": "normal",
+                        "label": "Normal"
+                      },
+                      {
+                        "value": "italic",
+                        "label": "Italic"
+                      },
+                      {
+                        "value": "oblique",
+                        "label": "Oblique"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "product_star_count_letter_spacing",
+                    "type": "text",
+                    "label": "Letter Spacing",
+                    "default": "normal"
+                  },
+                  {
+                    "id": "product_star_count_line_height",
+                    "type": "text",
+                    "label": "Line Height",
+                    "default": "1.4"
+                  },
+                  {
+                    "id": "product_star_count_text_align_mobile",
+                    "type": "select",
+                    "label": "Text Align (Mobile)",
+                    "default": "left",
+                    "options": [
+                      {
+                        "value": "left",
+                        "label": "Left"
+                      },
+                      {
+                        "value": "center",
+                        "label": "Center"
+                      },
+                      {
+                        "value": "right",
+                        "label": "Right"
+                      },
+                      {
+                        "value": "justify",
+                        "label": "Justify"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "product_star_count_text_align_desktop",
+                    "type": "select",
+                    "label": "Text Align (Desktop)",
+                    "default": "left",
+                    "options": [
+                      {
+                        "value": "left",
+                        "label": "Left"
+                      },
+                      {
+                        "value": "center",
+                        "label": "Center"
+                      },
+                      {
+                        "value": "right",
+                        "label": "Right"
+                      },
+                      {
+                        "value": "justify",
+                        "label": "Justify"
+                      }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Button Block"
+                  },
+                  {
+                    "type": "header",
+                    "content": "Button Content"
+                  },
+                  {
+                    "id": "button_block_text_content",
+                    "type": "richtext",
+                    "label": "Text Content",
+                    "default": "<p>Click Me</p>"
+                  },
+                  {
+                    "type": "header",
+                    "content": "Button Styles"
+                  },
+                  {
+                    "id": "button_block_text_transform",
+                    "type": "select",
+                    "label": "Text Transform",
+                    "default": "none",
+                    "options": [
+                      { "value": "none", "label": "None" },
+                      { "value": "uppercase", "label": "Uppercase" },
+                      { "value": "lowercase", "label": "Lowercase" },
+                      { "value": "capitalize", "label": "Capitalize" }
+                    ]
+                  },
+                  {
+                    "id": "button_block_text_align_mobile",
+                    "type": "select",
+                    "label": "Text Align (Mobile)",
+                    "default": "left",
+                    "options": [
+                      { "value": "left", "label": "Left" },
+                      { "value": "center", "label": "Center" },
+                      { "value": "right", "label": "Right" },
+                      { "value": "justify", "label": "Justify" }
+                    ]
+                  },
+                  {
+                    "id": "button_block_text_align_desktop",
+                    "type": "select",
+                    "label": "Text Align (Desktop)",
+                    "default": "left",
+                    "options": [
+                      { "value": "left", "label": "Left" },
+                      { "value": "center", "label": "Center" },
+                      { "value": "right", "label": "Right" },
+                      { "value": "justify", "label": "Justify" }
+                    ]
+                  },
+                  {
+                    "id": "button_block_line_height",
+                    "type": "text",
+                    "label": "Line Height",
+                    "default": "normal"
+                  },
+                  {
+                    "id": "button_block_color",
+                    "type": "color",
+                    "label": "Text Color",
+                    "default": "#000000"
+                  },
+                  {
+                    "id": "button_block_font_style",
+                    "type": "select",
+                    "label": "Font Style",
+                    "default": "none",
+                    "options": [
+                      { "value": "none", "label": "None" },
+                      { "value": "normal", "label": "Normal" },
+                      { "value": "italic", "label": "Italic" },
+                      { "value": "oblique", "label": "Oblique" }
+                    ]
+                  },
+                  {
+                    "id": "button_block_underline",
+                    "type": "select",
+                    "label": "Underline",
+                    "default": "false",
+                    "options": [
+                      { "value": "false", "label": "False" },
+                      { "value": "true", "label": "True" },
+                      { "value": "hover", "label": "Hover" }
+                    ]
+                  },
+                  {
+                    "id": "button_block_underline_color",
+                    "type": "color",
+                    "label": "Underline Color",
+                    "default": "#000000"
+                  },
+                  {
+                    "id": "button_block_letter_spacing",
+                    "type": "text",
+                    "label": "Letter Spacing",
+                    "default": "none"
+                  },
+                  {
+                    "type": "header",
+                    "content": "Button Content Styles"
+                  },
+                  {
+                    "id": "button_block_font_size_mobile",
+                    "type": "range",
+                    "label": "Font Size (Mobile)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                  },
+                  {
+                    "id": "button_block_font_size_desktop",
+                    "type": "range",
+                    "label": "Font Size (Desktop)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                  },
+                  {
+                    "id": "button_block_font_family_font_weight",
+                    "type": "select",
+                    "label": "Font Family|Font Weight",
+                    "default": "Arial|400",
+                    "options": [
+                      { "value": "Roboto|400", "label": "Roboto 400" },
+                      { "value": "Roboto|700", "label": "Roboto 700" },
+                      { "value": "Arial|400", "label": "Arial 400" },
+                      { "value": "Georgia|400", "label": "Georgia 400" },
+                      { "value": "Georgia|700", "label": "Georgia 700" },
+                      {
+                        "value":"Neue Haas Unica Pro|300",
+                        "label":"Neue Haas Unica Pro 300"
+                      },
+                      {
+                        "value":"Neue Haas Unica Pro|400",
+                        "label":"Neue Haas Unica Pro 400"
+                      },
+                      {
+                        "value":"Neue Haas Unica Pro|500",
+                        "label":"Neue Haas Unica Pro 500"
+                      },
+                      {
+                        "value":"Neue Haas Unica Pro|700",
+                        "label":"Neue Haas Unica Pro 700"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "button_block_background_color",
+                    "type": "color_background",
+                    "label": "Background Color",
+                    "default": "transparent"
+                  },
+                  {
+                    "id": "button_block_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "transparent"
+                  },
+                  {
+                    "id": "button_block_border_radius",
+                    "type": "range",
+                    "label": "Border Radius",
+                    "default": 0.0,
+                    "min": -1.0,
+                    "max": 99.0,
+                    "step": 1.0
+                  },
+                  {
+                    "id": "button_block_border_width",
+                    "type": "range",
+                    "label": "Border Width",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 10.0,
+                    "step": 1.0
+                  },
+                  {
+                    "id": "button_block_border_style",
+                    "type": "select",
+                    "label": "Border Style",
+                    "default": "none",
+                    "options": [
+                      {
+                        "value": "none",
+                        "label": "None"
+                      },
+                      {
+                        "value": "solid",
+                        "label": "Solid"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "header",
+                    "content": "Button Hover Styles"
+                  },
+                  {
+                    "id": "button_block_color_hover",
+                    "type": "color",
+                    "label": "Text Color: Hover",
+                    "default": "transparent"
+                  },
+                  {
+                    "id": "button_block_background_color_hover",
+                    "type": "color",
+                    "label": "Background Color: Hover",
+                    "default": "transparent"
+                  },
+                  {
+                    "id": "button_block_border_color_hover",
+                    "type": "color",
+                    "label": "Border Color: Hover",
+                    "default": "transparent"
+                  },
+                  {
+                    "type": "header",
+                    "content": "Button Padding"
+                  },
+                  {
+                    "id": "button_block_fullwidth",
+                    "type": "checkbox",
+                    "label": "Fullwidth",
+                    "default": false
+                  },
+                  {
+                    "id": "button_block_padding_top_mobile",
+                    "type": "range",
+                    "label": "Padding Top (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98,
+                    "step": 1.0
+                  },
+                  {
+                    "id": "button_block_padding_top_desktop",
+                    "type": "range",
+                    "label": "Padding Top (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98,
+                    "step": 1.0
+                  },
+                  {
+                    "id": "button_block_padding_bottom_mobile",
+                    "type": "range",
+                    "label": "Padding Bottom (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98,
+                    "step": 1.0
+                  },
+                  {
+                    "id": "button_block_padding_bottom_desktop",
+                    "type": "range",
+                    "label": "Padding Bottom (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98,
+                    "step": 1.0
+                  },
+                  {
+                    "id": "button_block_padding_right_mobile",
+                    "type": "range",
+                    "label": "Padding Right (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98,
+                    "step": 1.0
+                  },
+                  {
+                    "id": "button_block_padding_right_desktop",
+                    "type": "range",
+                    "label": "Padding Right (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98,
+                    "step": 1.0
+                  },
+                  {
+                    "id": "button_block_padding_left_mobile",
+                    "type": "range",
+                    "label": "Padding Left (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98,
+                    "step": 1.0
+                  },
+                  {
+                    "id": "button_block_padding_left_desktop",
+                    "type": "range",
+                    "label": "Padding Left (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Product Sale Price"
+                  },
+                  {
+                    "id": "product_sale_price_text",
+                    "type": "richtext",
+                    "label": "Product Sale Price"
+                },
+                  {
+                    "id": "product_sale_price_font_family_font_weight",
+                    "type": "select",
+                    "label": "Font Family|Font Weight",
+                    "default": "Arial|400",
+                    "options": [
+                      {
+                        "value": "Roboto|400",
+                        "label": "Roboto 400"
+                      },
+                      {
+                        "value": "Roboto|700",
+                        "label": "Roboto 700"
+                      },
+                      {
+                        "value": "Arial|400",
+                        "label": "Arial 400"
+                      },
+                      {
+                        "value": "Georgia|400",
+                        "label": "Georgia 400"
+                      },
+                      {
+                        "value": "Georgia|700",
+                        "label": "Georgia 700"
+                      },
+                      {
+                        "value":"Neue Haas Unica Pro|300",
+                        "label":"Neue Haas Unica Pro 300"
+                      },
+                      {
+                        "value":"Neue Haas Unica Pro|400",
+                        "label":"Neue Haas Unica Pro 400"
+                      },
+                      {
+                        "value":"Neue Haas Unica Pro|500",
+                        "label":"Neue Haas Unica Pro 500"
+                      },
+                      {
+                        "value":"Neue Haas Unica Pro|700",
+                        "label":"Neue Haas Unica Pro 700"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "product_sale_price_font_size_mobile",
+                    "type": "range",
+                    "label": "Font Size (Mobile)",
+                    "default": 16,
+                    "min": 8,
+                    "max": 80,
+                    "step": 1
+                  },
+                  {
+                    "id": "product_sale_price_font_size_desktop",
+                    "type": "range",
+                    "label": "Font Size (Desktop)",
+                    "default": 16,
+                    "min": 8,
+                    "max": 80,
+                    "step": 1
+                  },
+                  {
+                    "id": "product_sale_price_text_transform",
+                    "type": "select",
+                    "label": "Text Transform",
+                    "default": "none",
+                    "options": [
+                      {
+                        "value": "none",
+                        "label": "None"
+                      },
+                      {
+                        "value": "uppercase",
+                        "label": "Uppercase"
+                      },
+                      {
+                        "value": "lowercase",
+                        "label": "Lowercase"
+                      },
+                      {
+                        "value": "capitalize",
+                        "label": "Capitalize"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "product_sale_price_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#000000"
+                  },
+                  {
+                    "id": "product_sale_price_font_style",
+                    "type": "select",
+                    "label": "Font Style",
+                    "default": "none",
+                    "options": [
+                      {
+                        "value": "none",
+                        "label": "None"
+                      },
+                      {
+                        "value": "normal",
+                        "label": "Normal"
+                      },
+                      {
+                        "value": "italic",
+                        "label": "Italic"
+                      },
+                      {
+                        "value": "oblique",
+                        "label": "Oblique"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "product_sale_price_letter_spacing",
+                    "type": "text",
+                    "label": "Letter Spacing",
+                    "default": "none"
+                  },
+                  {
+                    "id": "product_sale_price_line_height",
+                    "type": "text",
+                    "label": "Line Height",
+                    "default": "normal"
+                  },
+                  {
+                    "id": "product_sale_price_text_align_mobile",
+                    "type": "select",
+                    "label": "Text Align (Mobile)",
+                    "default": "left",
+                    "options": [
+                      {
+                        "value": "left",
+                        "label": "Left"
+                      },
+                      {
+                        "value": "center",
+                        "label": "Center"
+                      },
+                      {
+                        "value": "right",
+                        "label": "Right"
+                      },
+                      {
+                        "value": "justify",
+                        "label": "Justify"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "product_sale_price_text_align_desktop",
+                    "type": "select",
+                    "label": "Text Align (Desktop)",
+                    "default": "left",
+                    "options": [
+                      {
+                        "value": "left",
+                        "label": "Left"
+                      },
+                      {
+                        "value": "center",
+                        "label": "Center"
+                      },
+                      {
+                        "value": "right",
+                        "label": "Right"
+                      },
+                      {
+                        "value": "justify",
+                        "label": "Justify"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "header",
+                    "content": "Amazon Cta Button"
+                  },
+                  {
+                    "type": "header",
+                    "content": "Button Text Content (Amazon Cta Button)"
+                  },
+                  {
+                    "id": "amazon_cta_button_text_content",
+                    "type": "richtext",
+                    "label": "Text Content",
+                    "default": "<p>Click Me</p>"
+                  },
+                  {
+                    "id": "amazon_cta_button_href",
+                    "type": "url",
+                    "label": "Href"
+                  },
+                  {
+                    "type": "header",
+                    "content": "Button Text Styles (Amazon Cta Button)"
+                  },
+                  {
+                    "id": "amazon_cta_button_text_decoration",
+                    "type": "select",
+                    "label": "Text Decoration",
+                    "default": "NA",
+                    "options": [
+                      {
+                        "value": "none",
+                        "label": "None"
+                      },
+                      {
+                        "value": "underline",
+                        "label": "Underline"
+                      },
+                      {
+                        "value": "overline",
+                        "label": "Overline"
+                      },
+                      {
+                        "value": "line-through",
+                        "label": "Line-Through"
+                      },
+                      {
+                        "value": "NA",
+                        "label": "Na"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "amazon_cta_button_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#ffffff"
+                  },
+                  {
+                    "id": "amazon_cta_button_font_family_font_weight",
+                    "type": "select",
+                    "label": "Font Family|Font Weight",
+                    "default": "Arial|400",
+                    "options": [
+                      {
+                        "value": "Roboto|400",
+                        "label": "Roboto 400"
+                      },
+                      {
+                        "value": "Roboto|700",
+                        "label": "Roboto 700"
+                      },
+                      {
+                        "value": "Arial|400",
+                        "label": "Arial 400"
+                      },
+                      {
+                        "value": "Georgia|400",
+                        "label": "Georgia 400"
+                      },
+                      {
+                        "value": "Georgia|700",
+                        "label": "Georgia 700"
+                      },
+                      {
+                        "value":"Neue Haas Unica Pro|300",
+                        "label":"Neue Haas Unica Pro 300"
+                      },
+                      {
+                        "value":"Neue Haas Unica Pro|400",
+                        "label":"Neue Haas Unica Pro 400"
+                      },
+                      {
+                        "value":"Neue Haas Unica Pro|500",
+                        "label":"Neue Haas Unica Pro 500"
+                      },
+                      {
+                        "value":"Neue Haas Unica Pro|700",
+                        "label":"Neue Haas Unica Pro 700"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "amazon_cta_button_text_transform",
+                    "type": "select",
+                    "label": "Text Transform",
+                    "default": "none",
+                    "options": [
+                      {
+                        "value": "none",
+                        "label": "None"
+                      },
+                      {
+                        "value": "uppercase",
+                        "label": "Uppercase"
+                      },
+                      {
+                        "value": "lowercase",
+                        "label": "Lowercase"
+                      },
+                      {
+                        "value": "capitalize",
+                        "label": "Capitalize"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "amazon_cta_button_font_size_mobile",
+                    "type": "range",
+                    "label": "Font Size (Mobile)",
+                    "default": 16,
+                    "min": 8,
+                    "max": 80,
+                    "step": 1
+                  },
+                  {
+                    "id": "amazon_cta_button_font_size_desktop",
+                    "type": "range",
+                    "label": "Font Size (Desktop)",
+                    "default": 16,
+                    "min": 8,
+                    "max": 80,
+                    "step": 1
+                  },
+                  {
+                    "id": "amazon_cta_button_font_style",
+                    "type": "select",
+                    "label": "Font Style",
+                    "default": "none",
+                    "options": [
+                      {
+                        "value": "none",
+                        "label": "None"
+                      },
+                      {
+                        "value": "normal",
+                        "label": "Normal"
+                      },
+                      {
+                        "value": "italic",
+                        "label": "Italic"
+                      },
+                      {
+                        "value": "oblique",
+                        "label": "Oblique"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "amazon_cta_button_line_height",
+                    "type": "text",
+                    "label": "Line Height",
+                    "default": "none"
+                  },
+                  {
+                    "id": "amazon_cta_button_letter_spacing",
+                    "type": "text",
+                    "label": "Letter Spacing",
+                    "default": "none"
+                  },
+                  {
+                    "type": "header",
+                    "content": "Button Styles (Amazon Cta Button)"
+                  },
+                  {
+                    "id": "amazon_cta_button_background_color",
+                    "type": "color",
+                    "label": "Background Color",
+                    "default": "#007bff"
+                  },
+                  {
+                    "id": "amazon_cta_button_border_radius",
+                    "type": "range",
+                    "label": "Border Radius",
+                    "default": -1,
+                    "min": -1,
+                    "max": 99,
+                    "step": 1
+                  },
+                  {
+                    "id": "amazon_cta_button_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "transparent"
+                  },
+                  {
+                    "id": "amazon_cta_button_border_style",
+                    "type": "select",
+                    "label": "Border Style",
+                    "default": "none",
+                    "options": [
+                      {
+                        "value": "none",
+                        "label": "None"
+                      },
+                      {
+                        "value": "solid",
+                        "label": "Solid"
+                      },
+                      {
+                        "value": "dotted",
+                        "label": "Dotted"
+                      },
+                      {
+                        "value": "dashed",
+                        "label": "Dashed"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "amazon_cta_button_border_width",
+                    "type": "range",
+                    "label": "Border Width",
+                    "default": -1,
+                    "min": -1,
+                    "max": 10,
+                    "step": 1
+                  },
+                  {
+                    "id": "amazon_cta_button_min_width_mobile",
+                    "type": "text",
+                    "label": "Min Width (Mobile)",
+                    "default": "none"
+                  },
+                  {
+                    "id": "amazon_cta_button_min_width_desktop",
+                    "type": "text",
+                    "label": "Min Width (Desktop)",
+                    "default": "none"
+                  },
+                  {
+                    "type": "header",
+                    "content": "Padding And Margin (Amazon Cta Button)"
+                  },
+                  {
+                    "id": "amazon_cta_button_padding_top_mobile",
+                    "type": "range",
+                    "label": "Padding Top (Mobile)",
+                    "default": -1,
+                    "min": -1,
+                    "max": 98,
+                    "step": 1
+                  },
+                  {
+                    "id": "amazon_cta_button_padding_top_desktop",
+                    "type": "range",
+                    "label": "Padding Top (Desktop)",
+                    "default": -1,
+                    "min": -1,
+                    "max": 98,
+                    "step": 1
+                  },
+                  {
+                    "id": "amazon_cta_button_padding_bottom_mobile",
+                    "type": "range",
+                    "label": "Padding Bottom (Mobile)",
+                    "default": -1,
+                    "min": -1,
+                    "max": 98,
+                    "step": 1
+                  },
+                  {
+                    "id": "amazon_cta_button_padding_bottom_desktop",
+                    "type": "range",
+                    "label": "Padding Bottom (Desktop)",
+                    "default": -1,
+                    "min": -1,
+                    "max": 98,
+                    "step": 1
+                  },
+                  {
+                    "id": "amazon_cta_button_padding_right_mobile",
+                    "type": "range",
+                    "label": "Padding Right (Mobile)",
+                    "default": -1,
+                    "min": -1,
+                    "max": 98,
+                    "step": 1
+                  },
+                  {
+                    "id": "amazon_cta_button_padding_right_desktop",
+                    "type": "range",
+                    "label": "Padding Right (Desktop)",
+                    "default": -1,
+                    "min": -1,
+                    "max": 98,
+                    "step": 1
+                  },
+                  {
+                    "id": "amazon_cta_button_padding_left_mobile",
+                    "type": "range",
+                    "label": "Padding Left (Mobile)",
+                    "default": -1,
+                    "min": -1,
+                    "max": 98,
+                    "step": 1
+                  },
+                  {
+                    "id": "amazon_cta_button_padding_left_desktop",
+                    "type": "range",
+                    "label": "Padding Left (Desktop)",
+                    "default": -1,
+                    "min": -1,
+                    "max": 98,
+                    "step": 1
+                  },
+                  {
+                    "id": "amazon_cta_button_margin_top_mobile",
+                    "type": "range",
+                    "label": "Margin Top (Mobile)",
+                    "default": -1,
+                    "min": -1,
+                    "max": 98,
+                    "step": 1
+                  },
+                  {
+                    "id": "amazon_cta_button_margin_top_desktop",
+                    "type": "range",
+                    "label": "Margin Top (Desktop)",
+                    "default": -1,
+                    "min": -1,
+                    "max": 98,
+                    "step": 1
+                  },
+                  {
+                    "id": "amazon_cta_button_margin_bottom_mobile",
+                    "type": "range",
+                    "label": "Margin Bottom (Mobile)",
+                    "default": -1,
+                    "min": -1,
+                    "max": 98,
+                    "step": 1
+                  },
+                  {
+                    "id": "amazon_cta_button_margin_bottom_desktop",
+                    "type": "range",
+                    "label": "Margin Bottom (Desktop)",
+                    "default": -1,
+                    "min": -1,
+                    "max": 98,
+                    "step": 1
+                  },
+                  {
+                    "type": "header",
+                    "content": "Button Styles Hover (Amazon Cta Button)"
+                  },
+                  {
+                    "id": "amazon_cta_button_background_color_hover",
+                    "type": "color",
+                    "label": "Background Color:Hover",
+                    "default": "transparent"
+                  },
+                  {
+                    "id": "amazon_cta_button_color_hover",
+                    "type": "color",
+                    "label": "Color:Hover",
+                    "default": "transparent"
+                  },
+                  {
+                    "id": "amazon_cta_button_border_color_hover",
+                    "type": "color",
+                    "label": "Border Color:Hover",
+                    "default": "transparent"
+                  },
+                  {
+                    "type": "header",
+                    "content": "Ada (Amazon Cta Button)"
+                  },
+                  {
+                    "id": "amazon_cta_button_aria_label",
+                    "type": "text",
+                    "label": "Aria Label",
+                    "default": "button"
+                  },
+                  {
+                    "type": "header",
+                    "content": "Amazon Cta Logo"
+                  },
+                  {
+                    "type": "header",
+                    "content": "Icon Content (Amazon Cta Logo)"
+                  },
+                  {
+                    "id": "amazon_cta_logo_svg_text",
+                    "type": "html",
+                    "label": "Svg Text"
+                  },
+                  {
+                    "id": "amazon_cta_logo_url",
+                    "type": "text",
+                    "label": "Url"
+                  },
+                  {
+                    "type": "header",
+                    "content": "Icon Styles (Amazon Cta Logo)"
+                  },
+                  {
+                    "id": "amazon_cta_logo_fill",
+                    "type": "color",
+                    "label": "Fill",
+                    "default": "transparent"
+                  },
+                  {
+                    "id": "amazon_cta_logo_stroke",
+                    "type": "color",
+                    "label": "Stroke",
+                    "default": "transparent"
+                  },
+                  {
+                    "id": "amazon_cta_logo_stroke_width",
+                    "type": "range",
+                    "label": "Stroke Width",
+                    "default": 0,
+                    "min": 0,
+                    "max": 10,
+                    "step": 0.5
+                  },
+                  {
+                    "id": "amazon_cta_logo_width_mobile",
+                    "type": "range",
+                    "label": "Width (Mobile)",
+                    "default": 24,
+                    "min": 5,
+                    "max": 100,
+                    "step": 1
+                  },
+                  {
+                    "id": "amazon_cta_logo_width_desktop",
+                    "type": "range",
+                    "label": "Width (Desktop)",
+                    "default": 24,
+                    "min": 5,
+                    "max": 100,
+                    "step": 1
+                  },
+                  {
+                    "id": "amazon_cta_logo_height_mobile",
+                    "type": "range",
+                    "label": "Height (Mobile)",
+                    "default": 24,
+                    "min": 5,
+                    "max": 100,
+                    "step": 1
+                  },
+                  {
+                    "id": "amazon_cta_logo_height_desktop",
+                    "type": "range",
+                    "label": "Height (Desktop)",
+                    "default": 24,
+                    "min": 5,
+                    "max": 100,
+                    "step": 1
+                  },
+                  {
+                    "type": "header",
+                    "content": "Ada (Amazon Cta Logo)"
+                  },
+                  {
+                    "id": "amazon_cta_logo_alt",
+                    "type": "text",
+                    "label": "Alt",
+                    "default": "icon"
+                  }
+            ]
+        }
+    ],
+    "presets": [
+      {
+        "name": "ada_boka_sticky_pdp"
+      }
+    ]
+}
+{% endschema %}

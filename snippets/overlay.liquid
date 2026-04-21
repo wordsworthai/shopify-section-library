@@ -1,0 +1,33 @@
+{% style %}
+  {% render 'overlay_css' %}
+{% endstyle %}
+
+<div class="wwai-isolated-block section-{{ section.id }}">
+    {%- for block in section.blocks -%}
+        {%- case block.type -%}
+        {%- when 'overlay' -%}
+            <div class="overlay-{{ block.id }}" {{ block.shopify_attributes }}>
+                <div class="overlay_container overlay_container_block_class">
+                    <div class="overlay_content">
+                        {% if block.settings.close_icon_svg_text != blank or block.settings.close_icon_url != blank %}
+                            <div class="overlay_close">
+                                {%- render 'main_icon',
+                                    icon_svg_text: block.settings.close_icon_svg_text,
+                                    icon_url: block.settings.close_icon_url,
+                                    icon_width: block.settings.close_icon_width_mobile,
+                                    icon_height: block.settings.close_icon_height_mobile,
+                                    icon_class: 'icon_block_icon_block_class',
+                                    aria_label: 'icon_aria_label',
+                                    loading: 'lazy'
+                                    element_id: 'icon_block',
+                                    block_type: 'icon',
+                                    block_index: forloop.index0
+                                -%}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {%- endcase -%}
+    {%- endfor -%}
+</div>

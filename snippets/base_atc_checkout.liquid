@@ -1,0 +1,75 @@
+{% style %}
+  {% render 'base_atc_checkout_css', section: section %}
+{% endstyle %}
+
+<div class="wwai-isolated-section section-{{ section.id }}">
+  <section class="section-{{ section.id }}">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'base_atc_checkout' -%}
+          <div class="base_atc_checkout-{{ block.id }}" {{ block.shopify_attributes }}>
+            {% assign product = block.settings.button_product %}
+            {% render 'wwai_pdp_variants_default', product: product, section: section, block: block, scope: 'pdp', product_group: product_group %}
+            <product-custom-price-selector
+                section_id="shopify-section-{{ section.id }}"
+                product_group="{{ product.handle }}"
+                style="display: contents"
+               >
+               <product-custom-submit-interceptor
+                 section_id="shopify-section-{{ section.id }}"
+                 product_group="{{ product.handle }}"
+                 style="display: contents"
+               >
+               <product-custom-add-to-cart-button-selector
+                 section_id="shopify-section-{{ section.id }}" 
+                 product_group="{{ product.handle }}"
+                 style="display: contents"
+               >
+               <div class="custom-cta-form-container" {{ block.shopify_attributes }}>
+                 <form method="post" action="/cart/add">
+
+                   <input type="hidden" name="id" id="product-variant-id-{{ section.id }}" value="">
+                   <input type="hidden" name="selling_plan" value="">
+                   
+                   <button
+                     data-submit-click
+                     class="custom-cta-button-{{ block.id }} button_block_class cursor-pointer"
+                     type="submit"
+                     name="add"
+                     aria-label="Add to cart"
+                     data-wwai-btn
+                     data-wwai-btn-{{ block.id }}
+                   >
+                        <span class="add-to-cart-text" data-wwai-add-to-cart-text>
+                            <span class="inline-richtext">{{ block.settings.button_block_text_content }}</span>
+                        </span>
+                        <span class="sold-out-text" style="display: none;" data-wwai-sold-out-text>
+                        Sold Out
+                        </span>
+                   </button>
+                 </form>
+               </div>
+               </product-custom-add-to-cart-button-selector>
+               </product-custom-submit-interceptor> 
+            </product-custom-price-selector>
+          </div>
+      {%- endcase -%}
+    {%- endfor -%}
+  </section>
+</div>
+
+{% if all_products != blank %}
+
+    {%- assign product_mapping_str = "
+        2-5-bird-and-trout:2-5-bird-and-trout:2-5-bird-and-trout
+        " -%}
+        
+    {% render 'liquid_static_product_connection_json',
+        product_mapping_str: product_mapping_str,
+        use_mock_subscription: true
+    %}
+
+    <script src="{{ 'pdp_connect_boilerplate_atc_checkout.js' | asset_url }}" defer></script>  
+
+    <script src="{{ 'functionality-generator.js' | asset_url }}" defer></script>
+{% endif %}

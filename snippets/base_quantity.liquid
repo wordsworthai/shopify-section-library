@@ -1,0 +1,61 @@
+
+{% style %}
+  {% render 'base_quantity_css', section: section %}
+{% endstyle %}
+
+
+<div class="wwai-isolated-block">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'quantity' -%}
+            <quantity-box>
+                <div class="quantity-{{ block.id }} quantity_quantity" {{ block.shopify_attributes }}>
+                    <div class="main_qty_wrap quantity_block_quantity_block_class">
+                        <button type="button" class="minus" aria-label="Decrease quantity">
+                            <svg width="15" height="15" class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="#000000" viewBox="0 0 18 2">
+                                <path stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h16"></path>
+                            </svg>
+                        </button>
+                        <input type="number" name="quantity" id="Quantity" class="custom-input" value="1" step="1" min="1" aria-label="Quantity" data-wwai-add-to-cart-quantity>
+                        <button type="button" class="plus" aria-label="Increase quantity">
+                            <svg width="15" height="15" class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="#000000" viewBox="0 0 18 18">
+                                <path stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 1v16M1 9h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </quantity-box>
+      {%- endcase -%}
+    {%- endfor -%}
+</div>
+
+<script>
+  if (!customElements.get('quantity-box')) {
+    class QuantityBox extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        const minusBtn = this.querySelector('.minus');
+        const plusBtn = this.querySelector('.plus');
+        const input = this.querySelector('input[type="number"]');
+
+        if (!minusBtn || !plusBtn || !input) return;
+
+        minusBtn.addEventListener('click', () => {
+          let val = parseInt(input.value, 10);
+          if (val > parseInt(input.min || 1, 10)) input.value = val - 1;
+        });
+
+        plusBtn.addEventListener('click', () => {
+          let val = parseInt(input.value, 10);
+          input.value = val + 1;
+        });
+      }
+    }
+
+    customElements.define('quantity-box', QuantityBox);
+  }
+</script>
+

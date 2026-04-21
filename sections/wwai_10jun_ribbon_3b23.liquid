@@ -1,0 +1,583 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+{% style %}
+  {% render 'wwai_10jun_ribbon_3b23_css', section: section %}
+{% endstyle %}
+
+{% style %}
+  /* ==========================================================================
+     ANIMATED RIBBON SECTION - HORIZONTAL SCROLLING
+     ========================================================================== */
+
+  /* Section Container */
+  .section-{{ section.id }} {
+    background: {{ section.settings.outer_container_background_color }};
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Outer Container */
+  .section-{{ section.id }} .outer_container_section_class {
+    {% if section.settings.outer_container_max_width_mobile != "NA" %}
+      max-width: {{ section.settings.outer_container_max_width_mobile }};
+    {% endif %}
+    border-top: 0.6px;
+    border-bottom: 0.6px;
+    border-color: #1A1B18;
+    border-style: solid;
+  }
+
+  .section-{{ section.id }} .inner_container_section_class {
+    border-top: 0.6px;
+    border-bottom: 0.6px;
+    border-color: #1A1B18;
+    border-style: solid;
+    padding: 9px 0;
+  }
+
+  /* ==========================================================================
+     RIBBON ANIMATION CONTAINER
+     ========================================================================== */
+
+  /* Ribbon Container - Enables Horizontal Scrolling */
+  .section-{{ section.id }} .outer_container_section_class > div {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Animated List Container */
+  .section-{{ section.id }} ul.ribbon_items_list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    white-space: nowrap;
+
+    /* Animation Properties - Controlled by Schema */
+    {% if section.settings.animation_play %}
+      animation: ribbonScroll{{ section.id }} {{ section.settings.animation_duration }}s linear infinite;
+
+      {% if section.settings.animation_direction == 'right' %}
+        animation-direction: reverse;
+      {% endif %}
+
+      {% if section.settings.pause_on_hover %}
+        animation-play-state: running;
+      {% endif %}
+    {% endif %}
+  }
+
+  /* Pause Animation on Hover */
+  {% if section.settings.pause_on_hover and section.settings.animation_play %}
+    .section-{{ section.id }} ul:hover {
+      animation-play-state: paused;
+    }
+  {% endif %}
+
+  /* ==========================================================================
+     RIBBON ITEMS STYLING
+     ========================================================================== */
+
+  /* Individual Ribbon Items */
+  .section-{{ section.id }} ul li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    margin: 0px;
+  }
+
+  /* Feature Text Styling */
+  .section-{{ section.id }} .feature_text_section_class *{
+    margin: 0px;
+  }
+
+  /* Separator Icon Styling */
+  .section-{{ section.id }} .feature_separator_icon_section_class {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ==========================================================================
+     KEYFRAME ANIMATION DEFINITION
+     ========================================================================== */
+
+  /* Continuous Horizontal Scroll Animation */
+  @keyframes ribbonScroll{{ section.id }} {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* ==========================================================================
+     RESPONSIVE ADJUSTMENTS
+     ========================================================================== */
+
+  /* Mobile Styles */
+  @media (max-width: 768px) {
+    .section-{{ section.id }} .inner_container_section_class{
+      padding: 6px 0;
+    }
+  }
+  /* ==========================================================================
+     ANIMATION PERFORMANCE OPTIMIZATION
+     ========================================================================== */
+
+  /* GPU Acceleration for Smooth Animation */
+  .section-{{ section.id }} ul {
+    will-change: transform;
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+
+  /* Reduce Motion for Accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    .section-{{ section.id }} ul {
+      animation: none !important;
+    }
+  }
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+  <section class="section-{{ section.id }}">
+    <div class="outer_container_section_class {% if section.settings.outer_container_full_width_layout %}w-full{% else %}page-width{% endif %} mx-auto">
+      <div class="inner_container_section_class">
+        <ul class="ribbon_items_list">
+          {%- assign total_items = section.blocks.size -%}
+          {%- if total_items > 0 -%}
+            {%- comment -%} Calculate repetitions dynamically based on content length {%- endcomment -%}
+            {%- if total_items == 1 -%}
+              {%- assign base_repetitions = 20 -%}
+            {%- elsif total_items == 2 -%}
+              {%- assign base_repetitions = 10 -%}
+            {%- elsif total_items == 3 -%}
+              {%- assign base_repetitions = 6 -%}
+            {%- elsif total_items == 4 -%}
+              {%- assign base_repetitions = 4 -%}
+            {%- elsif total_items == 5 -%}
+              {%- assign base_repetitions = 3 -%}
+            {%- else -%}
+              {%- assign base_repetitions = 2 -%}
+            {%- endif -%}
+
+            {%- for iteration in (1..base_repetitions) -%}
+              {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {%- when 'feature_block' -%}
+                    <li
+                      class="ribbon_items_list_item{% if forloop.first and forloop.parentloop.first %} feature_block-{{ block.id }}{% endif %}"
+                      {% if forloop.first and forloop.parentloop.first %}
+                        {{ block.shopify_attributes -}}
+                      {% endif %}
+                    >
+                      {%- render 'main_text',
+                        text: block.settings.feature_text_text_content,
+                        text_class: 'feature_text_section_class feature_text_feature_block_block_class',
+                        heading_level: 'div',
+                        element_id: 'feature_text',
+                        block_type: 'feature_block',
+                        block_index: forloop.index0
+                      -%}
+                      {%- render 'main_icon',
+                        icon_svg_text: block.settings.feature_separator_icon_svg_text,
+                        icon_url: block.settings.feature_separator_icon_url,
+                        icon_width: section.settings.feature_separator_icon_width_mobile,
+                        icon_height: section.settings.feature_separator_icon_height_mobile,
+                        icon_class: 'feature_separator_icon_section_class feature_separator_icon_feature_block_block_class',
+                        aria_label: 'icon_aria_label',
+                        loading: 'lazy',
+                        element_id: 'feature_separator_icon',
+                        block_type: 'feature_block',
+                        block_index: forloop.index0
+                      -%}
+                    </li>
+                {%- endcase -%}
+              {%- endfor -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" defer></script>
+{% schema %}
+{
+  "name": "RIBBON RIBBON_3b23",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Outer Container"
+    },
+    {
+      "type": "header",
+      "content": "Outer Container Styles (Outer Container)"
+    },
+    {
+      "id": "outer_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "outer_container_max_width_mobile",
+      "type": "text",
+      "label": "Max Width (Mobile)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_container_max_width_desktop",
+      "type": "text",
+      "label": "Max Width (Desktop)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_container_full_width_layout",
+      "type": "checkbox",
+      "label": "Full Width Layout",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Feature Text"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (Feature Text)"
+    },
+    {
+      "id": "feature_text_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "Arial|400",
+      "options": [
+        {
+          "value": "Roboto|400",
+          "label": "Roboto 400"
+        },
+        {
+          "value": "Roboto|700",
+          "label": "Roboto 700"
+        },
+        {
+          "value": "Arial|400",
+          "label": "Arial 400"
+        },
+        {
+          "value": "Georgia|400",
+          "label": "Georgia 400"
+        },
+        {
+          "value": "Georgia|700",
+          "label": "Georgia 700"
+        }
+      ]
+    },
+    {
+      "id": "feature_text_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16.0,
+      "min": 8.0,
+      "max": 80.0,
+      "step": 1.0
+    },
+    {
+      "id": "feature_text_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16.0,
+      "min": 8.0,
+      "max": 80.0,
+      "step": 1.0
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (Feature Text)"
+    },
+    {
+      "id": "feature_text_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "feature_text_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "feature_text_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "feature_text_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "feature_text_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "feature_text_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Feature Separator Icon"
+    },
+    {
+      "type": "header",
+      "content": "Icon Styles (Feature Separator Icon)"
+    },
+    {
+      "id": "feature_separator_icon_width_mobile",
+      "type": "range",
+      "label": "Width (Mobile)",
+      "default": 24.0,
+      "min": 5.0,
+      "max": 100.0,
+      "step": 1.0
+    },
+    {
+      "id": "feature_separator_icon_width_desktop",
+      "type": "range",
+      "label": "Width (Desktop)",
+      "default": 24.0,
+      "min": 5.0,
+      "max": 100.0,
+      "step": 1.0
+    },
+    {
+      "id": "feature_separator_icon_height_mobile",
+      "type": "range",
+      "label": "Height (Mobile)",
+      "default": 24.0,
+      "min": 5.0,
+      "max": 100.0,
+      "step": 1.0
+    },
+    {
+      "id": "feature_separator_icon_height_desktop",
+      "type": "range",
+      "label": "Height (Desktop)",
+      "default": 24.0,
+      "min": 5.0,
+      "max": 100.0,
+      "step": 1.0
+    },
+    {
+      "type": "header",
+      "content": "Animation Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "animation_play",
+      "label": "Enable Animation",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "animation_direction",
+      "label": "Animation Direction",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left to Right"
+        },
+        {
+          "value": "right",
+          "label": "Right to Left"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "animation_duration",
+      "label": "Animation Duration (seconds)",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 25
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause Animation on Hover",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature_block",
+      "name": "Feature Block",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Feature Text"
+        },
+        {
+          "type": "header",
+          "content": "Text Content (Feature Text)"
+        },
+        {
+          "id": "feature_text_text_content",
+          "type": "richtext",
+          "label": "Text Content",
+          "default": "<p></p>"
+        },
+        {
+          "type": "header",
+          "content": "Text Styles (Feature Text)"
+        },
+        {
+          "id": "feature_text_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Feature Separator Icon"
+        },
+        {
+          "type": "header",
+          "content": "Icon Content (Feature Separator Icon)"
+        },
+        {
+          "id": "feature_separator_icon_svg_text",
+          "type": "html",
+          "label": "Svg Text"
+        },
+        {
+          "id": "feature_separator_icon_url",
+          "type": "text",
+          "label": "Url",
+          "default": "star.svg"
+        },
+        {
+          "type": "header",
+          "content": "Icon Styles (Feature Separator Icon)"
+        },
+        {
+          "id": "feature_separator_icon_fill",
+          "type": "color",
+          "label": "Fill",
+          "default": "transparent"
+        },
+        {
+          "id": "feature_separator_icon_stroke",
+          "type": "color",
+          "label": "Stroke",
+          "default": "transparent"
+        },
+        {
+          "id": "feature_separator_icon_stroke_width",
+          "type": "range",
+          "label": "Stroke Width",
+          "default": 0.0,
+          "min": 0.0,
+          "max": 10.0,
+          "step": 0.5
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "RIBBON RIBBON_3b23"
+    }
+  ]
+}
+{% endschema %}

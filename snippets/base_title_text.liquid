@@ -1,0 +1,43 @@
+{% style %}
+  {% render 'base_title_text_css' %}
+{% endstyle %}
+
+<product-custom-title-selector 
+    section_id="shopify-section-{{ section.id }}"
+    product_group="{{ product.handle }}" 
+    style="display: contents"
+  >
+<div class="wwai-isolated-block">
+    {%- for block in section.blocks -%}
+        {%- case block.type -%}
+            {%- when 'title_text' -%}
+            <div class="title_text-{{ block.id }}" {{ block.shopify_attributes }}>
+                {%- liquid 
+                    assign text_class = 'title_text_block_class'
+                    assign heading_level = 'div'
+                    assign element_id = 'title_text'
+                    assign block_type = 'title_text'
+                    assign block_index = forloop.index0
+                -%}
+                {%- assign tag_name = heading_level | default: 'div' -%}
+                <{{ tag_name }} data-wwai-product-variant-title
+                    class="{{ text_class }}"
+                    {% if element_id != blank %}
+                    data-wwai-element-id="{{ element_id }}"
+                    {% endif %}
+                    {% if block_type != blank %}
+                    data-wwai-block-type="{{ block_type }}"
+                    {% endif %}
+                    {% if block_index != blank %}
+                    data-wwai-block-index="{{ block_index }}"
+                    {% endif %}
+                >
+                    {{- title_text_content | strip_html | escape -}}
+                </{{ tag_name }}>
+            </div>
+        {%- endcase -%}
+    {%- endfor -%}
+</div>
+</product-custom-title-selector>
+
+

@@ -1,0 +1,66 @@
+.section-{{ section.id }} .outer_container_section_class {
+  background: {{ section.settings.outer_container_background_color }};
+  
+  {% if section.settings.outer_container_max_width_mobile != "NA" %}
+    max-width: {{ section.settings.outer_container_max_width_mobile }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .outer_container_section_class {
+    {% if section.settings.outer_container_max_width_desktop != "NA" %}
+      max-width: {{ section.settings.outer_container_max_width_desktop }};
+    {% endif %}
+  }
+}
+.section-{{ section.id }} .promo_image_section_class {
+  {% if section.settings.promo_image_aspect_ratio_mobile != "auto" %}
+    aspect-ratio: {{ section.settings.promo_image_aspect_ratio_mobile }};
+  {% endif %}
+  
+  {% if section.settings.promo_image_object_fit_mobile != "NA" %}
+    object-fit: {{ section.settings.promo_image_object_fit_mobile }};
+  {% endif %}
+  
+  {% if section.settings.promo_image_border_color != "transparent" %}
+    border-color: {{ section.settings.promo_image_border_color }};
+  {% endif %}
+  
+  {% if section.settings.promo_image_border_radius != 0.0 %}
+    border-radius: {{ section.settings.promo_image_border_radius }}px;
+  {% endif %}
+  
+  {% if section.settings.promo_image_border_width != -1.0 %}
+    border-width: {{ section.settings.promo_image_border_width }}px;
+  {% endif %}
+  
+  {% if section.settings.promo_image_border_style != "none" %}
+    border-style: {{ section.settings.promo_image_border_style }};
+  {% endif %}
+  
+  {% if section.settings.promo_image_margin_top != -1.0 %}
+    margin-top: {{ section.settings.promo_image_margin_top }}px;
+  {% endif %}
+  
+  {% if section.settings.promo_image_margin_bottom != -1.0 %}
+    margin-bottom: {{ section.settings.promo_image_margin_bottom }}px;
+  {% endif %}
+  
+  {% if section.settings.promo_image_margin_left != -1.0 %}
+    margin-left: {{ section.settings.promo_image_margin_left }}px;
+  {% endif %}
+  
+  {% if section.settings.promo_image_margin_right != -1.0 %}
+    margin-right: {{ section.settings.promo_image_margin_right }}px;
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .promo_image_section_class {
+    {% if section.settings.promo_image_aspect_ratio_desktop != "auto" %}
+      aspect-ratio: {{ section.settings.promo_image_aspect_ratio_desktop }};
+    {% endif %}
+    
+    {% if section.settings.promo_image_object_fit_desktop != "NA" %}
+      object-fit: {{ section.settings.promo_image_object_fit_desktop }};
+    {% endif %}
+  }
+}

@@ -1,0 +1,106 @@
+<style>
+
+  /* Spinner and overlay */
+  .cta_button_product_button{{ block.id }}_block_class_custom {
+    position: relative;
+    overflow: hidden; /* ensures spinner stays inside */
+  }
+  
+  /* Hide button content on loading */
+  .cta_button_product_button{{ block.id }}_block_class_custom.loading > * {
+    opacity: 0;
+    visibility: hidden !important;
+    pointer-events: none;
+  }
+  
+  /* Spinner layer */
+  .cta_button_product_button{{ block.id }}_block_class_custom:after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    margin-top: -13px;
+    margin-left: -13px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.6);
+    border-top-color: rgba(0, 0, 0, 0.4);
+    animation: spin 1s linear infinite;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease-in-out;
+    z-index: 1;
+    background: transparent;
+  }
+  
+  /* Optional: subtle overlay */
+  .cta_button_product_button{{ block.id }}_block_class_custom:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: inherit;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+    z-index: 0;
+  }
+  
+  .cta_button_product_button{{ block.id }}_block_class_custom.loading:after,
+  .cta_button_product_button{{ block.id }}_block_class_custom.loading:before {
+    opacity: 1;
+  }
+  
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @media (max-width: 769px) {
+    .cta_button_product_button{{ block.id }}_block_class_custom.loading:after {
+        width: 18px;
+        height: 18px;
+    }
+  }
+</style>
+<product-custom-submit-interceptor
+  section_id="shopify-section-{{ section.id }}"
+  product_group="dose_liver_product_group"
+  style="display: contents"
+>
+<product-custom-add-to-cart-button-selector
+  section_id="shopify-section-{{ section.id }}" 
+  product_group="dose_liver_product_group"
+  style="display: contents"
+>
+
+<div class="main_pdp_buy_from" {{ block.shopify_attributes }}>
+  <form method="post" action="/cart/add">
+    <!-- The value of variant / product will be updated with javascript -->
+    <input type="hidden" name="id" id="product-variant-id" value="">
+    <input type="hidden" name="selling_plan" value="">
+    <button
+      data-submit-click
+      class="cta_button_product_button{{ block.id }}_block_class cta_button_product_button{{ block.id }}_block_class_custom"
+      type="submit"
+      name="add"
+      aria-label="Add to cart"
+      {% if product.selected_or_first_available_variant.available == false %}
+        disabled
+      {% endif %}
+      data-wwai-btn
+      data-wwai-btn-{{ block.id }}-{{ forloop.id }}
+      style="{% if product.selected_or_first_available_variant.available == false %}opacity: 0.5;{% endif %}"
+    >
+      <span class="add-to-cart-text" {% unless product.selected_or_first_available_variant.available %}style="display: none;"{% endunless %} data-wwai-add-to-cart-text>
+        {{ block.settings.cta_button_text_content }}
+      </span>
+      <span class="sold-out-text" {% if product.selected_or_first_available_variant.available %}style="display: none;"{% endif %} data-wwai-sold-out-text>
+        Sold Out
+      </span>
+    </button>
+  </form>
+</div>
+</product-custom-add-to-cart-button-selector>
+</product-custom-submit-interceptor>

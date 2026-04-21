@@ -1,0 +1,162 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+{% style %}
+  {% render 'repo_core_icon_test_css', section: section %}
+{% endstyle %}
+
+
+
+<div class="wwai-isolated-section">
+<section class="section-{{ section.id }}">
+{%- render 'main_icon',
+   icon: src,
+   class: 'icon_section_class'
+-%}
+
+{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when 'icon' -%}
+      <div class="icon-{{ block.id }}" {{ block.shopify_attributes }}>
+        {%- render 'main_icon',
+           icon: src,
+           class: 'icon_block_icon_block_class',
+        -%}
+      </div>
+  {%- endcase -%}
+{%- endfor -%}
+</section>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" defer></script>
+{% schema %}
+{
+    "name": "core_icon",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Icon"
+        },
+        {
+            "type": "header",
+            "content": "Icon Styles (Icon)"
+        },
+        {
+            "id": "icon_fill",
+            "type": "color",
+            "label": "Fill",
+            "default": "transparent"
+        },
+        {
+            "id": "icon_stroke",
+            "type": "color",
+            "label": "Stroke",
+            "default": "transparent"
+        },
+        {
+            "id": "icon_width_mobile",
+            "type": "range",
+            "label": "Width (Mobile)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 100.0,
+            "step": 1.0
+        },
+        {
+            "id": "icon_width_desktop",
+            "type": "range",
+            "label": "Width (Desktop)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 100.0,
+            "step": 1.0
+        },
+        {
+            "id": "icon_height_mobile",
+            "type": "range",
+            "label": "Height (Mobile)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 100.0,
+            "step": 1.0
+        },
+        {
+            "id": "icon_height_desktop",
+            "type": "range",
+            "label": "Height (Desktop)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 100.0,
+            "step": 1.0
+        }
+    ],
+    "blocks": [
+        {
+            "type": "icon",
+            "name": "Icon",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Icon Block"
+                },
+                {
+                    "type": "header",
+                    "content": "Icon Styles (Icon Block)"
+                },
+                {
+                    "id": "icon_block_fill",
+                    "type": "color",
+                    "label": "Fill",
+                    "default": "transparent"
+                },
+                {
+                    "id": "icon_block_stroke",
+                    "type": "color",
+                    "label": "Stroke",
+                    "default": "transparent"
+                },
+                {
+                    "id": "icon_block_width_mobile",
+                    "type": "range",
+                    "label": "Width (Mobile)",
+                    "default": 24.0,
+                    "min": 5.0,
+                    "max": 100.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "icon_block_width_desktop",
+                    "type": "range",
+                    "label": "Width (Desktop)",
+                    "default": 24.0,
+                    "min": 5.0,
+                    "max": 100.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "icon_block_height_mobile",
+                    "type": "range",
+                    "label": "Height (Mobile)",
+                    "default": 24.0,
+                    "min": 5.0,
+                    "max": 100.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "icon_block_height_desktop",
+                    "type": "range",
+                    "label": "Height (Desktop)",
+                    "default": 24.0,
+                    "min": 5.0,
+                    "max": 100.0,
+                    "step": 1.0
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "core_icon"
+        }
+    ]
+}
+{% endschema %}

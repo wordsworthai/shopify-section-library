@@ -1,0 +1,215 @@
+.section-{{ section.id }} .outer_container_section_class {
+  background: {{ section.settings.outer_container_background_color }};
+  
+  {% if section.settings.outer_container_max_width_mobile != "NA" %}
+    max-width: {{ section.settings.outer_container_max_width_mobile }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .outer_container_section_class {
+    {% if section.settings.outer_container_max_width_desktop != "NA" %}
+      max-width: {{ section.settings.outer_container_max_width_desktop }};
+    {% endif %}
+  }
+}
+{%- assign font_variable = section.settings.section_heading_font_family_font_weight | split: '|' | first -%}
+{%- render 'main_local-font', font_name: font_variable -%}
+.section-{{ section.id }} .section_heading_section_class {
+  text-align: {{ section.settings.section_heading_text_align_mobile }};
+}
+.section-{{ section.id }} .section_heading_section_class,
+.section-{{ section.id }} .section_heading_section_class > * {
+  font-family: {{ section.settings.section_heading_font_family_font_weight | split: '|' | first }};
+  font-weight: {{ section.settings.section_heading_font_family_font_weight | split: '|' | last }};
+  font-size: {{ section.settings.section_heading_font_size_mobile }}px;
+  color: {{ section.settings.section_heading_color }};
+  line-height: {{ section.settings.section_heading_line_height }};
+  
+  {% if section.settings.section_heading_text_transform != "none" %}
+    text-transform: {{ section.settings.section_heading_text_transform }};
+  {% endif %}
+  
+  {% if section.settings.section_heading_font_style != "none" %}
+    font-style: {{ section.settings.section_heading_font_style }};
+  {% endif %}
+  
+  {% if section.settings.section_heading_letter_spacing != "none" %}
+    letter-spacing: {{ section.settings.section_heading_letter_spacing }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .section_heading_section_class {
+    text-align: {{ section.settings.section_heading_text_align_desktop }};
+  }
+  .section-{{ section.id }} .section_heading_section_class,
+  .section-{{ section.id }} .section_heading_section_class > *  {
+    font-size: {{ section.settings.section_heading_font_size_desktop }}px;
+  }
+}
+.section-{{ section.id }} .service_card_container_section_class {
+  {% if section.settings.service_card_container_border_width != -1.0 %}
+    border-width: {{ section.settings.service_card_container_border_width }}px;
+  {% endif %}
+  
+  {% if section.settings.service_card_container_border_style != "none" %}
+    border-style: {{ section.settings.service_card_container_border_style }};
+  {% endif %}
+  
+  {% if section.settings.service_card_container_border_color != "transparent" %}
+    border-color: {{ section.settings.service_card_container_border_color }};
+  {% endif %}
+  
+  {% if section.settings.service_card_container_border_radius != -1.0 %}
+    border-radius: {{ section.settings.service_card_container_border_radius }}px;
+  {% endif %}
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'service_card' %}
+    .section-{{ section.id }} .service_card-{{ block.id }} .service_card_container_service_card_block_class {
+      background: {{ block.settings.service_card_container_background_color }};
+    }
+  {% endif %}
+{% endfor %}
+.section-{{ section.id }} .service_image_section_class {
+  {% if section.settings.service_image_border_radius != 0.0 %}
+    border-radius: {{ section.settings.service_image_border_radius }}px;
+  {% endif %}
+  
+  {% if section.settings.service_image_border_width != -1.0 %}
+    border-width: {{ section.settings.service_image_border_width }}px;
+  {% endif %}
+  
+  {% if section.settings.service_image_border_style != "none" %}
+    border-style: {{ section.settings.service_image_border_style }};
+  {% endif %}
+  
+  {% if section.settings.service_image_margin_top != -1.0 %}
+    margin-top: {{ section.settings.service_image_margin_top }}px;
+  {% endif %}
+  
+  {% if section.settings.service_image_margin_bottom != -1.0 %}
+    margin-bottom: {{ section.settings.service_image_margin_bottom }}px;
+  {% endif %}
+  
+  {% if section.settings.service_image_margin_left != -1.0 %}
+    margin-left: {{ section.settings.service_image_margin_left }}px;
+  {% endif %}
+  
+  {% if section.settings.service_image_margin_right != -1.0 %}
+    margin-right: {{ section.settings.service_image_margin_right }}px;
+  {% endif %}
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'service_card' %}
+    .section-{{ section.id }} .service_card-{{ block.id }} .service_image_service_card_block_class {
+      {% if block.settings.service_image_aspect_ratio_mobile != "auto" %}
+        aspect-ratio: {{ block.settings.service_image_aspect_ratio_mobile }};
+      {% endif %}
+      
+      {% if block.settings.service_image_object_fit_mobile != "NA" %}
+        object-fit: {{ block.settings.service_image_object_fit_mobile }};
+      {% endif %}
+      
+      {% if block.settings.service_image_border_color != "transparent" %}
+        border-color: {{ block.settings.service_image_border_color }};
+      {% endif %}
+    }
+    @media (min-width: 769px) {
+      .section-{{ section.id }} .service_card-{{ block.id }} .service_image_service_card_block_class {
+        {% if block.settings.service_image_aspect_ratio_desktop != "auto" %}
+          aspect-ratio: {{ block.settings.service_image_aspect_ratio_desktop }};
+        {% endif %}
+        
+        {% if block.settings.service_image_object_fit_desktop != "NA" %}
+          object-fit: {{ block.settings.service_image_object_fit_desktop }};
+        {% endif %}
+      }
+    }
+  {% endif %}
+{% endfor %}
+{%- assign font_variable = section.settings.service_title_font_family_font_weight | split: '|' | first -%}
+{%- render 'main_local-font', font_name: font_variable -%}
+.section-{{ section.id }} .service_title_section_class {
+  text-align: {{ section.settings.service_title_text_align_mobile }};
+}
+.section-{{ section.id }} .service_title_section_class,
+.section-{{ section.id }} .service_title_section_class > * {
+  font-family: {{ section.settings.service_title_font_family_font_weight | split: '|' | first }};
+  font-weight: {{ section.settings.service_title_font_family_font_weight | split: '|' | last }};
+  font-size: {{ section.settings.service_title_font_size_mobile }}px;
+  line-height: {{ section.settings.service_title_line_height }};
+  
+  {% if section.settings.service_title_text_transform != "none" %}
+    text-transform: {{ section.settings.service_title_text_transform }};
+  {% endif %}
+  
+  {% if section.settings.service_title_font_style != "none" %}
+    font-style: {{ section.settings.service_title_font_style }};
+  {% endif %}
+  
+  {% if section.settings.service_title_letter_spacing != "none" %}
+    letter-spacing: {{ section.settings.service_title_letter_spacing }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .service_title_section_class {
+    text-align: {{ section.settings.service_title_text_align_desktop }};
+  }
+  .section-{{ section.id }} .service_title_section_class,
+  .section-{{ section.id }} .service_title_section_class > *  {
+    font-size: {{ section.settings.service_title_font_size_desktop }}px;
+  }
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'service_card' %}
+    .section-{{ section.id }} .service_card-{{ block.id }} .service_title_service_card_block_class,
+    .section-{{ section.id }} .service_card-{{ block.id }} .service_title_service_card_block_class > * {
+      color: {{ block.settings.service_title_color }};
+    }
+  {% endif %}
+{% endfor %}
+{%- assign font_variable = section.settings.service_description_font_family_font_weight | split: '|' | first -%}
+{%- render 'main_local-font', font_name: font_variable -%}
+.section-{{ section.id }} .service_description_section_class {
+  text-align: {{ section.settings.service_description_text_align_mobile }};
+}
+.section-{{ section.id }} .service_description_section_class,
+.section-{{ section.id }} .service_description_section_class > * {
+  font-family: {{ section.settings.service_description_font_family_font_weight | split: '|' | first }};
+  font-weight: {{ section.settings.service_description_font_family_font_weight | split: '|' | last }};
+  font-size: {{ section.settings.service_description_font_size_mobile }}px;
+  line-height: {{ section.settings.service_description_line_height }};
+  
+  {% if section.settings.service_description_text_transform != "none" %}
+    text-transform: {{ section.settings.service_description_text_transform }};
+  {% endif %}
+  
+  {% if section.settings.service_description_font_style != "none" %}
+    font-style: {{ section.settings.service_description_font_style }};
+  {% endif %}
+  
+  {% if section.settings.service_description_letter_spacing != "none" %}
+    letter-spacing: {{ section.settings.service_description_letter_spacing }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .service_description_section_class {
+    text-align: {{ section.settings.service_description_text_align_desktop }};
+  }
+  .section-{{ section.id }} .service_description_section_class,
+  .section-{{ section.id }} .service_description_section_class > *  {
+    font-size: {{ section.settings.service_description_font_size_desktop }}px;
+  }
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'service_card' %}
+    .section-{{ section.id }} .service_card-{{ block.id }} .service_description_service_card_block_class,
+    .section-{{ section.id }} .service_card-{{ block.id }} .service_description_service_card_block_class > * {
+      color: {{ block.settings.service_description_color }};
+    }
+  {% endif %}
+{% endfor %}

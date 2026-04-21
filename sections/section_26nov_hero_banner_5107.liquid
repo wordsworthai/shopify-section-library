@@ -1,0 +1,4288 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'section_26nov_hero_banner_5107_css', section: section %}
+{% endstyle %}
+{{ 'wwai-video-player.css' | asset_url | stylesheet_tag }}
+
+{% style %}
+  .section-{{ section.id }} picture {
+      display: block;
+      height: 100%;
+      width: 100%;
+  }
+
+  .section-{{ section.id }} .form_container_section_class {
+      box-shadow: 0 2px 20px 0 rgba(0, 0, 0, 0.10);
+  }
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+  <section class="section-{{ section.id }}">
+      <div class="outer_container_section_class {% if section.settings.outer_container_full_width_layout %} wwai-w-full{% else %} wwai-page-width{% endif %} wwai-mx-auto">
+          <div class="relative p-[24px] md:py-[70px] md:px-[120px] flex items-center justify-center">
+              <div class="relative z-[1] form_container_section_class p-[16px] md:p-[24px] w-full md:max-w-[600px]"
+                  data-wwai-element-id="form_container"
+                  data-wwai-block-type="wwai_base_settings"
+                  data-wwai-block-index="-1"
+              >
+                  <div class="w-full mb-[24px]">
+                      {%- render 'main_text',
+                          text: section.settings.section_heading_text_content,
+                          text_class: 'section_heading_section_class',
+                          heading_level: section.settings.section_heading_heading_level,
+                          element_id: 'section_heading',
+                          block_type: 'wwai_base_settings',
+                          block_index: -1
+                      -%}
+                  </div>
+
+                  {% assign form_id = 'service_form' | append: '-' | append: section.id %}
+                  <contact-card-form class="service_form_section_class"
+                      data-wwai-element-id="service_form"
+                      data-wwai-block-type="wwai_base_settings"
+                      data-wwai-block-index="-1"
+                  >
+                      <form
+                          id="{{ form_id }}"
+                          novalidate
+                          data-wwai-form-type="{{ section.settings.service_form_type }}"
+                          class="grid grid-cols-6 gap-[16px]"
+                      >
+                          {%- for block in section.blocks -%}
+                              {%- case block.type -%}
+                                {%- when 'form_first_name' -%}
+                                    <div class="form_first_name-{{ block.id }} col-span-3" {{ block.shopify_attributes }}>
+                                    {%- render 'main_text_input',
+                                        type: block.settings.first_name_type,
+                                        name: block.settings.first_name_name,
+                                        class: 'first_name_form_first_name_block_class',
+                                        layout_span: block.settings.first_name_layout_span,
+                                        rows: block.settings.first_name_num_rows,
+                                        placeholder: block.settings.first_name_placeholder,
+                                        required: block.settings.first_name_is_required,
+                                        minlength: block.settings.first_name_minlength,
+                                        aria_label: block.settings.first_name_aria_label,
+                                        element_id: 'first_name',
+                                        block_type: 'form_first_name',
+                                        block_index: forloop.index0
+                                    -%}
+                                    </div>
+                                {%- when 'form_last_name' -%}
+                                    <div class="form_last_name-{{ block.id }} col-span-3" {{ block.shopify_attributes }}>
+                                    {%- render 'main_text_input',
+                                        type: block.settings.last_name_type,
+                                        name: block.settings.last_name_name,
+                                        class: 'last_name_form_last_name_block_class',
+                                        layout_span: block.settings.last_name_layout_span,
+                                        rows: block.settings.last_name_num_rows,
+                                        placeholder: block.settings.last_name_placeholder,
+                                        required: block.settings.last_name_is_required,
+                                        minlength: block.settings.last_name_minlength,
+                                        aria_label: block.settings.last_name_aria_label,
+                                        element_id: 'last_name',
+                                        block_type: 'form_last_name',
+                                        block_index: forloop.index0
+                                    -%}
+                                    </div>
+                                {%- when 'form_email' -%}
+                                  <div class="form_email-{{ block.id }} col-span-3" {{ block.shopify_attributes }}>
+                                    {%- render 'main_text_input',
+                                        type: block.settings.email_type,
+                                        name: block.settings.email_name,
+                                        class: 'email_form_email_block_class',
+                                        layout_span: block.settings.email_layout_span,
+                                        rows: block.settings.email_num_rows,
+                                        placeholder: block.settings.email_placeholder,
+                                        required: block.settings.email_is_required,
+                                        minlength: block.settings.email_minlength,
+                                        aria_label: block.settings.email_aria_label,
+                                        element_id: 'email',
+                                        block_type: 'form_email',
+                                        block_index: forloop.index0
+                                    -%}
+                                  </div>
+                                {%- when 'form_phone' -%}
+                                  <div class="form_phone-{{ block.id }} col-span-3" {{ block.shopify_attributes }}>
+                                    {%- render 'main_text_input',
+                                        type: block.settings.phone_number_type,
+                                        name: block.settings.phone_number_name,
+                                        class: 'phone_number_form_phone_block_class',
+                                        layout_span: block.settings.phone_number_layout_span,
+                                        rows: block.settings.phone_number_num_rows,
+                                        placeholder: block.settings.phone_number_placeholder,
+                                        required: block.settings.phone_number_is_required,
+                                        minlength: block.settings.phone_number_minlength,
+                                        aria_label: block.settings.phone_number_aria_label,
+                                        element_id: 'phone_number',
+                                        block_type: 'form_phone',
+                                        block_index: forloop.index0
+                                    -%}
+                                  </div>
+                                {%- when 'form_address' -%}
+                                  <div class="form_address-{{ block.id }} col-span-6" {{ block.shopify_attributes }}>
+                                    {%- render 'main_text_input',
+                                        type: block.settings.address_type,
+                                        name: block.settings.address_name,
+                                        class: 'address_form_address_block_class',
+                                        layout_span: block.settings.address_layout_span,
+                                        rows: block.settings.address_num_rows,
+                                        placeholder: block.settings.address_placeholder,
+                                        required: block.settings.address_is_required,
+                                        minlength: block.settings.address_minlength,
+                                        aria_label: block.settings.address_aria_label,
+                                        element_id: 'address',
+                                        block_type: 'form_address',
+                                        block_index: forloop.index0
+                                    -%}
+                                  </div>
+                                {%- when 'form_city' -%}
+                                  <div class="form_city-{{ block.id }} col-span-2" {{ block.shopify_attributes }}>
+                                    {%- render 'main_text_input',
+                                        type: block.settings.city_type,
+                                        name: block.settings.city_name,
+                                        class: 'city_form_city_block_class',
+                                        layout_span: block.settings.city_layout_span,
+                                        rows: block.settings.city_num_rows,
+                                        placeholder: block.settings.city_placeholder,
+                                        required: block.settings.city_is_required,
+                                        minlength: block.settings.city_minlength,
+                                        aria_label: block.settings.city_aria_label,
+                                        element_id: 'city',
+                                        block_type: 'form_city',
+                                        block_index: forloop.index0
+                                    -%}
+                                  </div>
+                                {%- when 'form_zip' -%}
+                                  <div class="form_zip-{{ block.id }} col-span-2" {{ block.shopify_attributes }}>
+                                    {%- render 'main_text_input',
+                                        type: block.settings.zip_code_type,
+                                        name: block.settings.zip_code_name,
+                                        class: 'zip_code_form_zip_block_class',
+                                        layout_span: block.settings.zip_code_layout_span,
+                                        rows: block.settings.zip_code_num_rows,
+                                        placeholder: block.settings.zip_code_placeholder,
+                                        required: block.settings.zip_code_is_required,
+                                        minlength: block.settings.zip_code_minlength,
+                                        aria_label: block.settings.zip_code_aria_label,
+                                        element_id: 'zip_code',
+                                        block_type: 'form_zip',
+                                        block_index: forloop.index0
+                                    -%}
+                                  </div>
+                                {%- when 'form_state' -%}
+                                  <div class="form_state-{{ block.id }} col-span-2" {{ block.shopify_attributes }}>
+                                    {%- render 'main_text_input',
+                                        type: block.settings.state_type,
+                                        name: block.settings.state_name,
+                                        class: 'state_form_state_block_class',
+                                        layout_span: block.settings.state_layout_span,
+                                        rows: block.settings.state_num_rows,
+                                        placeholder: block.settings.state_placeholder,
+                                        required: block.settings.state_is_required,
+                                        minlength: block.settings.state_minlength,
+                                        aria_label: block.settings.state_aria_label,
+                                        element_id: 'state',
+                                        block_type: 'form_state',
+                                        block_index: forloop.index0
+                                    -%}
+                                  </div>
+                                {%- when 'form_message' -%}
+                                    <div class="form_message-{{ block.id }} col-span-6" {{ block.shopify_attributes }}>
+                                    {%- render 'main_text_input',
+                                        type: block.settings.contact_message_type,
+                                        name: block.settings.contact_message_name,
+                                        class: 'contact_message_form_message_block_class',
+                                        layout_span: block.settings.contact_message_layout_span,
+                                        rows: block.settings.contact_message_num_rows,
+                                        placeholder: block.settings.contact_message_placeholder,
+                                        required: block.settings.contact_message_is_required,
+                                        minlength: block.settings.contact_message_minlength,
+                                        aria_label: block.settings.contact_message_aria_label,
+                                        element_id: 'contact_message',
+                                        block_type: 'form_message',
+                                        block_index: forloop.index0
+                                    -%}
+                                    </div>
+                                {%- when 'form_type' -%}
+                                    <div class="form_type-{{ block.id }} col-span-6" {{ block.shopify_attributes }}>
+                                    {%- render 'main_select',
+                                        name: block.settings.service_type_name,
+                                        class: 'service_type_form_type_block_class',
+                                        layout_span: block.settings.service_type_layout_span,
+                                        required: block.settings.service_type_is_required,
+                                        color: block.settings.service_type_color,
+                                        placeholder_label: block.settings.service_type_placeholder,
+                                        placeholder_selected: true,
+                                        options_string: block.settings.service_type_options,
+                                        aria_label: block.settings.service_type_aria_label,
+                                        element_id: 'service_type',
+                                        block_type: 'form_type',
+                                        block_index: forloop.index0
+                                    -%}
+                                    </div>
+                                {%- when 'form_button' -%}
+                                    <div class="form_button-{{ block.id }}  col-span-6" {{ block.shopify_attributes }}>
+                                        {% assign class_var = 'submit_button_form_button_block_class text-center' %}
+                                        {%- render 'main_button',
+                                            text: block.settings.submit_button_text_content,
+                                            link: block.settings.submit_button_href,
+                                            class: class_var,
+                                            aria_label: block.settings.submit_button_aria_label,
+                                            element_id: 'submit_button',
+                                            block_type: 'form_button',
+                                            block_index: forloop.index0
+                                        -%}
+                                    </div>
+                              {%- endcase -%}
+                          {%- endfor -%}
+                      </form>
+                </contact-card-form>
+              </div>
+
+              <div class="absolute inset-0 z-[0]">
+                  {% case section.settings.show_image_or_video %}
+                      {% when 'image' %}
+                          {% assign class_var = 'main_image_section_class !h-full !w-full !object-cover' %}
+                          {%- render 'main_image',
+                              desktop_src: section.settings.main_image_src_desktop,
+                              mobile_src: section.settings.main_image_src_mobile,
+                              class: class_var,
+                              alt: section.settings.main_image_alt,
+                              loading: section.settings.main_image_lazy_loading,
+                              fetchpriority: section.settings.main_image_fetch_priority,
+                              desktopSize: '50vw',
+                              mobileSize: '50vw',
+                              decoding: 'async',
+                              element_id: 'main_image',
+                              block_type: 'wwai_base_settings',
+                              block_index: -1
+                          -%}
+                      {% when 'video' %}
+                          {% assign id_var = 'dummy_video' | append: '-' | append: section.id %}
+                          {% assign class_var = 'dummy_video_section_class !h-full !w-full !object-cover' %}
+                          {%- render 'main_video',
+                              video: section.settings.dummy_video_src_desktop,
+                              mobile_video: section.settings.dummy_video_src_mobile,
+                              poster: section.settings.dummy_video_poster_desktop,
+                              mobile_poster: section.settings.dummy_video_poster_mobile,
+                              click: section.settings.dummy_video_default_click,
+                              autoplay: section.settings.dummy_video_autoplay,
+                              loop: section.settings.dummy_video_default_loop,
+                              mute: section.settings.dummy_video_default_mute,
+                              controls: section.settings.dummy_video_show_controls,
+                              vid_class: class_var,
+                              aria_label: section.settings.dummy_video_aria_label,
+                              preload: 'metadata',
+                              id: id_var,
+                              element_id: 'dummy_video',
+                              block_type: 'wwai_base_settings',
+                              block_index: -1
+                          -%}
+                  {% endcase %}
+              </div>
+          </div>
+      </div>
+  </section>
+</div>
+
+<script src="{{ 'wwai-video-player.js' | asset_url }}" defer></script>
+<script src="{{ 'contact-card-form.js' | asset_url }}" defer></script>
+
+{% schema %}
+  {
+    "name": "Banner Hero Banner",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Outer Container"
+      },
+      {
+        "type": "header",
+        "content": "Outer Container Styles (Outer Container)"
+      },
+      {
+        "id": "outer_container_background_color",
+        "type": "color_background",
+        "label": "Background Color",
+        "default": "transparent"
+      },
+      {
+        "id": "outer_container_max_width_mobile",
+        "type": "text",
+        "label": "Max Width (Mobile)",
+        "default": "NA"
+      },
+      {
+        "id": "outer_container_max_width_desktop",
+        "type": "text",
+        "label": "Max Width (Desktop)",
+        "default": "NA"
+      },
+      {
+        "id": "outer_container_full_width_layout",
+        "type": "checkbox",
+        "label": "Full Width Layout",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Show Image Or Video"
+      },
+      {
+        "type": "select",
+        "id": "show_image_or_video",
+        "label": "show_hide_elements",
+        "options": [
+          {
+            "value": "image",
+            "label": "Image"
+          },
+          {
+            "value": "video",
+            "label": "Video"
+          }
+        ],
+        "default": "image"
+      },
+      {
+        "type": "header",
+        "content": "Main Image"
+      },
+      {
+        "type": "header",
+        "content": "Image Content (Main Image)"
+      },
+      {
+        "id": "main_image_src_mobile",
+        "type": "image_picker",
+        "label": "Src (Mobile)"
+      },
+      {
+        "id": "main_image_src_desktop",
+        "type": "image_picker",
+        "label": "Src (Desktop)"
+      },
+      {
+        "id": "main_image_lazy_loading",
+        "type": "select",
+        "label": "Lazy Loading",
+        "default": "lazy",
+        "options": [
+          {
+            "value": "lazy",
+            "label": "Lazy"
+          },
+          {
+            "value": "eager",
+            "label": "Eager"
+          }
+        ]
+      },
+      {
+        "id": "main_image_fetch_priority",
+        "type": "select",
+        "label": "Fetch Priority",
+        "default": "auto",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "high",
+            "label": "High"
+          },
+          {
+            "value": "low",
+            "label": "Low"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "Image Size (Main Image)"
+      },
+      {
+        "id": "main_image_aspect_ratio_mobile",
+        "type": "text",
+        "label": "Aspect Ratio (Mobile)",
+        "default": "auto"
+      },
+      {
+        "id": "main_image_aspect_ratio_desktop",
+        "type": "text",
+        "label": "Aspect Ratio (Desktop)",
+        "default": "auto"
+      },
+      {
+        "id": "main_image_object_fit_mobile",
+        "type": "select",
+        "label": "Object Fit (Mobile)",
+        "default": "NA",
+        "options": [
+          {
+            "value": "cover",
+            "label": "Cover"
+          },
+          {
+            "value": "contain",
+            "label": "Contain"
+          },
+          {
+            "value": "NA",
+            "label": "Na"
+          }
+        ]
+      },
+      {
+        "id": "main_image_object_fit_desktop",
+        "type": "select",
+        "label": "Object Fit (Desktop)",
+        "default": "NA",
+        "options": [
+          {
+            "value": "cover",
+            "label": "Cover"
+          },
+          {
+            "value": "contain",
+            "label": "Contain"
+          },
+          {
+            "value": "NA",
+            "label": "Na"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "Image Styles (Main Image)"
+      },
+      {
+        "id": "main_image_border_color",
+        "type": "color",
+        "label": "Border Color",
+        "default": "transparent"
+      },
+      {
+        "id": "main_image_border_radius",
+        "type": "range",
+        "label": "Border Radius",
+        "default": 0,
+        "min": -1,
+        "max": 99,
+        "step": 1
+      },
+      {
+        "id": "main_image_border_width",
+        "type": "range",
+        "label": "Border Width",
+        "default": -1,
+        "min": -1,
+        "max": 10,
+        "step": 1
+      },
+      {
+        "id": "main_image_border_style",
+        "type": "select",
+        "label": "Border Style",
+        "default": "none",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "solid",
+            "label": "Solid"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "Padding And Margin (Main Image)"
+      },
+      {
+        "id": "main_image_margin_top",
+        "type": "range",
+        "label": "Margin Top",
+        "default": -1,
+        "min": -1,
+        "max": 98,
+        "step": 1
+      },
+      {
+        "id": "main_image_margin_bottom",
+        "type": "range",
+        "label": "Margin Bottom",
+        "default": -1,
+        "min": -1,
+        "max": 98,
+        "step": 1
+      },
+      {
+        "id": "main_image_margin_left",
+        "type": "range",
+        "label": "Margin Left",
+        "default": -1,
+        "min": -1,
+        "max": 98,
+        "step": 1
+      },
+      {
+        "id": "main_image_margin_right",
+        "type": "range",
+        "label": "Margin Right",
+        "default": -1,
+        "min": -1,
+        "max": 98,
+        "step": 1
+      },
+      {
+        "type": "header",
+        "content": "Ada (Main Image)"
+      },
+      {
+        "id": "main_image_alt",
+        "type": "text",
+        "label": "Alt",
+        "default": "brand image"
+      },
+      {
+        "type": "header",
+        "content": "Dummy Video"
+      },
+      {
+        "type": "header",
+        "content": "Video Content (Dummy Video)"
+      },
+      {
+        "id": "dummy_video_src_desktop",
+        "type": "video",
+        "label": "Src Desktop"
+      },
+      {
+        "id": "dummy_video_src_mobile",
+        "type": "video",
+        "label": "Src Mobile"
+      },
+      {
+        "id": "dummy_video_poster_desktop",
+        "type": "image_picker",
+        "label": "Poster Desktop"
+      },
+      {
+        "id": "dummy_video_poster_mobile",
+        "type": "image_picker",
+        "label": "Poster Mobile"
+      },
+      {
+        "type": "header",
+        "content": "Video Size (Dummy Video)"
+      },
+      {
+        "id": "dummy_video_aspect_ratio_mobile",
+        "type": "text",
+        "label": "Aspect Ratio (Mobile)",
+        "default": "auto"
+      },
+      {
+        "id": "dummy_video_aspect_ratio_desktop",
+        "type": "text",
+        "label": "Aspect Ratio (Desktop)",
+        "default": "auto"
+      },
+      {
+        "type": "header",
+        "content": "Video Controls (Dummy Video)"
+      },
+      {
+        "id": "dummy_video_autoplay",
+        "type": "checkbox",
+        "label": "Autoplay",
+        "default": true
+      },
+      {
+        "id": "dummy_video_show_controls",
+        "type": "checkbox",
+        "label": "Show Controls",
+        "default": true
+      },
+      {
+        "id": "dummy_video_default_mute",
+        "type": "checkbox",
+        "label": "Default Mute",
+        "default": true
+      },
+      {
+        "id": "dummy_video_default_loop",
+        "type": "checkbox",
+        "label": "Default Loop",
+        "default": true
+      },
+      {
+        "id": "dummy_video_default_click",
+        "type": "checkbox",
+        "label": "Default Click",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Video Styles (Dummy Video)"
+      },
+      {
+        "id": "dummy_video_border_style",
+        "type": "select",
+        "label": "Border Style",
+        "default": "none",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "solid",
+            "label": "Solid"
+          }
+        ]
+      },
+      {
+        "id": "dummy_video_border_color",
+        "type": "color",
+        "label": "Border Color",
+        "default": "transparent"
+      },
+      {
+        "id": "dummy_video_border_radius",
+        "type": "range",
+        "label": "Border Radius",
+        "default": 0,
+        "min": -1,
+        "max": 99,
+        "step": 1
+      },
+      {
+        "id": "dummy_video_border_width",
+        "type": "range",
+        "label": "Border Width",
+        "default": -1,
+        "min": -1,
+        "max": 10,
+        "step": 1
+      },
+      {
+        "type": "header",
+        "content": "Padding And Margin (Dummy Video)"
+      },
+      {
+        "id": "dummy_video_margin_top",
+        "type": "range",
+        "label": "Margin Top",
+        "default": -1,
+        "min": -1,
+        "max": 98,
+        "step": 1
+      },
+      {
+        "id": "dummy_video_margin_bottom",
+        "type": "range",
+        "label": "Margin Bottom",
+        "default": -1,
+        "min": -1,
+        "max": 98,
+        "step": 1
+      },
+      {
+        "id": "dummy_video_margin_left",
+        "type": "range",
+        "label": "Margin Left",
+        "default": -1,
+        "min": -1,
+        "max": 98,
+        "step": 1
+      },
+      {
+        "id": "dummy_video_margin_right",
+        "type": "range",
+        "label": "Margin Right",
+        "default": -1,
+        "min": -1,
+        "max": 98,
+        "step": 1
+      },
+      {
+        "type": "header",
+        "content": "Ada (Dummy Video)"
+      },
+      {
+        "id": "dummy_video_aria_label",
+        "type": "text",
+        "label": "Aria Label",
+        "default": "video"
+      },
+      {
+        "type": "header",
+        "content": "Section Heading"
+      },
+      {
+        "type": "header",
+        "content": "Text Content (Section Heading)"
+      },
+      {
+        "id": "section_heading_text_content",
+        "type": "richtext",
+        "label": "Text Content",
+        "default": "<p></p>"
+      },
+      {
+        "type": "header",
+        "content": "Text Content Styles (Section Heading)"
+      },
+      {
+        "id": "section_heading_font_family_font_weight",
+        "type": "select",
+        "label": "Font Family|Font Weight",
+        "default": "Arial|400",
+        "options": [
+          {
+            "value": "Roboto|400",
+            "label": "Roboto 400"
+          },
+          {
+            "value": "Roboto|700",
+            "label": "Roboto 700"
+          },
+          {
+            "value": "Arial|400",
+            "label": "Arial 400"
+          },
+          {
+            "value": "Georgia|400",
+            "label": "Georgia 400"
+          },
+          {
+            "value": "Georgia|700",
+            "label": "Georgia 700"
+          }
+        ]
+      },
+      {
+        "id": "section_heading_font_size_mobile",
+        "type": "range",
+        "label": "Font Size (Mobile)",
+        "default": 16,
+        "min": 8,
+        "max": 80,
+        "step": 1
+      },
+      {
+        "id": "section_heading_font_size_desktop",
+        "type": "range",
+        "label": "Font Size (Desktop)",
+        "default": 16,
+        "min": 8,
+        "max": 80,
+        "step": 1
+      },
+      {
+        "type": "header",
+        "content": "Text Styles (Section Heading)"
+      },
+      {
+        "id": "section_heading_text_transform",
+        "type": "select",
+        "label": "Text Transform",
+        "default": "none",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "uppercase",
+            "label": "Uppercase"
+          },
+          {
+            "value": "lowercase",
+            "label": "Lowercase"
+          },
+          {
+            "value": "capitalize",
+            "label": "Capitalize"
+          }
+        ]
+      },
+      {
+        "id": "section_heading_color",
+        "type": "color",
+        "label": "Color",
+        "default": "#000000"
+      },
+      {
+        "id": "section_heading_font_style",
+        "type": "select",
+        "label": "Font Style",
+        "default": "none",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "normal",
+            "label": "Normal"
+          },
+          {
+            "value": "italic",
+            "label": "Italic"
+          },
+          {
+            "value": "oblique",
+            "label": "Oblique"
+          }
+        ]
+      },
+      {
+        "id": "section_heading_letter_spacing",
+        "type": "text",
+        "label": "Letter Spacing",
+        "default": "none"
+      },
+      {
+        "id": "section_heading_line_height",
+        "type": "text",
+        "label": "Line Height",
+        "default": "normal"
+      },
+      {
+        "id": "section_heading_text_align_mobile",
+        "type": "select",
+        "label": "Text Align (Mobile)",
+        "default": "left",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          },
+          {
+            "value": "justify",
+            "label": "Justify"
+          }
+        ]
+      },
+      {
+        "id": "section_heading_text_align_desktop",
+        "type": "select",
+        "label": "Text Align (Desktop)",
+        "default": "left",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          },
+          {
+            "value": "justify",
+            "label": "Justify"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "Ada (Section Heading)"
+      },
+      {
+        "id": "section_heading_heading_level",
+        "type": "select",
+        "label": "Heading Level",
+        "default": "div",
+        "options": [
+          {
+            "value": "div",
+            "label": "Div"
+          },
+          {
+            "value": "h1",
+            "label": "H1"
+          },
+          {
+            "value": "h2",
+            "label": "H2"
+          },
+          {
+            "value": "h3",
+            "label": "H3"
+          },
+          {
+            "value": "h4",
+            "label": "H4"
+          },
+          {
+            "value": "h5",
+            "label": "H5"
+          },
+          {
+            "value": "h6",
+            "label": "H6"
+          },
+          {
+            "value": "p",
+            "label": "P"
+          },
+          {
+            "value": "span",
+            "label": "Span"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "Form Container"
+      },
+      {
+        "type": "header",
+        "content": "Container Styles (Form Container)"
+      },
+      {
+        "id": "form_container_background_color",
+        "type": "color_background",
+        "label": "Background Color",
+        "default": "transparent"
+      },
+      {
+        "id": "form_container_border_width",
+        "type": "range",
+        "label": "Border Width",
+        "default": -1,
+        "min": -1,
+        "max": 20,
+        "step": 1
+      },
+      {
+        "id": "form_container_border_style",
+        "type": "select",
+        "label": "Border Style",
+        "default": "none",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "dashed",
+            "label": "Dashed"
+          },
+          {
+            "value": "dotted",
+            "label": "Dotted"
+          },
+          {
+            "value": "double",
+            "label": "Double"
+          }
+        ]
+      },
+      {
+        "id": "form_container_border_color",
+        "type": "color",
+        "label": "Border Color",
+        "default": "transparent"
+      },
+      {
+        "id": "form_container_border_radius",
+        "type": "range",
+        "label": "Border Radius",
+        "default": -1,
+        "min": -1,
+        "max": 99,
+        "step": 1
+      },
+      {
+        "type": "header",
+        "content": "Service Form"
+      },
+      {
+        "type": "header",
+        "content": "Form Semantics (Service Form)"
+      },
+      {
+        "id": "service_form_type",
+        "type": "select",
+        "label": "Type",
+        "default": "lead_capture",
+        "options": [
+          {
+            "value": "lead_capture",
+            "label": "Lead Capture"
+          },
+          {
+            "value": "contact_form",
+            "label": "Contact Form"
+          },
+          {
+            "value": "service_request",
+            "label": "Service Request"
+          }
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "type": "form_first_name",
+        "name": "Form First Name",
+        "settings": [
+          {
+            "type": "header",
+            "content": "First Name"
+          },
+          {
+            "type": "header",
+            "content": "Input Content (First Name)"
+          },
+          {
+            "id": "first_name_name",
+            "type": "text",
+            "label": "Name",
+            "default": "name"
+          },
+          {
+            "id": "first_name_placeholder",
+            "type": "text",
+            "label": "Placeholder",
+            "default": "Enter value"
+          },
+          {
+            "id": "first_name_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "Enter value"
+          },
+          {
+            "id": "first_name_is_required",
+            "type": "checkbox",
+            "label": "Is Required",
+            "default": true
+          },
+          {
+            "id": "first_name_type",
+            "type": "select",
+            "label": "Type",
+            "default": "text",
+            "options": [
+              {
+                "value": "text",
+                "label": "Text"
+              },
+              {
+                "value": "tel",
+                "label": "Tel"
+              },
+              {
+                "value": "email",
+                "label": "Email"
+              },
+              {
+                "value": "number",
+                "label": "Number"
+              },
+              {
+                "value": "password",
+                "label": "Password"
+              },
+              {
+                "value": "search",
+                "label": "Search"
+              },
+              {
+                "value": "url",
+                "label": "Url"
+              }
+            ]
+          },
+          {
+            "id": "first_name_minlength",
+            "type": "range",
+            "label": "Minlength",
+            "default": 0,
+            "min": 0,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "first_name_num_rows",
+            "type": "range",
+            "label": "Num Rows",
+            "default": 0,
+            "min": 0,
+            "max": 20,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Input Layout (First Name)"
+          },
+          {
+            "id": "first_name_layout_span",
+            "type": "select",
+            "label": "Layout Span",
+            "default": "half",
+            "options": [
+              {
+                "value": "half",
+                "label": "Half"
+              },
+              {
+                "value": "full",
+                "label": "Full"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Input Text Styles (First Name)"
+          },
+          {
+            "id": "first_name_placeholder_color",
+            "type": "color",
+            "label": "Placeholder Color",
+            "default": "transparent"
+          },
+          {
+            "id": "first_name_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#111111"
+          },
+          {
+            "id": "first_name_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "first_name_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "first_name_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+              {
+                "value": "Roboto|400",
+                "label": "Roboto 400"
+              },
+              {
+                "value": "Roboto|700",
+                "label": "Roboto 700"
+              },
+              {
+                "value": "Arial|400",
+                "label": "Arial 400"
+              },
+              {
+                "value": "Georgia|400",
+                "label": "Georgia 400"
+              },
+              {
+                "value": "Georgia|700",
+                "label": "Georgia 700"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Input Container Styles (First Name)"
+          },
+          {
+            "id": "first_name_background_color",
+            "type": "color",
+            "label": "Background Color",
+            "default": "#ffffff"
+          },
+          {
+            "id": "first_name_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "#d0d0d0"
+          },
+          {
+            "id": "first_name_border_color_focus",
+            "type": "color",
+            "label": "Border Color:Focus",
+            "default": "transparent"
+          },
+          {
+            "id": "first_name_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": 1,
+            "min": -1,
+            "max": 20,
+            "step": 1
+          },
+          {
+            "id": "first_name_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 8,
+            "min": -1,
+            "max": 99,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Input Spacing (First Name)"
+          },
+          {
+            "id": "first_name_padding_top_mobile",
+            "type": "range",
+            "label": "Padding Top (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "first_name_padding_top_desktop",
+            "type": "range",
+            "label": "Padding Top (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "first_name_padding_right_mobile",
+            "type": "range",
+            "label": "Padding Right (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "first_name_padding_right_desktop",
+            "type": "range",
+            "label": "Padding Right (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "first_name_padding_bottom_mobile",
+            "type": "range",
+            "label": "Padding Bottom (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "first_name_padding_bottom_desktop",
+            "type": "range",
+            "label": "Padding Bottom (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "first_name_padding_left_mobile",
+            "type": "range",
+            "label": "Padding Left (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "first_name_padding_left_desktop",
+            "type": "range",
+            "label": "Padding Left (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "type": "form_last_name",
+        "name": "Form Last Name",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Last Name"
+          },
+          {
+            "type": "header",
+            "content": "Input Content (Last Name)"
+          },
+          {
+            "id": "last_name_name",
+            "type": "text",
+            "label": "Name",
+            "default": "name"
+          },
+          {
+            "id": "last_name_placeholder",
+            "type": "text",
+            "label": "Placeholder",
+            "default": "Enter value"
+          },
+          {
+            "id": "last_name_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "Enter value"
+          },
+          {
+            "id": "last_name_is_required",
+            "type": "checkbox",
+            "label": "Is Required",
+            "default": true
+          },
+          {
+            "id": "last_name_type",
+            "type": "select",
+            "label": "Type",
+            "default": "text",
+            "options": [
+              {
+                "value": "text",
+                "label": "Text"
+              },
+              {
+                "value": "tel",
+                "label": "Tel"
+              },
+              {
+                "value": "email",
+                "label": "Email"
+              },
+              {
+                "value": "number",
+                "label": "Number"
+              },
+              {
+                "value": "password",
+                "label": "Password"
+              },
+              {
+                "value": "search",
+                "label": "Search"
+              },
+              {
+                "value": "url",
+                "label": "Url"
+              }
+            ]
+          },
+          {
+            "id": "last_name_minlength",
+            "type": "range",
+            "label": "Minlength",
+            "default": 0,
+            "min": 0,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "last_name_num_rows",
+            "type": "range",
+            "label": "Num Rows",
+            "default": 0,
+            "min": 0,
+            "max": 20,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Input Layout (Last Name)"
+          },
+          {
+            "id": "last_name_layout_span",
+            "type": "select",
+            "label": "Layout Span",
+            "default": "half",
+            "options": [
+              {
+                "value": "half",
+                "label": "Half"
+              },
+              {
+                "value": "full",
+                "label": "Full"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Input Text Styles (Last Name)"
+          },
+          {
+            "id": "last_name_placeholder_color",
+            "type": "color",
+            "label": "Placeholder Color",
+            "default": "transparent"
+          },
+          {
+            "id": "last_name_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#111111"
+          },
+          {
+            "id": "last_name_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "last_name_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "last_name_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+              {
+                "value": "Roboto|400",
+                "label": "Roboto 400"
+              },
+              {
+                "value": "Roboto|700",
+                "label": "Roboto 700"
+              },
+              {
+                "value": "Arial|400",
+                "label": "Arial 400"
+              },
+              {
+                "value": "Georgia|400",
+                "label": "Georgia 400"
+              },
+              {
+                "value": "Georgia|700",
+                "label": "Georgia 700"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Input Container Styles (Last Name)"
+          },
+          {
+            "id": "last_name_background_color",
+            "type": "color",
+            "label": "Background Color",
+            "default": "#ffffff"
+          },
+          {
+            "id": "last_name_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "#d0d0d0"
+          },
+          {
+            "id": "last_name_border_color_focus",
+            "type": "color",
+            "label": "Border Color:Focus",
+            "default": "transparent"
+          },
+          {
+            "id": "last_name_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": 1,
+            "min": -1,
+            "max": 20,
+            "step": 1
+          },
+          {
+            "id": "last_name_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 8,
+            "min": -1,
+            "max": 99,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Input Spacing (Last Name)"
+          },
+          {
+            "id": "last_name_padding_top_mobile",
+            "type": "range",
+            "label": "Padding Top (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "last_name_padding_top_desktop",
+            "type": "range",
+            "label": "Padding Top (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "last_name_padding_right_mobile",
+            "type": "range",
+            "label": "Padding Right (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "last_name_padding_right_desktop",
+            "type": "range",
+            "label": "Padding Right (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "last_name_padding_bottom_mobile",
+            "type": "range",
+            "label": "Padding Bottom (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "last_name_padding_bottom_desktop",
+            "type": "range",
+            "label": "Padding Bottom (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "last_name_padding_left_mobile",
+            "type": "range",
+            "label": "Padding Left (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "last_name_padding_left_desktop",
+            "type": "range",
+            "label": "Padding Left (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "type": "form_email",
+        "name": "Form Email",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Email"
+          },
+          {
+            "type": "header",
+            "content": "Input Content (Email)"
+          },
+          {
+            "id": "email_name",
+            "type": "text",
+            "label": "Name",
+            "default": "name"
+          },
+          {
+            "id": "email_placeholder",
+            "type": "text",
+            "label": "Placeholder",
+            "default": "Enter value"
+          },
+          {
+            "id": "email_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "Enter value"
+          },
+          {
+            "id": "email_is_required",
+            "type": "checkbox",
+            "label": "Is Required",
+            "default": true
+          },
+          {
+            "id": "email_type",
+            "type": "select",
+            "label": "Type",
+            "default": "text",
+            "options": [
+              {
+                "value": "text",
+                "label": "Text"
+              },
+              {
+                "value": "tel",
+                "label": "Tel"
+              },
+              {
+                "value": "email",
+                "label": "Email"
+              },
+              {
+                "value": "number",
+                "label": "Number"
+              },
+              {
+                "value": "password",
+                "label": "Password"
+              },
+              {
+                "value": "search",
+                "label": "Search"
+              },
+              {
+                "value": "url",
+                "label": "Url"
+              }
+            ]
+          },
+          {
+            "id": "email_minlength",
+            "type": "range",
+            "label": "Minlength",
+            "default": 0,
+            "min": 0,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "email_num_rows",
+            "type": "range",
+            "label": "Num Rows",
+            "default": 0,
+            "min": 0,
+            "max": 20,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Input Layout (Email)"
+          },
+          {
+            "id": "email_layout_span",
+            "type": "select",
+            "label": "Layout Span",
+            "default": "half",
+            "options": [
+              {
+                "value": "half",
+                "label": "Half"
+              },
+              {
+                "value": "full",
+                "label": "Full"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Input Text Styles (Email)"
+          },
+          {
+            "id": "email_placeholder_color",
+            "type": "color",
+            "label": "Placeholder Color",
+            "default": "transparent"
+          },
+          {
+            "id": "email_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#111111"
+          },
+          {
+            "id": "email_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "email_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "email_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+              {
+                "value": "Roboto|400",
+                "label": "Roboto 400"
+              },
+              {
+                "value": "Roboto|700",
+                "label": "Roboto 700"
+              },
+              {
+                "value": "Arial|400",
+                "label": "Arial 400"
+              },
+              {
+                "value": "Georgia|400",
+                "label": "Georgia 400"
+              },
+              {
+                "value": "Georgia|700",
+                "label": "Georgia 700"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Input Container Styles (Email)"
+          },
+          {
+            "id": "email_background_color",
+            "type": "color",
+            "label": "Background Color",
+            "default": "#ffffff"
+          },
+          {
+            "id": "email_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "#d0d0d0"
+          },
+          {
+            "id": "email_border_color_focus",
+            "type": "color",
+            "label": "Border Color:Focus",
+            "default": "transparent"
+          },
+          {
+            "id": "email_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": 1,
+            "min": -1,
+            "max": 20,
+            "step": 1
+          },
+          {
+            "id": "email_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 8,
+            "min": -1,
+            "max": 99,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Input Spacing (Email)"
+          },
+          {
+            "id": "email_padding_top_mobile",
+            "type": "range",
+            "label": "Padding Top (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "email_padding_top_desktop",
+            "type": "range",
+            "label": "Padding Top (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "email_padding_right_mobile",
+            "type": "range",
+            "label": "Padding Right (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "email_padding_right_desktop",
+            "type": "range",
+            "label": "Padding Right (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "email_padding_bottom_mobile",
+            "type": "range",
+            "label": "Padding Bottom (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "email_padding_bottom_desktop",
+            "type": "range",
+            "label": "Padding Bottom (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "email_padding_left_mobile",
+            "type": "range",
+            "label": "Padding Left (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "email_padding_left_desktop",
+            "type": "range",
+            "label": "Padding Left (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "type": "form_phone",
+        "name": "Form Phone",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Phone Number"
+          },
+          {
+            "type": "header",
+            "content": "Input Content (Phone Number)"
+          },
+          {
+            "id": "phone_number_name",
+            "type": "text",
+            "label": "Name",
+            "default": "name"
+          },
+          {
+            "id": "phone_number_placeholder",
+            "type": "text",
+            "label": "Placeholder",
+            "default": "Enter value"
+          },
+          {
+            "id": "phone_number_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "Enter value"
+          },
+          {
+            "id": "phone_number_is_required",
+            "type": "checkbox",
+            "label": "Is Required",
+            "default": true
+          },
+          {
+            "id": "phone_number_type",
+            "type": "select",
+            "label": "Type",
+            "default": "text",
+            "options": [
+              {
+                "value": "text",
+                "label": "Text"
+              },
+              {
+                "value": "tel",
+                "label": "Tel"
+              },
+              {
+                "value": "email",
+                "label": "Email"
+              },
+              {
+                "value": "number",
+                "label": "Number"
+              },
+              {
+                "value": "password",
+                "label": "Password"
+              },
+              {
+                "value": "search",
+                "label": "Search"
+              },
+              {
+                "value": "url",
+                "label": "Url"
+              }
+            ]
+          },
+          {
+            "id": "phone_number_minlength",
+            "type": "range",
+            "label": "Minlength",
+            "default": 0,
+            "min": 0,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "phone_number_num_rows",
+            "type": "range",
+            "label": "Num Rows",
+            "default": 0,
+            "min": 0,
+            "max": 20,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Input Layout (Phone Number)"
+          },
+          {
+            "id": "phone_number_layout_span",
+            "type": "select",
+            "label": "Layout Span",
+            "default": "half",
+            "options": [
+              {
+                "value": "half",
+                "label": "Half"
+              },
+              {
+                "value": "full",
+                "label": "Full"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Input Text Styles (Phone Number)"
+          },
+          {
+            "id": "phone_number_placeholder_color",
+            "type": "color",
+            "label": "Placeholder Color",
+            "default": "transparent"
+          },
+          {
+            "id": "phone_number_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#111111"
+          },
+          {
+            "id": "phone_number_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "phone_number_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "phone_number_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+              {
+                "value": "Roboto|400",
+                "label": "Roboto 400"
+              },
+              {
+                "value": "Roboto|700",
+                "label": "Roboto 700"
+              },
+              {
+                "value": "Arial|400",
+                "label": "Arial 400"
+              },
+              {
+                "value": "Georgia|400",
+                "label": "Georgia 400"
+              },
+              {
+                "value": "Georgia|700",
+                "label": "Georgia 700"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Input Container Styles (Phone Number)"
+          },
+          {
+            "id": "phone_number_background_color",
+            "type": "color",
+            "label": "Background Color",
+            "default": "#ffffff"
+          },
+          {
+            "id": "phone_number_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "#d0d0d0"
+          },
+          {
+            "id": "phone_number_border_color_focus",
+            "type": "color",
+            "label": "Border Color:Focus",
+            "default": "transparent"
+          },
+          {
+            "id": "phone_number_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": 1,
+            "min": -1,
+            "max": 20,
+            "step": 1
+          },
+          {
+            "id": "phone_number_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 8,
+            "min": -1,
+            "max": 99,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Input Spacing (Phone Number)"
+          },
+          {
+            "id": "phone_number_padding_top_mobile",
+            "type": "range",
+            "label": "Padding Top (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "phone_number_padding_top_desktop",
+            "type": "range",
+            "label": "Padding Top (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "phone_number_padding_right_mobile",
+            "type": "range",
+            "label": "Padding Right (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "phone_number_padding_right_desktop",
+            "type": "range",
+            "label": "Padding Right (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "phone_number_padding_bottom_mobile",
+            "type": "range",
+            "label": "Padding Bottom (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "phone_number_padding_bottom_desktop",
+            "type": "range",
+            "label": "Padding Bottom (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "phone_number_padding_left_mobile",
+            "type": "range",
+            "label": "Padding Left (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "phone_number_padding_left_desktop",
+            "type": "range",
+            "label": "Padding Left (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "type": "form_address",
+        "name": "Form Address",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Address"
+          },
+          {
+            "type": "header",
+            "content": "Input Content (Address)"
+          },
+          {
+            "id": "address_name",
+            "type": "text",
+            "label": "Name",
+            "default": "name"
+          },
+          {
+            "id": "address_placeholder",
+            "type": "text",
+            "label": "Placeholder",
+            "default": "Enter value"
+          },
+          {
+            "id": "address_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "Enter value"
+          },
+          {
+            "id": "address_is_required",
+            "type": "checkbox",
+            "label": "Is Required",
+            "default": true
+          },
+          {
+            "id": "address_type",
+            "type": "select",
+            "label": "Type",
+            "default": "text",
+            "options": [
+              {
+                "value": "text",
+                "label": "Text"
+              },
+              {
+                "value": "tel",
+                "label": "Tel"
+              },
+              {
+                "value": "email",
+                "label": "Email"
+              },
+              {
+                "value": "number",
+                "label": "Number"
+              },
+              {
+                "value": "password",
+                "label": "Password"
+              },
+              {
+                "value": "search",
+                "label": "Search"
+              },
+              {
+                "value": "url",
+                "label": "Url"
+              }
+            ]
+          },
+          {
+            "id": "address_minlength",
+            "type": "range",
+            "label": "Minlength",
+            "default": 0,
+            "min": 0,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "address_num_rows",
+            "type": "range",
+            "label": "Num Rows",
+            "default": 0,
+            "min": 0,
+            "max": 20,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Input Layout (Address)"
+          },
+          {
+            "id": "address_layout_span",
+            "type": "select",
+            "label": "Layout Span",
+            "default": "half",
+            "options": [
+              {
+                "value": "half",
+                "label": "Half"
+              },
+              {
+                "value": "full",
+                "label": "Full"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Input Text Styles (Address)"
+          },
+          {
+            "id": "address_placeholder_color",
+            "type": "color",
+            "label": "Placeholder Color",
+            "default": "transparent"
+          },
+          {
+            "id": "address_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#111111"
+          },
+          {
+            "id": "address_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "address_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "address_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+              {
+                "value": "Roboto|400",
+                "label": "Roboto 400"
+              },
+              {
+                "value": "Roboto|700",
+                "label": "Roboto 700"
+              },
+              {
+                "value": "Arial|400",
+                "label": "Arial 400"
+              },
+              {
+                "value": "Georgia|400",
+                "label": "Georgia 400"
+              },
+              {
+                "value": "Georgia|700",
+                "label": "Georgia 700"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Input Container Styles (Address)"
+          },
+          {
+            "id": "address_background_color",
+            "type": "color",
+            "label": "Background Color",
+            "default": "#ffffff"
+          },
+          {
+            "id": "address_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "#d0d0d0"
+          },
+          {
+            "id": "address_border_color_focus",
+            "type": "color",
+            "label": "Border Color:Focus",
+            "default": "transparent"
+          },
+          {
+            "id": "address_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": 1,
+            "min": -1,
+            "max": 20,
+            "step": 1
+          },
+          {
+            "id": "address_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 8,
+            "min": -1,
+            "max": 99,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Input Spacing (Address)"
+          },
+          {
+            "id": "address_padding_top_mobile",
+            "type": "range",
+            "label": "Padding Top (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "address_padding_top_desktop",
+            "type": "range",
+            "label": "Padding Top (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "address_padding_right_mobile",
+            "type": "range",
+            "label": "Padding Right (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "address_padding_right_desktop",
+            "type": "range",
+            "label": "Padding Right (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "address_padding_bottom_mobile",
+            "type": "range",
+            "label": "Padding Bottom (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "address_padding_bottom_desktop",
+            "type": "range",
+            "label": "Padding Bottom (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "address_padding_left_mobile",
+            "type": "range",
+            "label": "Padding Left (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "address_padding_left_desktop",
+            "type": "range",
+            "label": "Padding Left (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "type": "form_city",
+        "name": "Form City",
+        "settings": [
+          {
+            "type": "header",
+            "content": "City"
+          },
+          {
+            "type": "header",
+            "content": "Input Content (City)"
+          },
+          {
+            "id": "city_name",
+            "type": "text",
+            "label": "Name",
+            "default": "name"
+          },
+          {
+            "id": "city_placeholder",
+            "type": "text",
+            "label": "Placeholder",
+            "default": "Enter value"
+          },
+          {
+            "id": "city_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "Enter value"
+          },
+          {
+            "id": "city_is_required",
+            "type": "checkbox",
+            "label": "Is Required",
+            "default": true
+          },
+          {
+            "id": "city_type",
+            "type": "select",
+            "label": "Type",
+            "default": "text",
+            "options": [
+              {
+                "value": "text",
+                "label": "Text"
+              },
+              {
+                "value": "tel",
+                "label": "Tel"
+              },
+              {
+                "value": "email",
+                "label": "Email"
+              },
+              {
+                "value": "number",
+                "label": "Number"
+              },
+              {
+                "value": "password",
+                "label": "Password"
+              },
+              {
+                "value": "search",
+                "label": "Search"
+              },
+              {
+                "value": "url",
+                "label": "Url"
+              }
+            ]
+          },
+          {
+            "id": "city_minlength",
+            "type": "range",
+            "label": "Minlength",
+            "default": 0,
+            "min": 0,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "city_num_rows",
+            "type": "range",
+            "label": "Num Rows",
+            "default": 0,
+            "min": 0,
+            "max": 20,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Input Layout (City)"
+          },
+          {
+            "id": "city_layout_span",
+            "type": "select",
+            "label": "Layout Span",
+            "default": "half",
+            "options": [
+              {
+                "value": "half",
+                "label": "Half"
+              },
+              {
+                "value": "full",
+                "label": "Full"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Input Text Styles (City)"
+          },
+          {
+            "id": "city_placeholder_color",
+            "type": "color",
+            "label": "Placeholder Color",
+            "default": "transparent"
+          },
+          {
+            "id": "city_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#111111"
+          },
+          {
+            "id": "city_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "city_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "city_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+              {
+                "value": "Roboto|400",
+                "label": "Roboto 400"
+              },
+              {
+                "value": "Roboto|700",
+                "label": "Roboto 700"
+              },
+              {
+                "value": "Arial|400",
+                "label": "Arial 400"
+              },
+              {
+                "value": "Georgia|400",
+                "label": "Georgia 400"
+              },
+              {
+                "value": "Georgia|700",
+                "label": "Georgia 700"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Input Container Styles (City)"
+          },
+          {
+            "id": "city_background_color",
+            "type": "color",
+            "label": "Background Color",
+            "default": "#ffffff"
+          },
+          {
+            "id": "city_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "#d0d0d0"
+          },
+          {
+            "id": "city_border_color_focus",
+            "type": "color",
+            "label": "Border Color:Focus",
+            "default": "transparent"
+          },
+          {
+            "id": "city_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": 1,
+            "min": -1,
+            "max": 20,
+            "step": 1
+          },
+          {
+            "id": "city_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 8,
+            "min": -1,
+            "max": 99,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Input Spacing (City)"
+          },
+          {
+            "id": "city_padding_top_mobile",
+            "type": "range",
+            "label": "Padding Top (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "city_padding_top_desktop",
+            "type": "range",
+            "label": "Padding Top (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "city_padding_right_mobile",
+            "type": "range",
+            "label": "Padding Right (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "city_padding_right_desktop",
+            "type": "range",
+            "label": "Padding Right (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "city_padding_bottom_mobile",
+            "type": "range",
+            "label": "Padding Bottom (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "city_padding_bottom_desktop",
+            "type": "range",
+            "label": "Padding Bottom (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "city_padding_left_mobile",
+            "type": "range",
+            "label": "Padding Left (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "city_padding_left_desktop",
+            "type": "range",
+            "label": "Padding Left (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "type": "form_zip",
+        "name": "Form Zip",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Zip Code"
+          },
+          {
+            "type": "header",
+            "content": "Input Content (Zip Code)"
+          },
+          {
+            "id": "zip_code_name",
+            "type": "text",
+            "label": "Name",
+            "default": "name"
+          },
+          {
+            "id": "zip_code_placeholder",
+            "type": "text",
+            "label": "Placeholder",
+            "default": "Enter value"
+          },
+          {
+            "id": "zip_code_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "Enter value"
+          },
+          {
+            "id": "zip_code_is_required",
+            "type": "checkbox",
+            "label": "Is Required",
+            "default": true
+          },
+          {
+            "id": "zip_code_type",
+            "type": "select",
+            "label": "Type",
+            "default": "text",
+            "options": [
+              {
+                "value": "text",
+                "label": "Text"
+              },
+              {
+                "value": "tel",
+                "label": "Tel"
+              },
+              {
+                "value": "email",
+                "label": "Email"
+              },
+              {
+                "value": "number",
+                "label": "Number"
+              },
+              {
+                "value": "password",
+                "label": "Password"
+              },
+              {
+                "value": "search",
+                "label": "Search"
+              },
+              {
+                "value": "url",
+                "label": "Url"
+              }
+            ]
+          },
+          {
+            "id": "zip_code_minlength",
+            "type": "range",
+            "label": "Minlength",
+            "default": 0,
+            "min": 0,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "zip_code_num_rows",
+            "type": "range",
+            "label": "Num Rows",
+            "default": 0,
+            "min": 0,
+            "max": 20,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Input Layout (Zip Code)"
+          },
+          {
+            "id": "zip_code_layout_span",
+            "type": "select",
+            "label": "Layout Span",
+            "default": "half",
+            "options": [
+              {
+                "value": "half",
+                "label": "Half"
+              },
+              {
+                "value": "full",
+                "label": "Full"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Input Text Styles (Zip Code)"
+          },
+          {
+            "id": "zip_code_placeholder_color",
+            "type": "color",
+            "label": "Placeholder Color",
+            "default": "transparent"
+          },
+          {
+            "id": "zip_code_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#111111"
+          },
+          {
+            "id": "zip_code_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "zip_code_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "zip_code_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+              {
+                "value": "Roboto|400",
+                "label": "Roboto 400"
+              },
+              {
+                "value": "Roboto|700",
+                "label": "Roboto 700"
+              },
+              {
+                "value": "Arial|400",
+                "label": "Arial 400"
+              },
+              {
+                "value": "Georgia|400",
+                "label": "Georgia 400"
+              },
+              {
+                "value": "Georgia|700",
+                "label": "Georgia 700"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Input Container Styles (Zip Code)"
+          },
+          {
+            "id": "zip_code_background_color",
+            "type": "color",
+            "label": "Background Color",
+            "default": "#ffffff"
+          },
+          {
+            "id": "zip_code_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "#d0d0d0"
+          },
+          {
+            "id": "zip_code_border_color_focus",
+            "type": "color",
+            "label": "Border Color:Focus",
+            "default": "transparent"
+          },
+          {
+            "id": "zip_code_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": 1,
+            "min": -1,
+            "max": 20,
+            "step": 1
+          },
+          {
+            "id": "zip_code_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 8,
+            "min": -1,
+            "max": 99,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Input Spacing (Zip Code)"
+          },
+          {
+            "id": "zip_code_padding_top_mobile",
+            "type": "range",
+            "label": "Padding Top (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "zip_code_padding_top_desktop",
+            "type": "range",
+            "label": "Padding Top (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "zip_code_padding_right_mobile",
+            "type": "range",
+            "label": "Padding Right (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "zip_code_padding_right_desktop",
+            "type": "range",
+            "label": "Padding Right (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "zip_code_padding_bottom_mobile",
+            "type": "range",
+            "label": "Padding Bottom (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "zip_code_padding_bottom_desktop",
+            "type": "range",
+            "label": "Padding Bottom (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "zip_code_padding_left_mobile",
+            "type": "range",
+            "label": "Padding Left (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "zip_code_padding_left_desktop",
+            "type": "range",
+            "label": "Padding Left (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "type": "form_state",
+        "name": "Form State",
+        "settings": [
+          {
+            "type": "header",
+            "content": "State"
+          },
+          {
+            "type": "header",
+            "content": "Input Content (State)"
+          },
+          {
+            "id": "state_name",
+            "type": "text",
+            "label": "Name",
+            "default": "name"
+          },
+          {
+            "id": "state_placeholder",
+            "type": "text",
+            "label": "Placeholder",
+            "default": "Enter value"
+          },
+          {
+            "id": "state_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "Enter value"
+          },
+          {
+            "id": "state_is_required",
+            "type": "checkbox",
+            "label": "Is Required",
+            "default": true
+          },
+          {
+            "id": "state_type",
+            "type": "select",
+            "label": "Type",
+            "default": "text",
+            "options": [
+              {
+                "value": "text",
+                "label": "Text"
+              },
+              {
+                "value": "tel",
+                "label": "Tel"
+              },
+              {
+                "value": "email",
+                "label": "Email"
+              },
+              {
+                "value": "number",
+                "label": "Number"
+              },
+              {
+                "value": "password",
+                "label": "Password"
+              },
+              {
+                "value": "search",
+                "label": "Search"
+              },
+              {
+                "value": "url",
+                "label": "Url"
+              }
+            ]
+          },
+          {
+            "id": "state_minlength",
+            "type": "range",
+            "label": "Minlength",
+            "default": 0,
+            "min": 0,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "state_num_rows",
+            "type": "range",
+            "label": "Num Rows",
+            "default": 0,
+            "min": 0,
+            "max": 20,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Input Layout (State)"
+          },
+          {
+            "id": "state_layout_span",
+            "type": "select",
+            "label": "Layout Span",
+            "default": "half",
+            "options": [
+              {
+                "value": "half",
+                "label": "Half"
+              },
+              {
+                "value": "full",
+                "label": "Full"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Input Text Styles (State)"
+          },
+          {
+            "id": "state_placeholder_color",
+            "type": "color",
+            "label": "Placeholder Color",
+            "default": "transparent"
+          },
+          {
+            "id": "state_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#111111"
+          },
+          {
+            "id": "state_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "state_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "state_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+              {
+                "value": "Roboto|400",
+                "label": "Roboto 400"
+              },
+              {
+                "value": "Roboto|700",
+                "label": "Roboto 700"
+              },
+              {
+                "value": "Arial|400",
+                "label": "Arial 400"
+              },
+              {
+                "value": "Georgia|400",
+                "label": "Georgia 400"
+              },
+              {
+                "value": "Georgia|700",
+                "label": "Georgia 700"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Input Container Styles (State)"
+          },
+          {
+            "id": "state_background_color",
+            "type": "color",
+            "label": "Background Color",
+            "default": "#ffffff"
+          },
+          {
+            "id": "state_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "#d0d0d0"
+          },
+          {
+            "id": "state_border_color_focus",
+            "type": "color",
+            "label": "Border Color:Focus",
+            "default": "transparent"
+          },
+          {
+            "id": "state_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": 1,
+            "min": -1,
+            "max": 20,
+            "step": 1
+          },
+          {
+            "id": "state_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 8,
+            "min": -1,
+            "max": 99,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Input Spacing (State)"
+          },
+          {
+            "id": "state_padding_top_mobile",
+            "type": "range",
+            "label": "Padding Top (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "state_padding_top_desktop",
+            "type": "range",
+            "label": "Padding Top (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "state_padding_right_mobile",
+            "type": "range",
+            "label": "Padding Right (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "state_padding_right_desktop",
+            "type": "range",
+            "label": "Padding Right (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "state_padding_bottom_mobile",
+            "type": "range",
+            "label": "Padding Bottom (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "state_padding_bottom_desktop",
+            "type": "range",
+            "label": "Padding Bottom (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "state_padding_left_mobile",
+            "type": "range",
+            "label": "Padding Left (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "state_padding_left_desktop",
+            "type": "range",
+            "label": "Padding Left (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "type": "form_message",
+        "name": "Form Message",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Contact Message"
+          },
+          {
+            "type": "header",
+            "content": "Input Content (Contact Message)"
+          },
+          {
+            "id": "contact_message_name",
+            "type": "text",
+            "label": "Name",
+            "default": "name"
+          },
+          {
+            "id": "contact_message_placeholder",
+            "type": "text",
+            "label": "Placeholder",
+            "default": "Enter value"
+          },
+          {
+            "id": "contact_message_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "Enter value"
+          },
+          {
+            "id": "contact_message_is_required",
+            "type": "checkbox",
+            "label": "Is Required",
+            "default": true
+          },
+          {
+            "id": "contact_message_type",
+            "type": "select",
+            "label": "Type",
+            "default": "text",
+            "options": [
+              {
+                "value": "text",
+                "label": "Text"
+              },
+              {
+                "value": "tel",
+                "label": "Tel"
+              },
+              {
+                "value": "email",
+                "label": "Email"
+              },
+              {
+                "value": "number",
+                "label": "Number"
+              },
+              {
+                "value": "password",
+                "label": "Password"
+              },
+              {
+                "value": "search",
+                "label": "Search"
+              },
+              {
+                "value": "url",
+                "label": "Url"
+              }
+            ]
+          },
+          {
+            "id": "contact_message_minlength",
+            "type": "range",
+            "label": "Minlength",
+            "default": 0,
+            "min": 0,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "contact_message_num_rows",
+            "type": "range",
+            "label": "Num Rows",
+            "default": 0,
+            "min": 0,
+            "max": 20,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Input Layout (Contact Message)"
+          },
+          {
+            "id": "contact_message_layout_span",
+            "type": "select",
+            "label": "Layout Span",
+            "default": "half",
+            "options": [
+              {
+                "value": "half",
+                "label": "Half"
+              },
+              {
+                "value": "full",
+                "label": "Full"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Input Text Styles (Contact Message)"
+          },
+          {
+            "id": "contact_message_placeholder_color",
+            "type": "color",
+            "label": "Placeholder Color",
+            "default": "transparent"
+          },
+          {
+            "id": "contact_message_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#111111"
+          },
+          {
+            "id": "contact_message_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "contact_message_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "contact_message_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+              {
+                "value": "Roboto|400",
+                "label": "Roboto 400"
+              },
+              {
+                "value": "Roboto|700",
+                "label": "Roboto 700"
+              },
+              {
+                "value": "Arial|400",
+                "label": "Arial 400"
+              },
+              {
+                "value": "Georgia|400",
+                "label": "Georgia 400"
+              },
+              {
+                "value": "Georgia|700",
+                "label": "Georgia 700"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Input Container Styles (Contact Message)"
+          },
+          {
+            "id": "contact_message_background_color",
+            "type": "color",
+            "label": "Background Color",
+            "default": "#ffffff"
+          },
+          {
+            "id": "contact_message_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "#d0d0d0"
+          },
+          {
+            "id": "contact_message_border_color_focus",
+            "type": "color",
+            "label": "Border Color:Focus",
+            "default": "transparent"
+          },
+          {
+            "id": "contact_message_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": 1,
+            "min": -1,
+            "max": 20,
+            "step": 1
+          },
+          {
+            "id": "contact_message_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 8,
+            "min": -1,
+            "max": 99,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Input Spacing (Contact Message)"
+          },
+          {
+            "id": "contact_message_padding_top_mobile",
+            "type": "range",
+            "label": "Padding Top (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "contact_message_padding_top_desktop",
+            "type": "range",
+            "label": "Padding Top (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "contact_message_padding_right_mobile",
+            "type": "range",
+            "label": "Padding Right (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "contact_message_padding_right_desktop",
+            "type": "range",
+            "label": "Padding Right (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "contact_message_padding_bottom_mobile",
+            "type": "range",
+            "label": "Padding Bottom (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "contact_message_padding_bottom_desktop",
+            "type": "range",
+            "label": "Padding Bottom (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "contact_message_padding_left_mobile",
+            "type": "range",
+            "label": "Padding Left (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "contact_message_padding_left_desktop",
+            "type": "range",
+            "label": "Padding Left (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "type": "form_type",
+        "name": "Form Type",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Service Type"
+          },
+          {
+            "type": "header",
+            "content": "Dropdown Content (Service Type)"
+          },
+          {
+            "id": "service_type_name",
+            "type": "text",
+            "label": "Name",
+            "default": "dropdown"
+          },
+          {
+            "id": "service_type_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "Select an option"
+          },
+          {
+            "id": "service_type_placeholder",
+            "type": "text",
+            "label": "Placeholder",
+            "default": "Select an option"
+          },
+          {
+            "id": "service_type_is_required",
+            "type": "checkbox",
+            "label": "Is Required",
+            "default": true
+          },
+          {
+            "id": "service_type_options",
+            "type": "text",
+            "label": "Options",
+            "default": "General enquiry:general|Sales:sales|Support:support"
+          },
+          {
+            "type": "header",
+            "content": "Dropdown Layout (Service Type)"
+          },
+          {
+            "id": "service_type_layout_span",
+            "type": "select",
+            "label": "Layout Span",
+            "default": "half",
+            "options": [
+              {
+                "value": "half",
+                "label": "Half"
+              },
+              {
+                "value": "full",
+                "label": "Full"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "Dropdown Text Styles (Service Type)"
+          },
+          {
+            "id": "service_type_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+              {
+                "value": "Roboto|400",
+                "label": "Roboto 400"
+              },
+              {
+                "value": "Roboto|700",
+                "label": "Roboto 700"
+              },
+              {
+                "value": "Arial|400",
+                "label": "Arial 400"
+              },
+              {
+                "value": "Georgia|400",
+                "label": "Georgia 400"
+              },
+              {
+                "value": "Georgia|700",
+                "label": "Georgia 700"
+              }
+            ]
+          },
+          {
+            "id": "service_type_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#111111"
+          },
+          {
+            "id": "service_type_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "service_type_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "service_type_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "none"
+          },
+          {
+            "id": "service_type_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+          },
+          {
+            "type": "header",
+            "content": "Dropdown Container Styles (Service Type)"
+          },
+          {
+            "id": "service_type_background_color",
+            "type": "color",
+            "label": "Background Color",
+            "default": "#ffffff"
+          },
+          {
+            "id": "service_type_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "#d0d0d0"
+          },
+          {
+            "id": "service_type_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": 1,
+            "min": 0,
+            "max": 20,
+            "step": 1
+          },
+          {
+            "id": "service_type_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 8,
+            "min": 0,
+            "max": 99,
+            "step": 1
+          },
+          {
+            "id": "service_type_padding_top_mobile",
+            "type": "range",
+            "label": "Padding Top (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "service_type_padding_top_desktop",
+            "type": "range",
+            "label": "Padding Top (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "service_type_padding_right_mobile",
+            "type": "range",
+            "label": "Padding Right (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "service_type_padding_right_desktop",
+            "type": "range",
+            "label": "Padding Right (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "service_type_padding_bottom_mobile",
+            "type": "range",
+            "label": "Padding Bottom (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "service_type_padding_bottom_desktop",
+            "type": "range",
+            "label": "Padding Bottom (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "service_type_padding_left_mobile",
+            "type": "range",
+            "label": "Padding Left (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "service_type_padding_left_desktop",
+            "type": "range",
+            "label": "Padding Left (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "type": "form_button",
+        "name": "Form Button",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Submit Button"
+          },
+          {
+            "type": "header",
+            "content": "Button Text Content (Submit Button)"
+          },
+          {
+            "id": "submit_button_text_content",
+            "type": "richtext",
+            "label": "Text Content",
+            "default": "<p>Click Me</p>"
+          },
+          {
+            "id": "submit_button_href",
+            "type": "url",
+            "label": "Href"
+          },
+          {
+            "type": "header",
+            "content": "Button Text Styles (Submit Button)"
+          },
+          {
+            "id": "submit_button_text_decoration",
+            "type": "select",
+            "label": "Text Decoration",
+            "default": "NA",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "underline",
+                "label": "Underline"
+              },
+              {
+                "value": "overline",
+                "label": "Overline"
+              },
+              {
+                "value": "line-through",
+                "label": "Line-Through"
+              },
+              {
+                "value": "NA",
+                "label": "Na"
+              }
+            ]
+          },
+          {
+            "id": "submit_button_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#ffffff"
+          },
+          {
+            "id": "submit_button_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+              {
+                "value": "Roboto|400",
+                "label": "Roboto 400"
+              },
+              {
+                "value": "Roboto|700",
+                "label": "Roboto 700"
+              },
+              {
+                "value": "Arial|400",
+                "label": "Arial 400"
+              },
+              {
+                "value": "Georgia|400",
+                "label": "Georgia 400"
+              },
+              {
+                "value": "Georgia|700",
+                "label": "Georgia 700"
+              }
+            ]
+          },
+          {
+            "id": "submit_button_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "uppercase",
+                "label": "Uppercase"
+              },
+              {
+                "value": "lowercase",
+                "label": "Lowercase"
+              },
+              {
+                "value": "capitalize",
+                "label": "Capitalize"
+              }
+            ]
+          },
+          {
+            "id": "submit_button_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "submit_button_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16,
+            "min": 8,
+            "max": 80,
+            "step": 1
+          },
+          {
+            "id": "submit_button_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "normal",
+                "label": "Normal"
+              },
+              {
+                "value": "italic",
+                "label": "Italic"
+              },
+              {
+                "value": "oblique",
+                "label": "Oblique"
+              }
+            ]
+          },
+          {
+            "id": "submit_button_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "none"
+          },
+          {
+            "id": "submit_button_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+          },
+          {
+            "type": "header",
+            "content": "Button Styles (Submit Button)"
+          },
+          {
+            "id": "submit_button_background_color",
+            "type": "color",
+            "label": "Background Color",
+            "default": "#007bff"
+          },
+          {
+            "id": "submit_button_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": -1,
+            "min": -1,
+            "max": 99,
+            "step": 1
+          },
+          {
+            "id": "submit_button_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+          },
+          {
+            "id": "submit_button_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "solid",
+                "label": "Solid"
+              },
+              {
+                "value": "dotted",
+                "label": "Dotted"
+              },
+              {
+                "value": "dashed",
+                "label": "Dashed"
+              }
+            ]
+          },
+          {
+            "id": "submit_button_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1,
+            "min": -1,
+            "max": 10,
+            "step": 1
+          },
+          {
+            "id": "submit_button_min_width_mobile",
+            "type": "text",
+            "label": "Min Width (Mobile)",
+            "default": "none"
+          },
+          {
+            "id": "submit_button_min_width_desktop",
+            "type": "text",
+            "label": "Min Width (Desktop)",
+            "default": "none"
+          },
+          {
+            "type": "header",
+            "content": "Padding And Margin (Submit Button)"
+          },
+          {
+            "id": "submit_button_padding_top_mobile",
+            "type": "range",
+            "label": "Padding Top (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "submit_button_padding_top_desktop",
+            "type": "range",
+            "label": "Padding Top (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "submit_button_padding_bottom_mobile",
+            "type": "range",
+            "label": "Padding Bottom (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "submit_button_padding_bottom_desktop",
+            "type": "range",
+            "label": "Padding Bottom (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "submit_button_padding_right_mobile",
+            "type": "range",
+            "label": "Padding Right (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "submit_button_padding_right_desktop",
+            "type": "range",
+            "label": "Padding Right (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "submit_button_padding_left_mobile",
+            "type": "range",
+            "label": "Padding Left (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "submit_button_padding_left_desktop",
+            "type": "range",
+            "label": "Padding Left (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "submit_button_margin_top_mobile",
+            "type": "range",
+            "label": "Margin Top (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "submit_button_margin_top_desktop",
+            "type": "range",
+            "label": "Margin Top (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "submit_button_margin_bottom_mobile",
+            "type": "range",
+            "label": "Margin Bottom (Mobile)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "id": "submit_button_margin_bottom_desktop",
+            "type": "range",
+            "label": "Margin Bottom (Desktop)",
+            "default": -1,
+            "min": -1,
+            "max": 98,
+            "step": 1
+          },
+          {
+            "type": "header",
+            "content": "Button Styles Hover (Submit Button)"
+          },
+          {
+            "id": "submit_button_background_color_hover",
+            "type": "color",
+            "label": "Background Color:Hover",
+            "default": "transparent"
+          },
+          {
+            "id": "submit_button_color_hover",
+            "type": "color",
+            "label": "Color:Hover",
+            "default": "transparent"
+          },
+          {
+            "id": "submit_button_border_color_hover",
+            "type": "color",
+            "label": "Border Color:Hover",
+            "default": "transparent"
+          },
+          {
+            "type": "header",
+            "content": "Ada (Submit Button)"
+          },
+          {
+            "id": "submit_button_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "button"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Banner Hero Banner"
+      }
+    ]
+  }
+{% endschema %}

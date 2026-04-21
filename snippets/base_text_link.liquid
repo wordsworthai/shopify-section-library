@@ -1,0 +1,31 @@
+{% style %}
+  {% render 'base_text_link_css' %}
+{% endstyle %}
+
+<div class="wwai-isolated-block" {{ block.shopify_attributes }}>
+    {%- for block in section.blocks -%}
+        {%- case block.type -%}
+            {%- when 'text_link' -%}
+            <div class="text_link-{{ block.id }}" {{ block.shopify_attributes }}>
+                {%- render 'main_text',
+                    text: block.settings.static_text_content,
+                    text_class: 'static_text_block_class',
+                    heading_level: 'div',
+                    element_id: 'static_text',
+                    block_type: 'static_text',
+                    block_index: forloop.index0
+                -%}
+                {%- render 'main_link',
+                    text: block.settings.link_text_content,
+                    url: block.settings.link_href,
+                    underline: block.settings.link_underline,
+                    link_class: 'link_block_class',
+                    aria_label: 'link_aria_label',
+                    element_id: 'link',
+                    block_type: 'link',
+                -%}
+
+            </div>
+        {%- endcase -%}
+    {%- endfor -%}
+</div>

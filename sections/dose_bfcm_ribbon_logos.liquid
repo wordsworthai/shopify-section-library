@@ -1,0 +1,704 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+{% style %}
+  {% render 'dose_bfcm_ribbon_logos_css', section: section %}
+{% endstyle %}
+
+{% style %} 
+  .section-{{ section.id }} .as_featured_in_text_section_class span {
+    font-weight: 700;
+  }
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+  <section class="section-{{ section.id }}">
+    <div class="outer_container_section_class {% if section.settings.outer_container_full_width_layout %} wwai-w-full{% else %} wwai-page-width{% endif %} wwai-mx-auto">
+      <div class="flex flex-col md:flex-row items-center gap-[13px] md:gap-[10px] px-[40px] py-[23px] md:px-[124px] md:pt-[30px] md:pb-[25px]">
+        <div class="md:min-w-[340px] flex flex-col md:flex-col-reverse gap-[9px] md:gap-[5px]">
+          {% if section.settings.show_review %}
+            {% assign id_var = 'star_rating' | append: '-' | append: section.id %}
+            {% assign id_aria_var = section.settings.star_rating_rating | append: ' out of 5 stars.' %}
+            {% assign class_var = 'star_rating_section_class justify-center md:justify-start' %}
+            {%- render 'main_star',
+               star_rating: section.settings.star_rating_rating,
+               star_id: id_var,
+               star_class: class_var,
+               star_color: section.settings.star_rating_fill,
+               star_stroke: section.settings.star_rating_stroke,
+               star_stop_color: section.settings.star_rating_stop_fill,
+               star_width: section.settings.star_rating_width_desktop,
+               star_height: section.settings.star_rating_height_desktop,
+               custom_svg: section.settings.star_rating_custom_svg,
+               custom_half_svg: section.settings.star_rating_custom_half_svg,
+               custom_empty_svg: section.settings.star_rating_custom_empty_svg,
+               custom_svg_url: section.settings.star_rating_custom_svg_url,
+               custom_half_svg_url: section.settings.star_rating_custom_half_svg_url,
+               custom_empty_svg_url: section.settings.star_rating_custom_empty_svg_url,
+               aria_label: id_aria_var,
+               element_id: 'star_rating',
+               block_type: 'wwai_base_settings',
+               block_index: -1
+            -%}
+          {% endif %}
+          {%- render 'main_text',
+            text: section.settings.as_featured_in_text_text_content,
+            text_class: 'as_featured_in_text_section_class',
+            heading_level: section.settings.as_featured_in_text_heading_level,
+            element_id: 'as_featured_in_text',
+            block_type: 'wwai_base_settings',
+            block_index: -1
+          -%}
+        </div>
+        <div class="flex flex-wrap justify-evenly md:justify-between gap-x-[20px] gap-y-[12px] md:gap-[20px] w-full">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'logo_block' -%}
+                <div class="logo_block-{{ block.id }} flex items-center justify-center" {{ block.shopify_attributes }}>
+                  <div class="w-auto">
+                    {% if forloop.first %}
+                      {% assign class_var = 'logo_image_logo_block_block_class logo_image_section_class !h-[32px] md:!h-[39px] !w-auto' %}  
+                    {% elsif forloop.index0 == 1 %}
+                      {% assign class_var = 'logo_image_logo_block_block_class logo_image_section_class !h-[21px] md:!h-[26px] !w-auto' %}
+                    {% else %}
+                      {% assign class_var = 'logo_image_logo_block_block_class logo_image_section_class !h-[28px] md:!h-[32px] !w-auto' %}
+                    {% endif %}
+                    {%- render 'main_image',
+                      desktop_src: block.settings.logo_image_src_desktop,
+                      mobile_src: block.settings.logo_image_src_mobile,
+                      class: class_var,
+                      alt: block.settings.logo_image_alt,
+                      loading: block.settings.logo_image_lazy_loading,
+                      fetchpriority: block.settings.logo_image_fetch_priority,
+                      desktopSize: '50vw',
+                      mobileSize: '50vw',
+                      decoding: 'async',
+                      element_id: 'logo_image',
+                      block_type: 'logo_block',
+                      block_index: forloop.index0
+                    -%}
+                  </div>
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Dose Ribbon Logos",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Outer Container"
+    },
+    {
+      "type": "header",
+      "content": "Outer Container Styles (Outer Container)"
+    },
+    {
+      "id": "outer_container_background_color",
+      "type": "color_background",
+      "label": "Background Color",
+      "default": "transparent"
+    },
+    {
+      "id": "outer_container_max_width_mobile",
+      "type": "text",
+      "label": "Max Width (Mobile)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_container_max_width_desktop",
+      "type": "text",
+      "label": "Max Width (Desktop)",
+      "default": "NA"
+    },
+    {
+      "id": "outer_container_full_width_layout",
+      "type": "checkbox",
+      "label": "Full Width Layout",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "As Featured In Text"
+    },
+    {
+      "type": "header",
+      "content": "Text Content (As Featured In Text)"
+    },
+    {
+      "id": "as_featured_in_text_text_content",
+      "type": "richtext",
+      "label": "Text Content",
+      "default": "<p></p>"
+    },
+    {
+      "type": "header",
+      "content": "Text Content Styles (As Featured In Text)"
+    },
+    {
+      "id": "as_featured_in_text_font_family_font_weight",
+      "type": "select",
+      "label": "Font Family|Font Weight",
+      "default": "Arial|400",
+      "options": [
+        {
+          "value": "Roboto|400",
+          "label": "Roboto 400"
+        },
+        {
+          "value": "Roboto|700",
+          "label": "Roboto 700"
+        },
+        {
+          "value": "Arial|400",
+          "label": "Arial 400"
+        },
+        {
+          "value": "Maison neue|400",
+          "label": "Maison neue 400"
+        },
+        {
+          "value": "Georgia|400",
+          "label": "Georgia 400"
+        },
+        {
+          "value": "Georgia|700",
+          "label": "Georgia 700"
+        }
+      ]
+    },
+    {
+      "id": "as_featured_in_text_font_size_mobile",
+      "type": "range",
+      "label": "Font Size (Mobile)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "id": "as_featured_in_text_font_size_desktop",
+      "type": "range",
+      "label": "Font Size (Desktop)",
+      "default": 16,
+      "min": 8,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Text Styles (As Featured In Text)"
+    },
+    {
+      "id": "as_featured_in_text_text_transform",
+      "type": "select",
+      "label": "Text Transform",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "id": "as_featured_in_text_color",
+      "type": "color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "id": "as_featured_in_text_font_style",
+      "type": "select",
+      "label": "Font Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "oblique",
+          "label": "Oblique"
+        }
+      ]
+    },
+    {
+      "id": "as_featured_in_text_letter_spacing",
+      "type": "text",
+      "label": "Letter Spacing",
+      "default": "none"
+    },
+    {
+      "id": "as_featured_in_text_line_height",
+      "type": "text",
+      "label": "Line Height",
+      "default": "normal"
+    },
+    {
+      "id": "as_featured_in_text_text_align_mobile",
+      "type": "select",
+      "label": "Text Align (Mobile)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "id": "as_featured_in_text_text_align_desktop",
+      "type": "select",
+      "label": "Text Align (Desktop)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "justify",
+          "label": "Justify"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Ada (As Featured In Text)"
+    },
+    {
+      "id": "as_featured_in_text_heading_level",
+      "type": "select",
+      "label": "Heading Level",
+      "default": "div",
+      "options": [
+        {
+          "value": "div",
+          "label": "Div"
+        },
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "p",
+          "label": "P"
+        },
+        {
+          "value": "span",
+          "label": "Span"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Show Review"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_review",
+      "label": "show_hide_elements",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Star Rating"
+    },
+    {
+      "type": "header",
+      "content": "Icon Content (Star Rating)"
+    },
+    {
+      "id": "star_rating_custom_svg",
+      "type": "html",
+      "label": "Custom Svg"
+    },
+    {
+      "id": "star_rating_custom_svg_url",
+      "type": "text",
+      "label": "Custom Svg Url"
+    },
+    {
+      "id": "star_rating_custom_half_svg",
+      "type": "html",
+      "label": "Custom Half Svg"
+    },
+    {
+      "id": "star_rating_custom_half_svg_url",
+      "type": "text",
+      "label": "Custom Half Svg Url"
+    },
+    {
+      "id": "star_rating_custom_empty_svg",
+      "type": "html",
+      "label": "Custom Empty Svg"
+    },
+    {
+      "id": "star_rating_custom_empty_svg_url",
+      "type": "text",
+      "label": "Custom Empty Svg Url"
+    },
+    {
+      "type": "header",
+      "content": "Star Content (Star Rating)"
+    },
+    {
+      "id": "star_rating_rating",
+      "type": "range",
+      "label": "Rating",
+      "default": 5,
+      "min": 0,
+      "max": 5,
+      "step": 0.1
+    },
+    {
+      "type": "header",
+      "content": "Star Styles (Star Rating)"
+    },
+    {
+      "id": "star_rating_fill",
+      "type": "color",
+      "label": "Fill",
+      "default": "transparent"
+    },
+    {
+      "id": "star_rating_stroke",
+      "type": "color",
+      "label": "Stroke",
+      "default": "transparent"
+    },
+    {
+      "id": "star_rating_width_mobile",
+      "type": "range",
+      "label": "Width (Mobile)",
+      "default": 24,
+      "min": 5,
+      "max": 48,
+      "step": 1
+    },
+    {
+      "id": "star_rating_width_desktop",
+      "type": "range",
+      "label": "Width (Desktop)",
+      "default": 24,
+      "min": 5,
+      "max": 48,
+      "step": 1
+    },
+    {
+      "id": "star_rating_height_mobile",
+      "type": "range",
+      "label": "Height (Mobile)",
+      "default": 24,
+      "min": 8,
+      "max": 48,
+      "step": 1
+    },
+    {
+      "id": "star_rating_height_desktop",
+      "type": "range",
+      "label": "Height (Desktop)",
+      "default": 24,
+      "min": 8,
+      "max": 48,
+      "step": 1
+    },
+    {
+      "id": "star_rating_stop_fill",
+      "type": "color",
+      "label": "Stop Fill",
+      "default": "transparent"
+    },
+    {
+      "type": "header",
+      "content": "Logo Image"
+    },
+    {
+      "type": "header",
+      "content": "Image Styles (Logo Image)"
+    },
+    {
+      "id": "logo_image_border_radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": 0,
+      "min": -1,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "id": "logo_image_border_width",
+      "type": "range",
+      "label": "Border Width",
+      "default": -1,
+      "min": -1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "id": "logo_image_border_style",
+      "type": "select",
+      "label": "Border Style",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Padding And Margin (Logo Image)"
+    },
+    {
+      "id": "logo_image_margin_top",
+      "type": "range",
+      "label": "Margin Top",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "logo_image_margin_bottom",
+      "type": "range",
+      "label": "Margin Bottom",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "logo_image_margin_left",
+      "type": "range",
+      "label": "Margin Left",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    },
+    {
+      "id": "logo_image_margin_right",
+      "type": "range",
+      "label": "Margin Right",
+      "default": -1,
+      "min": -1,
+      "max": 98,
+      "step": 1
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo_block",
+      "name": "Logo Block",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Logo Image"
+        },
+        {
+          "type": "header",
+          "content": "Image Content (Logo Image)"
+        },
+        {
+          "id": "logo_image_src_mobile",
+          "type": "image_picker",
+          "label": "Src (Mobile)"
+        },
+        {
+          "id": "logo_image_src_desktop",
+          "type": "image_picker",
+          "label": "Src (Desktop)"
+        },
+        {
+          "id": "logo_image_lazy_loading",
+          "type": "select",
+          "label": "Lazy Loading",
+          "default": "lazy",
+          "options": [
+            {
+              "value": "lazy",
+              "label": "Lazy"
+            },
+            {
+              "value": "eager",
+              "label": "Eager"
+            }
+          ]
+        },
+        {
+          "id": "logo_image_fetch_priority",
+          "type": "select",
+          "label": "Fetch Priority",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Image Size (Logo Image)"
+        },
+        {
+          "id": "logo_image_aspect_ratio_mobile",
+          "type": "text",
+          "label": "Aspect Ratio (Mobile)",
+          "default": "auto"
+        },
+        {
+          "id": "logo_image_aspect_ratio_desktop",
+          "type": "text",
+          "label": "Aspect Ratio (Desktop)",
+          "default": "auto"
+        },
+        {
+          "id": "logo_image_object_fit_mobile",
+          "type": "select",
+          "label": "Object Fit (Mobile)",
+          "default": "NA",
+          "options": [
+            {
+              "value": "cover",
+              "label": "Cover"
+            },
+            {
+              "value": "contain",
+              "label": "Contain"
+            },
+            {
+              "value": "NA",
+              "label": "Na"
+            }
+          ]
+        },
+        {
+          "id": "logo_image_object_fit_desktop",
+          "type": "select",
+          "label": "Object Fit (Desktop)",
+          "default": "NA",
+          "options": [
+            {
+              "value": "cover",
+              "label": "Cover"
+            },
+            {
+              "value": "contain",
+              "label": "Contain"
+            },
+            {
+              "value": "NA",
+              "label": "Na"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Image Styles (Logo Image)"
+        },
+        {
+          "id": "logo_image_border_color",
+          "type": "color",
+          "label": "Border Color",
+          "default": "transparent"
+        },
+        {
+          "type": "header",
+          "content": "Ada (Logo Image)"
+        },
+        {
+          "id": "logo_image_alt",
+          "type": "text",
+          "label": "Alt",
+          "default": "brand image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dose Ribbon Logos"
+    }
+  ]
+}
+{% endschema %}

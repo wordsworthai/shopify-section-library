@@ -1,0 +1,208 @@
+
+{% style %}
+  {% render 'base_subscription_css' %}
+{% endstyle %}
+
+
+<product-custom-price-selector
+    section_id="shopify-section-{{ section.id }}"
+    product_group="{% if product_group != blank %}{{ product_group }}{% else %}{{ product.handle }}{% endif %}"
+    style="display: contents"
+  >
+  <product-purchase-type-selector
+    section_id="shopify-section-{{ section.id }}"
+    product_group="{% if product_group != blank %}{{ product_group }}{% else %}{{ product.handle }}{% endif %}"
+    style="display: contents"
+  >
+<product-subscription-frequency-selector
+    section_id="shopify-section-{{ section.id }}"
+    product_group="{% if product_group != blank %}{{ product_group }}{% else %}{{ product.handle }}{% endif %}"
+    style="display: contents"
+  >
+    <div class="wwai-isolated-block">
+        <div class="section-{{ section.id }}">
+            {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                {%- when 'subscription' -%}
+                    <div class="subscription-{{ block.id }} active-{{ block.id }} subscription_outer_container_class" {{ block.shopify_attributes }}>
+                        <div class="active_container">
+                            <fieldset class="active_content_inner flex flex-col gap-[5px]">
+                                <legend class="hidden" style="display:none;">Select your size</legend>
+                                <label class="subscribe_container active_container_block_class cursor-pointer flex flex-col gap-[10px] custom-label" for="subscribe-plan">
+                                    <div class="subcribe_text_radio_container flex justify-between items-center gap-[5px]">
+                                        <div class="flex justify-start items-center gap-[5px]">
+                                            <div class="radio_container-{{ block.id }}" {{ block.shopify_attributes }}>
+                                                <div class="radio_container_block_class">
+                                                    <input {% if check_subscription %} checked {% endif %} type="radio" id="subscribe-plan" name="purchaseType-{{ block.id }}" data-wwai-purchase-type-option="subscription">
+                                                </div>
+                                            </div>
+                                            <div class="subscribe_text-{{ block.id }}" {{ block.shopify_attributes }}>
+                                                {%- render 'main_text',
+                                                text: block.settings.subscribe_text_content,
+                                                text_class: 'subscribe_text_text_block_class',
+                                                heading_level: 'div',
+                                                element_id: 'subscribe_text',
+                                                block_type: 'subscribe_text',
+                                                block_index: forloop.index0
+                                                -%}
+                                            </div>
+                                            <div class="subscribe_discount_container subscribe_discount-{{ block.id }}" {{ block.shopify_attributes }}>
+                                                <span class="plan_save-text sub_dis_percentage_text_block_class" data-wwai-discount-percentage-wrapper>
+                                                    <span data-wwai-discount-percentage data-wwai-product-price-label="subscription" data-value="{{ block.settings.sub_dis_text | strip_html }}">
+                                                        {{ block.settings.sub_dis_text | strip_html }}
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="subscribe_price_container flex justify-between items-center flex-col">
+                                            <div class="subscribe_compared_price-{{ block.id }}" {{ block.shopify_attributes }}>
+                                                <span data-wwai-price-before-wrapper>
+                                                    <span class="subscribe_compared_price_text_block_class" data-wwai-product-before-price data-wwai-product-price-label="subscription">
+                                                        {%- render 'main_text',
+                                                            text: block.settings.subscribe_compared_price_text,
+                                                            text_class: 'subscribe_compared_price_text_block_class',
+                                                            heading_level: 'div',
+                                                            element_id: 'subscribe_compared_price',
+                                                            block_type: 'subscribe_compared_price',
+                                                            block_index: forloop.index0
+                                                        -%}
+                                                    </span>
+                                                </span>
+                                            </div>
+                                            <div class="subscribe_sale_price-{{ block.id }}" {{ block.shopify_attributes }}>
+                                                <span data-wwai-price-after-wrapper>
+                                                    <span class="subscribe_sale_price_text_block_class" data-wwai-product-after-price data-wwai-product-price-label="subscription">
+                                                        {%- render 'main_text',
+                                                            text: block.settings.subscribe_sale_price_text,
+                                                            text_class: 'subscribe_sale_price_text_block_class',
+                                                            heading_level: 'div',
+                                                            element_id: 'subscribe_sale_price',
+                                                            block_type: 'subscribe_sale_price',
+                                                            block_index: forloop.index0
+                                                        -%}
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="subscribe_discount_dummy_text hidden subscribe_discount-{{ block.id }} " {{ block.shopify_attributes }}>
+                                        <span class="plan_save-text sub_dis_percentage_text_block_class">
+                                            <span  data-value="{{ block.settings.sub_dis_text | strip_html }}">
+                                                {{ block.settings.sub_dis_text | strip_html }}
+                                            </span>
+                                        </span>
+                                    </div>
+                                    <div class="subscribe_frequency_container flex justify-start items-center gap-[5px]">
+                                        <div class="frequency_text-{{ block.id }}" {{ block.shopify_attributes }}>
+                                        {%- render 'main_text',
+                                            text: block.settings.frequency_text_content,
+                                            text_class: 'frequency_text_text_block_class',
+                                            heading_level: 'div',
+                                            element_id: 'frequency_text',
+                                            block_type: 'frequency_text',
+                                            block_index: forloop.index0
+                                        -%}
+                                        </div>
+                                        <div class="subscribe_select_container select-{{ block.id }}" {{ block.shopify_attributes }}>
+                                            <div class="subscribe_select_container_inner p-[5px]">
+                                                <div class="select_text-{{ block.id }}" {{ block.shopify_attributes }}>
+                                                <select class="select_container_block_class" aria-label="Select selling plan" name="plan_id" data-wwai-subscription-frequency-select>
+                                                    <option class="select_text_text_block_class" value="{{ block.settings.select_text_content | strip_html | handleize }}">
+                                                    {%- render 'main_text',
+                                                        text: block.settings.select_text_content,
+                                                        text_class: 'select_text_text_block_class',
+                                                        heading_level: 'div',
+                                                        element_id: 'select_text',
+                                                        block_type: 'select_text',
+                                                        block_index: forloop.index0
+                                                    -%}
+                                                    </option>
+                                                </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {%- for block in section.blocks -%}
+                                        {%- case block.type -%}
+                                        {%- when 'sub_text_icon_list' -%}
+                                            <div class="subscribe_benefits-{{ block.id }}" {{ block.shopify_attributes }}>
+                                                {% render 'base_sub_text_icon_list', section: section %}
+                                            </div>
+                                        {%- endcase -%}
+                                    {%- endfor -%}
+
+                                    {% if block.settings.link_text_content != '' and block.settings.link_href != '' %}
+                                        <div class="subscribe_link-{{ block.id }}" {{ block.shopify_attributes }}>
+                                            {%- render 'main_link',
+                                                text: block.settings.link_text_content,
+                                                url: block.settings.link_href,
+                                                underline: block.settings.link_underline,
+                                                link_class: 'link_block_class',
+                                                aria_label: 'link_aria_label',
+                                                element_id: 'link',
+                                                block_type: 'link',
+                                            -%}
+                                        </div>
+                                    {% endif %}
+                                </label>
+
+                                <label class="one_time_container active_container_block_class cursor-pointer custom-label" for="single-plan">
+                                    <div class="flex justify-between items-center gap-[5px]">
+                                        <div class="flex justify-start items-center gap-[5px]">
+                                            <div class="radio_container-{{ block.id }}" {{ block.shopify_attributes }}>
+                                                <div class="radio_container_block_class">
+                                                    <input {% unless check_subscription %} checked {% endunless %} type="radio" id="single-plan" name="purchaseType-{{ block.id }}" data-wwai-purchase-type-option="onetime">
+                                                </div>
+                                            </div>
+                                            <div class="one_time_purchase_text-{{ block.id }}" {{ block.shopify_attributes }}>
+                                                {%- render 'main_text',
+                                                    text: block.settings.one_time_purchase_text_content,
+                                                    text_class: 'one_time_purchase_text_text_block_class',
+                                                    heading_level: 'div',
+                                                    element_id: 'one_time_purchase_text',
+                                                    block_type: 'one_time_purchase_text',
+                                                    block_index: forloop.index0
+                                                -%}
+                                            </div>
+                                            <div class="one_discount-{{ block.id }}" {{ block.shopify_attributes }}>
+                                                {%- render 'main_text',
+                                                    text: block.settings.one_dis_text,
+                                                    text_class: 'one_dis_percentage_text_block_class',
+                                                    heading_level: 'div',
+                                                    element_id: 'one_dis_percentage',
+                                                    block_type: 'one_dis_percentage',
+                                                    block_index: forloop.index0
+                                                -%}
+                                            </div>
+                                        </div>
+                                        <div class="one_time_purchase_price-{{ block.id }} one_time_price_container" {{ block.shopify_attributes }}>
+                                            <span data-wwai-price-before-wrapper>
+                                                <span class="one_time_purchase_price_text_block_class line-through" data-wwai-product-before-price data-wwai-product-price-label="one_time">
+                                                </span>
+                                            </span>
+                                            <span data-wwai-price-after-wrapper>
+                                                <span class="one_time_purchase_price_text_block_class" data-wwai-product-after-price data-wwai-product-price-label="one_time">
+                                                    {%- render 'main_text',
+                                                        text: block.settings.one_time_purchase_price_text,
+                                                        text_class: 'one_time_purchase_price_text_block_class',
+                                                        heading_level: 'div',
+                                                        element_id: 'one_time_purchase_price',
+                                                        block_type: 'one_time_purchase_price',
+                                                        block_index: forloop.index0
+                                                    -%}
+                                                </span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </label>
+                            </fieldset>
+                        </div>
+                    </div>
+                {%- endcase -%}
+            {%- endfor -%}
+        </div>
+    </div>
+</product-subscription-frequency-selector>
+</product-purchase-type-selector>
+</product-custom-price-selector>

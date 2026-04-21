@@ -1,0 +1,54 @@
+.section-{{ section.id }} .section_outer_container_section_class {
+  background: {{ section.settings.section_outer_container_background_color }};
+  
+  {% if section.settings.section_outer_container_max_width_mobile != "NA" %}
+    max-width: {{ section.settings.section_outer_container_max_width_mobile }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .section_outer_container_section_class {
+    {% if section.settings.section_outer_container_max_width_desktop != "NA" %}
+      max-width: {{ section.settings.section_outer_container_max_width_desktop }};
+    {% endif %}
+  }
+}
+.section-{{ section.id }} .main_video_section_class {
+  aspect-ratio: {{ section.settings.main_video_aspect_ratio_mobile }};
+  
+  {% if section.settings.main_video_border_style != "none" %}
+    border-style: {{ section.settings.main_video_border_style }};
+  {% endif %}
+  
+  {% if section.settings.main_video_border_color != "transparent" %}
+    border-color: {{ section.settings.main_video_border_color }};
+  {% endif %}
+  
+  {% if section.settings.main_video_border_radius != 0.0 %}
+    border-radius: {{ section.settings.main_video_border_radius }}px;
+  {% endif %}
+  
+  {% if section.settings.main_video_border_width != -1.0 %}
+    border-width: {{ section.settings.main_video_border_width }}px;
+  {% endif %}
+  
+  {% if section.settings.main_video_margin_top != -1.0 %}
+    margin-top: {{ section.settings.main_video_margin_top }}px;
+  {% endif %}
+  
+  {% if section.settings.main_video_margin_bottom != -1.0 %}
+    margin-bottom: {{ section.settings.main_video_margin_bottom }}px;
+  {% endif %}
+  
+  {% if section.settings.main_video_margin_left != -1.0 %}
+    margin-left: {{ section.settings.main_video_margin_left }}px;
+  {% endif %}
+  
+  {% if section.settings.main_video_margin_right != -1.0 %}
+    margin-right: {{ section.settings.main_video_margin_right }}px;
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .main_video_section_class {
+    aspect-ratio: {{ section.settings.main_video_aspect_ratio_desktop }};
+  }
+}

@@ -1,0 +1,332 @@
+{% style %}
+  {% render 'base_variant_css' %}
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+    <section class="section-{{ section.id }}">
+        {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'product_variant' -%}
+                <div class="product_variant-{{ block.id }}" {{ block.shopify_attributes }}>
+                    {%- render 'main_text',
+                        text: block.settings.variant_content,
+                        text_class: 'variant_text_block_class',
+                        heading_level: 'div',
+                        element_id: 'product_variant',
+                        block_type: 'product_variant',
+                        block_index: forloop.index0
+                    -%}
+                  </div>
+            {%- endcase -%}
+        {%- endfor -%}
+        {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'variant_image' -%}
+                <div class="variant_image-{{ block.id }}" {{ block.shopify_attributes }}>
+                  {%- render 'main_image',
+                    desktop_src: block.settings.variant_image_src_desktop,
+                    mobile_src: block.settings.variant_image_src_mobile,
+                    class: 'variant_image_image_block_class',
+                    alt: block.settings.variant_image_alt,
+                    loading: block.settings.variant_image_lazy_loading,
+                    fetchpriority: block.settings.variant_image_fetch_priority,
+                    desktopSize: '50vw',
+                    mobileSize: '50vw',
+                    decoding: 'async',
+                    element_id: 'image',
+                    block_type: 'variant_image',
+                    block_index: forloop.index0
+                  -%}
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+    </section>
+</div>
+
+{% schema %}
+{
+    "name": "product_variant",
+    "settings": [],
+    "blocks": [
+        {
+            "type": "variant_image",
+            "name": "Variant Image",
+            "settings": [
+              {
+                "type": "header",
+                "content": "Variant Image"
+              },
+              {
+                "type": "header",
+                "content": "Image Content (Variant)"
+              },
+              {
+                "id": "variant_image_src_mobile",
+                "type": "image_picker",
+                "label": "Src (Mobile)"
+              },
+              {
+                "id": "variant_image_src_desktop",
+                "type": "image_picker",
+                "label": "Src (Desktop)"
+              },
+              {
+                "id": "variant_image_lazy_loading",
+                "type": "select",
+                "label": "Lazy Loading",
+                "default": "lazy",
+                "options": [
+                  {
+                    "value": "lazy",
+                    "label": "Lazy"
+                  },
+                  {
+                    "value": "eager",
+                    "label": "Eager"
+                  }
+                ]
+              },
+              {
+                "id": "variant_image_fetch_priority",
+                "type": "select",
+                "label": "Fetch Priority",
+                "default": "auto",
+                "options": [
+                  {
+                    "value": "auto",
+                    "label": "Auto"
+                  },
+                  {
+                    "value": "high",
+                    "label": "High"
+                  },
+                  {
+                    "value": "low",
+                    "label": "Low"
+                  }
+                ]
+              },
+              {
+                "id": "variant_image_alt",
+                "type": "text",
+                "label": "Alt",
+                "default": "variant image"
+              },
+              {
+                "type": "header",
+                "content": "Image Size (Variant)"
+              },
+              {
+                "id": "variant_image_aspect_ratio_mobile",
+                "type": "text",
+                "label": "Aspect Ratio (Mobile)",
+                "default": "auto"
+              },
+              {
+                "id": "variant_image_aspect_ratio_desktop",
+                "type": "text",
+                "label": "Aspect Ratio (Desktop)",
+                "default": "auto"
+              },
+              {
+                "id": "variant_image_object_fit_mobile",
+                "type": "select",
+                "label": "Object Fit (Mobile)",
+                "default": "NA",
+                "options": [
+                  {
+                    "value": "cover",
+                    "label": "Cover"
+                  },
+                  {
+                    "value": "contain",
+                    "label": "Contain"
+                  },
+                  {
+                    "value": "none",
+                    "label": "None"
+                  },
+                  {
+                    "value": "NA",
+                    "label": "Na"
+                  }
+                ]
+              },
+              {
+                "id": "variant_image_object_fit_desktop",
+                "type": "select",
+                "label": "Object Fit (Desktop)",
+                "default": "NA",
+                "options": [
+                  {
+                    "value": "cover",
+                    "label": "Cover"
+                  },
+                  {
+                    "value": "contain",
+                    "label": "Contain"
+                  },
+                  {
+                    "value": "none",
+                    "label": "None"
+                  },
+                  {
+                    "value": "NA",
+                    "label": "Na"
+                  }
+                ]
+              },
+              {
+                "type": "header",
+                "content": "Image Styles (Variant)"
+              },
+              {
+                "id": "variant_image_border_color",
+                "type": "color",
+                "label": "Border Color",
+                "default": "transparent"
+              },
+              {
+                "id": "variant_image_border_radius",
+                "type": "range",
+                "label": "Border Radius",
+                "default": 0,
+                "min": -1,
+                "max": 99,
+                "step": 1
+              },
+              {
+                "id": "variant_image_border_width",
+                "type": "range",
+                "label": "Border Width",
+                "default": -1,
+                "min": -1,
+                "max": 10,
+                "step": 1
+              },
+              {
+                "id": "variant_image_border_style",
+                "type": "select",
+                "label": "Border Style",
+                "default": "none",
+                "options": [
+                  {
+                    "value": "none",
+                    "label": "None"
+                  },
+                  {
+                    "value": "solid",
+                    "label": "Solid"
+                  }
+                ]
+              },
+              {
+                "type": "header",
+                "content": "Padding And Margin (Variant)"
+              },
+              {
+                "id": "variant_image_margin_top",
+                "type": "range",
+                "label": "Margin Top",
+                "default": -1,
+                "min": -1,
+                "max": 50,
+                "step": 1
+              },
+              {
+                "id": "variant_image_margin_bottom",
+                "type": "range",
+                "label": "Margin Bottom",
+                "default": -1,
+                "min": -1,
+                "max": 50,
+                "step": 1
+              },
+              {
+                "id": "variant_image_margin_left",
+                "type": "range",
+                "label": "Margin Left",
+                "default": -1,
+                "min": -1,
+                "max": 50,
+                "step": 1
+              },
+              {
+                "id": "variant_image_margin_right",
+                "type": "range",
+                "label": "Margin Right",
+                "default": -1,
+                "min": -1,
+                "max": 50,
+                "step": 1
+              },
+              {
+                "type": "header",
+                "content": "Variant Image Container"
+              },
+              {
+                "type": "header",
+                "content": "Container Styles (Variant Image)"
+              },
+              {
+                "id": "variant_image_container_background_color",
+                "type": "color_background",
+                "label": "Background Color",
+                "default": "transparent"
+              },
+              {
+                "id": "variant_image_container_border_color",
+                "type": "color",
+                "label": "Border Color",
+                "default": "transparent"
+              },
+              {
+                "id": "variant_image_container_border_radius",
+                "type": "range",
+                "label": "Border Radius",
+                "default": 0.0,
+                "min": -1.0,
+                "max": 99.0,
+                "step": 1.0
+              },
+              {
+                "id": "variant_image_container_border_width",
+                "type": "range",
+                "label": "Border Width",
+                "default": -1.0,
+                "min": -1.0,
+                "max": 10.0,
+                "step": 1.0
+              },
+              {
+                "id": "variant_image_container_border_style",
+                "type": "select",
+                "label": "Border Style",
+                "default": "none",
+                "options": [
+                  {
+                    "value": "none",
+                    "label": "None"
+                  },
+                  {
+                    "value": "solid",
+                    "label": "Solid"
+                  }
+                ]
+              }              
+            ]
+        }
+          
+          
+          
+          
+          
+
+    ],
+    "presets": [
+      {
+        "name": "badge"
+      }
+    ]
+}
+{% endschema %}

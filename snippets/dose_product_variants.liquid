@@ -1,0 +1,210 @@
+{% assign tab_product_1 = '16oz' %}
+{% assign tab_product_2 = '2oz' %}
+
+{% assign tab_variants_for_p_1 = '3 Pack,(for 1x daily) | 6 Pack, (for 2x daily)' | split: '|' %}
+{% assign tab_variants_for_p_2 = '24 Pack,(for 1x daily)' | split: '|' %}
+
+<product-variant-selector 
+  section_id="shopify-section-{{ section.id }}"
+  product_group="{% if product_group != blank %}{{ product_group }}{% else %}{{ product.handle }}{% endif %}"
+  product-helper-handle="{{ product.handle }}"
+  wwai-scope="pdp"
+  style="display: contents"
+>
+<div class="main_product_variant-wrap">
+    <div class="main_product-wrap">
+      <div class="product_input">
+        <input 
+          type="radio" name="product_{{ section.index }}_name" id="product_{{ section.index }}_1" 
+          checked 
+          value="16oz"
+          data-wwai-product-variant-option-type="product"
+          data-wwai-product-label="16oz"
+          data-wwai-product-variant-label=""
+        >
+        <label for="product_{{ section.index }}_1" class="product_name_label option_1_text_text_class_{{ block.id }}_block option_1_text_text_class_{{ block.id }}_block_custom">
+          <span>{{ tab_product_1 }}</span>
+        </label>
+      </div>
+      <div class="product_input">
+        <input 
+          type="radio" name="product_{{ section.index }}_name" id="product_{{ section.index }}_2" 
+          value="2oz"
+          data-wwai-product-variant-option-type="product"
+          data-wwai-product-label="2oz"
+          data-wwai-product-variant-label=""
+        >
+        <label for="product_{{ section.index }}_2" class="product_name_label option_1_text_text_class_{{ block.id }}_block option_1_text_text_class_{{ block.id }}_block_custom">
+          <span>{{ tab_product_2 }}</span>
+          </label>
+      </div>
+    </div>
+    <div class="main_product_options">
+      <div class="main_product_options_label">SIZE</div>
+      <div class="main_product_1_options_wrap">
+        {%- for option in tab_variants_for_p_1 -%}
+          <div class="main_product_options_wrap">
+            <input type="radio" 
+              id="variant_{{ section.index }}_p1_{{ forloop.index }}_size" 
+              name="variat_{{ section.index }}_p1_size" {% if forloop.first %}checked{% endif %}
+              data-wwai-product-variant-option-type="product_variant"
+              data-wwai-product-label="16oz"
+              data-wwai-product-variant-label="{{ option | split: ',' | first }}"
+              data-wwai-product-variant-label-level="option1"
+            >
+            <label for="variant_{{ section.index }}_p1_{{ forloop.index }}_size" class="product_variant_label option_2_text_text_class_{{ block.id }}_block option_2_text_text_class_{{ block.id }}_block_custom">
+              {% assign variable_name =  option | split: ',' | first %}
+              {%- if variable_name == " 6 Pack" -%}
+                <div class="variant_best_value">BEST VALUE</div>
+              {%- endif -%}
+              <div class="dose_variant_name">
+                <span>{{ option | split: ',' | first }}</span>
+                <span>{{ option | split: ',' | last }}</span>
+              </div>
+            </label>
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class="main_product_2_options_wrap">
+        {%- for option in tab_variants_for_p_2 -%}
+          <div class="main_product_options_wrap">
+            <input 
+              type="radio" id="variant_{{ section.index }}_p2_{{ forloop.index }}_size" 
+              name="variat_{{ section.index }}_p2_size" {% if forloop.first %}checked{% endif %}
+              data-wwai-product-variant-option-type="product_variant"
+              data-wwai-product-label="2oz"
+              data-wwai-product-variant-label="{{ option | split: ',' | first }}"
+              data-wwai-product-variant-label-level="option1"
+            >
+            <label for="variant_{{ section.index }}_p2_{{ forloop.index }}_size" class="product_variant_label option_2_text_text_class_{{ block.id }}_block option_2_text_text_class_{{ block.id }}_block_custom">
+              <span>{{- option | split: ',' | first -}}</span>
+              <span>{{- option | split: ',' | last -}}</span>
+            </label>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+</div>
+</product-variant-selector>
+
+<style>
+    .section-{{ section.id }} .main_product-wrap {
+        display: flex;
+        gap: 0;
+        align-items: center;
+        border-bottom: 1px solid #000000;
+      }
+
+      .section-{{ section.id }} .dose_variant_name {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        padding: 8px 15px;
+      }
+    
+      .section-{{ section.id }} .main_product_options_label {
+        margin: 15px 0;
+        margin: 15px 0;
+        color: #000000;
+        font-family: Maison Neue;
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 1.2;
+      }
+      .section-{{ section.id }} .main_product_options{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      @media (min-width: 769px) {
+        .section-{{ section.id }} .main_product_options{
+          align-items: start;
+        }
+      }
+      .section-{{ section.id }} .product_input {
+        width: 100%;
+        max-width: calc(50% - 0px * 1 / 2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      
+      .section-{{ section.id }} .product_input input {
+        display: none;
+      }
+      
+      .section-{{ section.id }} label.product_name_label {
+        padding: 6px 8px;
+        width: 100%;
+        text-align: center;
+        display: block;
+        text-decoration: underline;
+        text-decoration-color: #000000;
+        text-decoration-thickness: 2px;
+        font-weight: 600;
+        font-size: 16px;
+        font-family: Maison Neue;
+      }
+      @media (min-width: 769px) {
+        .section-{{ section.id }} label.product_name_label {
+          font-size: 20px;
+        } 
+      }
+      .section-{{ section.id }} .product_input:has(input:checked) {
+        background: #DEDBCC;
+      }
+      .section-{{ section.id }} .main_product_options input[type="radio"] {
+        display: none;
+      }
+      .section-{{ section.id }} .main_product_1_options_wrap,
+      .section-{{ section.id }} .main_product_2_options_wrap {
+        display: none;
+        gap: 10px;
+        align-items: stretch;
+      }
+      .section-{{ section.id }} .main_product_variant-wrap:has(#product_{{ section.index }}_1:checked) .main_product_1_options_wrap,
+      .section-{{ section.id }} .main_product_variant-wrap:has(#product_{{ section.index }}_2:checked) .main_product_2_options_wrap {
+        display: flex;
+      }
+      .section-{{ section.id }} .main_product_options_wrap label {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+      }
+      .section-{{ section.id }} .main_product_2_options_wrap .main_product_options_wrap label {
+        padding: 25.6px 15px;
+      }
+      .section-{{ section.id }} .main_product_options_wrap {
+        box-shadow: 0 0 0 1px #57665c;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+      }
+      .section-{{ section.id }} .variant_best_value {
+        width: 100%;
+        border-radius: 9.5px 9.5px 0px 0px;
+        padding: 8px 15px ;
+        text-align: center;
+        color: #fff;
+        background: #E86309;
+        font-size: 16px;
+        font-weight: 500;
+        font-family: 'Maison Neue';
+      }
+      .section-{{ section.id }} .main_product_options_wrap:has(input:checked) {
+        box-shadow: 0 0 0 2px #57665c;
+      }
+      
+      @media (min-width: 769px) {
+        .section-{{ section.id }} .main_product_options_wrap label {
+          border-radius: 10px;
+        }
+      }
+      .section-{{ section.id }} .main_pdp_subscription_item {
+        border-radius: 4px;
+        padding: 12px 8px 8px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+</style>
